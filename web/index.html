@@ -601,7 +601,7 @@ footer span{display:inline-flex; align-items:center; gap:8px}
       </div>
 
       <div class="card reveal">
-        <div class="hd"><h3>Incentive attack simulator</h3><span class="n" id="shown">—</span></div>
+        <div class="hd"><h3>Incentive attack simulator</h3><span class="n">Yuma-lite · γ 3.0</span></div>
         <div class="bd">
           <div class="sim-top">
             <div class="score"><span class="n" id="scoreNum">—</span><span class="d">/100</span></div>
@@ -617,8 +617,8 @@ footer span{display:inline-flex; align-items:center; gap:8px}
               <span class="v" id="vM">8</span>
               <span class="track"><input type="range" id="sM" min="2" max="64" value="8"></span>
             </label>
-            <label class="sl">Cartel stake <span style="color:var(--muted-2)">%</span>
-              <span class="v" id="vS">15</span>
+            <label class="sl">Cartel stake (%)
+              <span class="v" id="vS">15%</span>
               <span class="track"><input type="range" id="sS" min="1" max="60" value="15"></span>
             </label>
             <label class="sl">Emission τ / day
@@ -838,7 +838,7 @@ function render(){
     const av = a[sortKey]==null?-1:a[sortKey], bv = b[sortKey]==null?-1:b[sortKey];
     return (av>bv?1:av<bv?-1:0)*sortDir;
   });
-  $("#shown").textContent = `${list.length} of ${rows.length} subnets`;
+  const shown = $("#shown"); if(shown) shown.textContent = `${list.length} of ${rows.length} subnets`;
   if(!list.length){ box.innerHTML = `<div class="empty">No subnet matches this filter.</div>`; return; }
   box.innerHTML = list.map((r,i)=>{
     const c = cls(r.risk);
@@ -1008,7 +1008,7 @@ function sim(sync){
     assumedStake: Math.max(1, +$("#iStake").value || 0)
   };
   $("#vK").textContent=p.k; $("#vM").textContent=p.m;
-  $("#vS").textContent=(p.stake*100).toFixed(0); $("#vE").textContent=p.emission;
+  $("#vS").textContent=(p.stake*100).toFixed(0)+"%"; $("#vE").textContent=p.emission;
 
   const micro = (selected.reserve_tao||0) < 250;
   $("#assume").innerHTML = `pricing subnet <b>#${selected.netuid}</b> · UID burn <b>${p.burn.toFixed(5)} τ</b>
