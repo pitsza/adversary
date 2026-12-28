@@ -143,4 +143,64 @@ assert _i18n.tr2en("likidite=100") == "liquidity=100"
 assert _i18n.tr2en("bilinmeyen metin") == "bilinmeyen metin"      # tanınmazsa aynen
 ok("i18n: verdict/gerekçe/etiket/bileşen çevirisi + tanınmaz metin aynen geçer")
 
+# ---------- 10) panel güvenliği (statik dosya) -------------------------------
+_web = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "web", "index.html"), encoding="utf8").read()
+
+assert "Content-Security-Policy" in _web and "default-src 'none'" in _web
+ok("panel: kısıtlayıcı CSP meta etiketi var (dış istek yok)")
+
+_disarilar = [u for u in ("http://", "https://") for _ in [0] if u in _web]
+_izinsiz = [u for u in ("http://", "https://") for _ in [0]]
+import re as _re
+_urls = _re.findall(r"https?://[^\s\"')]+", _web)
+assert all(u.startswith("http://www.w3.org/") for u in _urls), _urls[:5]
+ok("panel: dışa giden tek referans SVG ad alanı, CDN/font/analitik yok")
+
+assert "eval(" not in _web and "new Function" not in _web
+ok("panel: eval / new Function yok (kod enjeksiyonu zemini yok)")
+
+assert "onerror=" not in _web and "onload=" not in _web
+ok("panel: satır içi olay işleyicisi (onerror/onload) yok")
+
+_esc = _web.count('const esc = v => String(v == null')
+assert _esc == 1
+ok("panel: veri kaynaklı metinler için HTML kaçış yardımcısı tanımlı")
+
+# ---------- 11) gömülü terminal: kabuk yok --------------------------------
+for parca in ("const CMDS = {", "unknown flag", "textContent", "No shell, no network, no keys"):
+    assert parca in _web, parca
+assert "child_process" not in _web and "exec(" not in _web
+ok("terminal: komut beyaz listesi + textContent çıktısı, kabuk/exec yok")
+
+# ---------- 12) sunucu sertleştirme ---------------------------------------
+_srv = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "adversary", "server.py"), encoding="utf8").read()
+for baslik in ("X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy",
+               "Content-Security-Policy", "Permissions-Policy"):
+    assert baslik in _srv, baslik
+ok("sunucu: güvenlik başlıkları gönderiliyor (CSP, nosniff, frame-deny)")
+
+assert "Access-Control-Allow-Origin" not in _srv
+ok("sunucu: CORS joker (*) kaldırıldı")
+
+assert "def _rate_ok" in _srv and "429" in _srv
+ok("sunucu: IP başına hız sınırı var (429)")
+
+assert "def _int(" in _srv and "def _float(" in _srv and "float(\"inf\")" in _srv
+ok("sunucu: sorgu parametreleri aralığa sıkıştırılıyor (NaN/inf/enjeksiyon yok)")
+
+from adversary import server as _srvmod
+assert _srvmod._int({"k": ["999999"]}, "k", 8, 1, 64) == 64
+assert _srvmod._int({"k": ["abc"]}, "k", 8, 1, 64) == 8
+assert _srvmod._float({"stake": ["nan"]}, "stake", 0.15, 0.0, 0.95) == 0.15
+assert _srvmod._float({"stake": ["inf"]}, "stake", 0.15, 0.0, 0.95) == 0.15
+assert _srvmod._float({"stake": ["9"]}, "stake", 0.15, 0.0, 0.95) == 0.95
+ok("sunucu: k=999999→64, k=abc→8, stake=nan/inf→0.15, stake=9→0.95")
+
+import inspect as _ins
+_sig = _ins.signature(_srvmod.serve)
+assert _sig.parameters["host"].default == "127.0.0.1"
+ok("sunucu: varsayılan olarak yalnız yerel makineye açılır")
+
 print(f"\ntoplam {_ok} kontrol geçti")

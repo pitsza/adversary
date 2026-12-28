@@ -19,6 +19,58 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _CACHE: dict[str, tuple[float, dict]] = {}
 _LOCK = threading.Lock()
 
+# --- güvenlik sabitleri -------------------------------------------------
+SEC_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "geolocation=(), microphone=(), camera=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Content-Security-Policy": (
+        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+        "img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; "
+        "frame-ancestors 'none'"
+    ),
+}
+# kaba ama etkili hız sınırı: IP başına 10 saniyede 40 istek
+_RATE: dict[str, list[float]] = {}
+RATE_N, RATE_WIN = 40, 10.0
+
+
+def _rate_ok(ip: str) -> bool:
+    now = time.time()
+    with _LOCK:
+        q = [t for t in _RATE.get(ip, []) if now - t < RATE_WIN]
+        if len(q) >= RATE_N:
+            _RATE[ip] = q
+            return False
+        q.append(now)
+        _RATE[ip] = q
+        if len(_RATE) > 2048:                    # bellek şişmesin
+            for k in [k for k, v in _RATE.items() if not v][:512]:
+                _RATE.pop(k, None)
+        return True
+
+
+def _int(q: dict, name: str, default: int, lo: int, hi: int) -> int:
+    """Sorgu parametresini güvenli aralığa sıkıştır (çöp değer → varsayılan)."""
+    try:
+        v = int(float(str(q.get(name, [default])[0])[:24]))
+    except (TypeError, ValueError):
+        return default
+    return max(lo, min(hi, v))
+
+
+def _float(q: dict, name: str, default: float, lo: float, hi: float) -> float:
+    try:
+        v = float(str(q.get(name, [default])[0])[:24])
+    except (TypeError, ValueError):
+        return default
+    if v != v or v in (float("inf"), float("-inf")):   # NaN / inf
+        return default
+    return max(lo, min(hi, v))
+
 
 def snapshot(ttl: float = 60.0) -> dict:
     with _LOCK:
@@ -33,6 +85,11 @@ def snapshot(ttl: float = 60.0) -> dict:
 
 
 def _attack(netuid: int, k: int, m: int, stake: float) -> dict:
+    key = f"atk:{netuid}:{k}:{m}:{stake}"
+    with _LOCK:
+        hit = _CACHE.get(key)
+        if hit and time.time() - hit[0] < 30.0:
+            return hit[1]
     ch = chain.Chain()
     prices = chain.alpha_prices(ch)
     burn = (ch.u64("Burn", netuid) or 0) / chain.RAO
@@ -41,22 +98,38 @@ def _attack(netuid: int, k: int, m: int, stake: float) -> dict:
                        emission_tao_day=20.0)
     res = attacks.run_all(p, k=k, m=m, validator_stake=stake)
     res["recommendations"] = attacks.recommendations(p, res)
+    with _LOCK:
+        _CACHE[key] = (time.time(), res)
+        if len(_CACHE) > 256:                     # bellek sınırı
+            for k2 in list(_CACHE)[:128]:
+                _CACHE.pop(k2, None)
     return res
 
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
+    _head = False
+
     def _send(self, code: int, body: bytes, ctype: str = "application/json"):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
+        for k, v in SEC_HEADERS.items():
+            self.send_header(k, v)
         self.end_headers()
-        self.wfile.write(body)
+        if not self._head:
+            self.wfile.write(body)
+
+    def do_HEAD(self):  # noqa: N802
+        self._head = True
+        self.do_GET()
 
     def do_GET(self):  # noqa: N802
         u = urlparse(self.path)
+        ip = (self.client_address or ("?",))[0]
+        if not _rate_ok(ip):
+            return self._send(429, b'{"error":"cok fazla istek, biraz bekle"}')
         try:
             if u.path in ("/", "/index.html"):
                 with open(os.path.join(ROOT, "web", "index.html"), "rb") as f:
@@ -64,18 +137,20 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/snapshot":
                 return self._send(200, json.dumps(snapshot()).encode())
             if u.path == "/api/attack":
-                q = parse_qs(u.query)
-                res = _attack(int(q.get("netuid", ["1"])[0]), int(q.get("k", ["8"])[0]),
-                              int(q.get("m", ["8"])[0]), float(q.get("stake", ["0.15"])[0]))
+                q = parse_qs(u.query, max_num_fields=8)
+                res = _attack(_int(q, "netuid", 1, 0, 1024), _int(q, "k", 8, 1, 64),
+                              _int(q, "m", 8, 1, 64), _float(q, "stake", 0.15, 0.0, 0.95))
                 return self._send(200, json.dumps(res).encode())
-            return self._send(404, b'{"error":"yok"}')
+            return self._send(404, b'{"error":"not found"}')
         except Exception as e:                       # panel asla çökmesin
-            return self._send(500, json.dumps({"error": str(e)[:200]}).encode())
+            # iç ayrıntı sızdırmayız: sadece kısa tür bilgisi
+            return self._send(500, json.dumps({"error": type(e).__name__}).encode())
 
     def log_message(self, *a):                       # sessiz
         pass
 
 
-def serve(host: str = "0.0.0.0", port: int = 8080):
-    print(f"Adversary paneli → http://localhost:{port}")
+def serve(host: str = "127.0.0.1", port: int = 8080):
+    """Varsayılan olarak SADECE yerel makineye açılır (0.0.0.0 için --host ver)."""
+    print(f"Adversary paneli → http://localhost:{port}  (yerel)")
     ThreadingHTTPServer((host, port), Handler).serve_forever()

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adversary — Bittensor subnet incentive red-team</title>
+<title>Adversary | Bittensor subnet incentive red-team</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230071e3'/%3E%3Cpath d='M9.2 24.2 16 8.2l6.8 16' fill='none' stroke='%23fff' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.25 18.55h7.5' stroke='%23fff' stroke-width='2.9' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="description" content="Reads Bittensor straight from Finney, scores every subnet's incentive mechanism and prices four attacks in TAO per day.">
 <style>
 /* ============================================================
@@ -90,6 +93,13 @@ h2.title{font-size:clamp(28px,3.4vw,40px); letter-spacing:-.028em; font-weight:6
 .btn.ghost{background:var(--surface); color:var(--ink); border:1px solid var(--hair); box-shadow:var(--shadow-1)}
 .btn.ghost:hover{transform:translateY(-1px); box-shadow:var(--shadow-2)}
 .btn:active{transform:scale(.972)}
+.btn.solid{position:relative; overflow:hidden}
+.btn.solid::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.42) 48%,transparent 66%);
+  transform:translateX(-140%); transition:transform .75s var(--ease);
+}
+.btn.solid:hover::after{transform:translateX(140%)}
 .icon-btn{
   width:40px; height:40px; border-radius:var(--r-pill); display:grid; place-items:center;
   border:1px solid var(--hair); background:var(--surface); color:var(--ink-2);
@@ -111,12 +121,17 @@ html[data-theme="dark"] .icon-btn .sun{display:none}
 }
 .nav-in{display:flex; align-items:center; gap:14px; height:62px}
 .brand{display:flex; align-items:center; gap:10px; font-weight:640; letter-spacing:-.02em; font-size:16.5px; color:var(--ink)}
+/* logo: tek çizgi "A" + squircle zemin (yeni app-icon dili) */
 .mark{
-  width:27px; height:27px; border-radius:9px; display:grid; place-items:center;
-  background:linear-gradient(155deg,var(--accent),color-mix(in srgb,var(--accent) 55%, #7c5cff));
-  color:#fff; font-weight:800; font-size:14px; letter-spacing:0;
-  box-shadow:0 6px 16px -8px var(--accent);
+  width:28px; height:28px; flex:0 0 auto; border-radius:9.5px;
+  box-shadow:0 6px 16px -9px var(--accent), inset 0 0 0 .5px rgba(255,255,255,.16);
+  transition:transform .35s var(--spring), box-shadow .35s var(--ease);
 }
+.brand:hover .mark{transform:rotate(-4deg) scale(1.04); box-shadow:0 10px 22px -10px var(--accent)}
+.mark svg{width:100%; height:100%; border-radius:inherit}
+.mark .stroke-a{stroke-dasharray:52; stroke-dashoffset:52; animation:drawA 1.1s var(--spring) .12s forwards}
+@keyframes drawA{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
 .live{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)}
 .live b{font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .navright{margin-left:auto; display:flex; align-items:center; gap:10px}
@@ -162,8 +177,13 @@ html[data-theme="dark"] .icon-btn .sun{display:none}
   background-size:220% 100%; animation:drift 14s ease-in-out infinite alternate;
 }
 @keyframes drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+h1 .w{display:inline-block; animation:wordIn .95s var(--spring) both; animation-delay:var(--d,0ms)}
+@keyframes wordIn{from{opacity:0; transform:translateY(22px) scale(.985)}to{opacity:1; transform:none}}
 .lede{margin-top:22px; font-size:clamp(16px,1.6vw,19px); line-height:1.55; color:var(--muted); max-width:50ch}
 .cta{display:flex; gap:12px; margin-top:30px; flex-wrap:wrap}
+.hero-hint{margin-top:18px; font-size:13.5px; color:var(--muted-2)}
+.hero-hint a{color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent); padding-bottom:1px}
+.hero-hint a:hover{border-bottom-color:var(--accent)}
 .hero-stats{display:flex; gap:26px; margin-top:38px; flex-wrap:wrap}
 .hstat .n{font-size:22px; font-weight:640; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
 .hstat .l{font-size:12.5px; color:var(--muted-2); letter-spacing:.01em}
@@ -179,14 +199,21 @@ html[data-theme="dark"] .icon-btn .sun{display:none}
   background:radial-gradient(closest-side,var(--accent-soft),transparent 70%);
   pointer-events:none;
 }
+.hero-card .glow{
+  position:absolute; width:420px; height:420px; left:50%; top:40%; margin:-210px 0 0 -210px;
+  border-radius:50%; pointer-events:none; opacity:0; transition:opacity .5s var(--ease);
+  background:radial-gradient(closest-side, var(--accent-soft), transparent 70%);
+  will-change:transform;
+}
+.hero-card:hover .glow{opacity:1}
 .dial-wrap{display:flex; align-items:center; gap:22px; position:relative}
 .dial{position:relative; width:138px; height:138px; flex:0 0 auto}
 .dial svg{transform:rotate(-90deg)}
 .dial .ring-t{stroke:var(--hair); }
 .dial .ring-v{stroke:url(#dialGrad); stroke-linecap:round; transition:stroke-dashoffset 1.15s var(--spring)}
-.dial .mid{position:absolute; inset:0; display:grid; place-items:center; text-align:center}
-.dial .mid .big{font-size:23px; font-weight:660; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1}
-.dial .mid .small{font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted-2); margin-top:5px}
+.dial .mid{position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding-top:1px}
+.dial .mid .big{font-size:22px; font-weight:650; letter-spacing:-.035em; font-variant-numeric:tabular-nums; line-height:1}
+.dial .mid .small{font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-2); margin-top:4px; white-space:nowrap}
 .hero-card h3{font-size:15px; font-weight:600; letter-spacing:-.01em}
 .hero-card .k{font-size:13px; color:var(--muted); margin-top:4px; line-height:1.45}
 .strip{display:flex; align-items:flex-end; gap:3px; height:62px; margin-top:24px}
@@ -199,6 +226,8 @@ html[data-theme="dark"] .icon-btn .sun{display:none}
 .strip i.hi{background:color-mix(in srgb, var(--bad) 78%, transparent)}
 .strip i.md{background:color-mix(in srgb, var(--warn) 72%, transparent)}
 @keyframes grow{to{transform:scaleY(1)}}
+.dial-col{display:grid; justify-items:center; gap:9px; flex:0 0 auto}
+.dial-lab{font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted-2); white-space:nowrap}
 .legend{display:flex; gap:14px; margin-top:12px; font-size:11.5px; color:var(--muted-2)}
 .legend span{display:inline-flex; align-items:center; gap:6px}
 .legend i{width:8px; height:8px; border-radius:3px; display:inline-block}
@@ -427,6 +456,60 @@ html[data-theme="dark"] input[type=range]::-webkit-slider-thumb{background:#e9e9
   background:radial-gradient(closest-side,var(--accent-soft),transparent 72%); pointer-events:none;
 }
 
+/* ---------- gömülü terminal ---------- */
+.term{
+  margin-top:26px; border-radius:var(--r-xl); overflow:hidden; background:#0c0d12;
+  border:1px solid rgba(255,255,255,.09); box-shadow:var(--shadow-2);
+  font-family:var(--mono); color:#d8dae3;
+}
+.term-bar{
+  display:flex; align-items:center; gap:12px; padding:11px 16px;
+  background:rgba(255,255,255,.045); border-bottom:1px solid rgba(255,255,255,.07);
+}
+.term-bar .dots{display:flex; gap:6px}
+.term-bar .dots i{width:10px; height:10px; border-radius:50%; background:#3a3d4b; display:block}
+.term-bar .dots i:first-child{background:#ff5f57}
+.term-bar .dots i:nth-child(2){background:#febc2e}
+.term-bar .dots i:nth-child(3){background:#28c840}
+.term-bar .term-title{font-size:12px; color:#9aa0b4; letter-spacing:.01em}
+.term-bar .term-pill{
+  margin-left:auto; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase;
+  color:#7ee2a8; background:rgba(126,226,168,.12); border-radius:var(--r-pill);
+  padding:4px 10px;
+}
+.term-body{
+  min-height:236px; max-height:340px; overflow:auto; padding:16px 18px;
+  font-size:12.9px; line-height:1.62; white-space:pre-wrap; word-break:break-word;
+  outline:none;
+}
+.term-body .ln{animation:termIn .22s var(--ease) both}
+@keyframes termIn{from{opacity:0; transform:translateY(3px)}to{opacity:1; transform:none}}
+.term-body .dim{color:#8b90a3}
+.term-body .ok{color:#7ee2a8}
+.term-body .bad{color:#ff8878}
+.term-body .warn{color:#f3c268}
+.term-body .acc{color:#7cb8ff}
+.term-body .cmd{color:#e8eaf3}
+.term-input{display:flex; align-items:center; gap:9px; padding:12px 18px 16px; border-top:1px solid rgba(255,255,255,.07)}
+.term-input .ps{font-size:12.5px; color:#7cb8ff; white-space:nowrap}
+.term-input input{
+  flex:1; background:none; border:0; outline:none; color:#e8eaf3;
+  font-family:var(--mono); font-size:13px; caret-color:#7cb8ff;
+}
+.term-input input::placeholder{color:#5b6072}
+.term-hints{display:flex; gap:8px; flex-wrap:wrap; padding:0 18px 16px}
+.term-hints button{
+  font-family:var(--mono); font-size:11.5px; color:#c8cddc;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r-pill); padding:6px 12px;
+  transition:background .2s var(--ease), transform .18s var(--spring), color .2s var(--ease);
+}
+.term-hints button:hover{background:rgba(255,255,255,.13); transform:translateY(-1px); color:#fff}
+.term-hints button:active{transform:scale(.96)}
+.term-note{font-size:13px; color:var(--muted); margin-top:16px; line-height:1.6; max-width:70ch}
+.term-note code{font-family:var(--mono); font-size:12px; background:var(--bg-soft);
+  padding:2px 6px; border-radius:6px; color:var(--ink-2)}
+
 /* ---------- footer ---------- */
 footer{
   border-top:1px solid var(--hair-2); margin-top:56px; padding:28px 0 60px;
@@ -457,7 +540,21 @@ footer span{display:inline-flex; align-items:center; gap:8px}
 <!-- ===================== üst çubuk ===================== -->
 <div class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="mark">A</span>Adversary</a>
+    <a class="brand" href="#top" aria-label="Adversary home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="presentation">
+          <defs>
+            <linearGradient id="markG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a84ff"/><stop offset="100%" stop-color="#6d5efc"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9.5" fill="url(#markG)"/>
+          <path class="stroke-a" d="M9.2 24.2 16 8.2l6.8 16" fill="none" stroke="#fff"
+                stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.25 18.55h7.5" stroke="#fff" stroke-width="2.9" stroke-linecap="round"
+                opacity="0" style="animation:fadeIn .38s ease .72s forwards"/>
+        </svg>
+      </span>Adversary</a>
     <span class="live"><i class="pulse"></i>Finney · block <b id="blk">—</b></span>
     <span class="live nettag" id="nettag">—</span>
     <div class="navright">
@@ -477,18 +574,26 @@ footer span{display:inline-flex; align-items:center; gap:8px}
   <section class="hero">
     <div>
       <span class="eyebrow rise"><i class="pulse"></i> live chain data · zero API keys</span>
-      <h1 class="rise d1">Find the attack<br><span class="grad">before it pays.</span></h1>
+      <h1 aria-label="Find the attack before it pays.">
+        <span class="w" style="--d:40ms">Find</span>
+        <span class="w" style="--d:100ms">the</span>
+        <span class="w" style="--d:160ms">attack</span><br>
+        <span class="w grad" style="--d:250ms">before it pays.</span>
+      </h1>
       <p class="lede rise d2">Adversary reads Bittensor straight from Finney, scores every subnet's
-        incentive mechanism, and prices four attacks in TAO per day — before they get profitable
-        enough to actually run.</p>
+        incentive mechanism, and prices four attacks in TAO per day, before they get cheap enough
+        to actually run.</p>
       <div class="cta rise d3">
         <button class="btn solid lg" data-scroll="#sim">Run the attack simulator</button>
         <button class="btn ghost lg" data-scroll="#board">Explore subnets</button>
       </div>
+      <p class="hero-hint rise d4">No install needed: <a href="#try" data-scroll="#try">open the terminal</a>
+        and run a command in your browser.</p>
     </div>
 
     <div class="hero-card rise d3">
       <div class="dial-wrap">
+        <div class="dial-col">
         <div class="dial">
           <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
             <defs>
@@ -501,11 +606,14 @@ footer span{display:inline-flex; align-items:center; gap:8px}
             <circle class="ring-v" id="dialArc" cx="66" cy="66" r="56" fill="none" stroke-width="10"
                     stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
           </svg>
-          <div class="mid"><div class="big" id="dialNum">—</div><div class="small">exposed</div></div>
+          <div class="mid"><div class="big" id="dialNum">—</div></div>
+        </div>
+        <div class="dial-lab">of subnets exposed</div>
         </div>
         <div>
           <h3>Network exposure</h3>
           <p class="k" id="dialK" style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5">—</p>
+
         </div>
       </div>
       <div class="strip" id="strip" aria-hidden="true"></div>
@@ -589,9 +697,9 @@ footer span{display:inline-flex; align-items:center; gap:8px}
     <div class="board-head reveal" style="margin-bottom:22px">
       <div>
         <h2 class="title">Price an attack</h2>
-        <p class="sub">The selected subnet's own burn and pool depth feed a Yuma-lite model.
-          Move the sliders — every attack is repriced in TAO per day, and the score tells you
-          whether the mechanism pays to break it.</p>
+        <p class="sub">A subnet's own burn and pool depth feed a Yuma-lite model. Change any input
+          and all four attacks are repriced in TAO per day, so you can see at which point breaking
+          the mechanism becomes profitable.</p>
       </div>
     </div>
     <div class="split">
@@ -630,8 +738,8 @@ footer span{display:inline-flex; align-items:center; gap:8px}
             <label>UID burn τ <input type="number" id="iBurn" step="0.0001" min="0" value="0.0005"></label>
             <label>Validator stake τ <input type="number" id="iStake" step="50" min="1" value="250"></label>
           </div>
-          <p class="hint">Stake defaults to this subnet's AMM pool reserve — a <b>floor</b> for the
-            capital an attacker must lock, so cost of attack is a lower bound and APY an upper bound.</p>
+          <p class="hint">Stake defaults to this subnet's AMM pool reserve. Treat it as a <b>floor</b> for the capital an
+            attacker must lock, so cost of attack is a lower bound and APY an upper bound.</p>
           <div class="atk" id="atk"></div>
           <div class="recs" id="recs"></div>
         </div>
@@ -646,9 +754,9 @@ footer span{display:inline-flex; align-items:center; gap:8px}
       runs behind the CLI, the dashboard and your CI.</p>
     <div class="bento">
       <div class="tile lead reveal">
-        <div class="step">01 — chain reader</div>
+        <div class="step">01 · Chain reader</div>
         <h3>Talks to Finney directly</h3>
-        <p>Storage keys are derived by hand — <code class="k">twox128(pallet) + twox128(item) + identity(netuid)</code>.
+        <p>Storage keys are derived by hand: <code class="k">twox128(pallet) + twox128(item) + identity(netuid)</code>.
           Bittensor's per-subnet maps use the <b>Identity</b> hasher, which most tooling misses.</p>
         <p>Bulk reads go through <code class="k">state_queryStorageAt</code>: 146 subnets in roughly
           9 requests, no rate limits, no indexer middleman.</p>
@@ -660,19 +768,19 @@ footer span{display:inline-flex; align-items:center; gap:8px}
         <div class="deco"></div>
       </div>
       <div class="tile reveal">
-        <div class="step">02 — risk score</div>
+        <div class="step">02 · Risk score</div>
         <h3>Six explainable components</h3>
         <p>Depth impact of a 10 τ swap, UID entry cost, pool depth, turnover, spot-vs-EMA
           displacement and owner concentration.</p>
       </div>
       <div class="tile reveal">
-        <div class="step">03 — attack sim</div>
+        <div class="step">03 · Attack sim</div>
         <h3>Yuma-lite, priced in τ</h3>
         <p>Stake-weighted consensus with a 41/41/18 split prices Sybil farming, weight copying,
           cartels and free-riding in TAO per day, cost of attack, ROI and APY.</p>
       </div>
       <div class="tile reveal" style="grid-column:span 2">
-        <div class="step">04 — same engine in CI</div>
+        <div class="step">04 · Same engine in CI</div>
         <h3>Gate a launch on mechanism robustness</h3>
         <p>The CLI exits non-zero when an attack is profitable.</p>
         <pre>python -m adversary.cli scan
@@ -683,6 +791,43 @@ python -m adversary.cli attack --netuid 1 --k 8 --m 8 --stake 0.15
 python -m adversary.cli serve   # this dashboard</pre>
       </div>
     </div>
+  </section>
+
+  <!-- ===================== gömülü terminal ===================== -->
+  <section class="section" id="try" style="padding-top:24px">
+    <div class="board-head reveal">
+      <div>
+        <h2 class="title">Try it without installing anything</h2>
+        <p class="sub">A real session, running in this tab. Every command is answered by the same
+          Yuma-lite model that prices the attacks above, using the snapshot embedded in this page.</p>
+      </div>
+    </div>
+
+    <div class="term reveal" id="term">
+      <div class="term-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">adversary · local session</span>
+        <span class="term-pill">local · no network · no keys</span>
+      </div>
+      <div class="term-body" id="termOut" role="log" aria-live="polite"
+           aria-label="Terminal output" tabindex="0"></div>
+      <div class="term-input">
+        <span class="ps" aria-hidden="true">adversary ▸</span>
+        <input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-label="Type a command and press Enter" placeholder="type help and press Enter">
+      </div>
+      <div class="term-hints" id="termHints">
+        <button data-cmd="scan">scan</button>
+        <button data-cmd="attack --netuid 143">attack --netuid 143</button>
+        <button data-cmd="subnets --filter bad">subnets --filter bad</button>
+        <button data-cmd="fixes">fixes</button>
+        <button data-cmd="help">help</button>
+      </div>
+    </div>
+    <p class="term-note">This terminal is a demo that lives entirely in this file. It runs no shell,
+      no Python and no network calls: commands are answered by the JavaScript model embedded above,
+      so nothing you type leaves your machine and nothing on your machine can be reached from here.
+      The real scanner is the CLI: <code>python -m adversary.cli scan</code>.</p>
   </section>
 
   <footer>
@@ -705,7 +850,11 @@ const cap = n => n==null||isNaN(n) ? "—" : (n>=1 ? fmt(n,0) : n>=0.001 ? fmt(n
 const cls = r => r>=60?"bad":r>=40?"warn":"ok";
 const slug = r => r>=60?"high risk":r>=40?"attention":"solid";
 
-/* sayı sayacı — 0'dan hedefe spring benzeri yumuşama */
+/* her veri metni HTML'e girmeden önce kaçırılır (XSS savunması) */
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* sayı sayacı: 0'dan hedefe spring benzeri yumuşama */
 function countUp(el, target, {dec=0, suffix="", dur=1100, prefix=""}={}){
   if(target==null || isNaN(target)){ el.textContent = "—"; return; }
   if(REDUCE){ el.textContent = prefix + fmt(target,dec) + suffix; return; }
@@ -746,15 +895,15 @@ const COMP = {likidite:"Liquidity impact", giris_maliyeti:"Entry cost", derinlik
               fiyat_sapmasi:"Price displacement", aktivite:"Activity", sahiplik:"Ownership"};
 const TR = [
   [/([\d.,]+) TAO ile giriş\/çıkış fiyatı %([\d.,]+) kaydırıyor \(sığ havuz — çıkış zor\)/,
-   "a $1 τ swap moves price $2% (shallow — hard to exit)"],
+   "a $1 τ swap moves price $2% (shallow, hard to exit)"],
   [/([\d.,]+) TAO ile giriş\/çıkış fiyatı %([\d.,]+) kaydırıyor \(derin havuz\)/,
    "a $1 τ swap moves price $2% (deep pool)"],
   [/([\d.,]+) UID kaydı ([\d.,eE+-]+) TAO \(≈([\d.,eE+-]+) alpha\) — Sybil için ucuz/,
-   "one UID costs $1 τ (≈$2 alpha) — cheap to Sybil-farm"],
+   "one UID costs $1 τ (≈$2 alpha), cheap to Sybil-farm"],
   [/([\d.,]+) UID kaydı ([\d.,eE+-]+) TAO \(≈([\d.,eE+-]+) alpha\) — makul/,
-   "one UID costs $1 τ (≈$2 alpha) — reasonable"],
-  [/havuzda ([\d.,]+) TAO rezerv — makul derinlik/,"pool reserve $1 τ — healthy depth"],
-  [/havuzda ([\d.,]+) TAO rezerv — sığ \(fiyat kolay oynar\)/,"pool reserve $1 τ — shallow (price moves easily)"],
+   "one UID costs $1 τ (≈$2 alpha), reasonable"],
+  [/havuzda ([\d.,]+) TAO rezerv — makul derinlik/,"pool reserve $1 τ, healthy depth"],
+  [/havuzda ([\d.,]+) TAO rezerv — sığ \(fiyat kolay oynar\)/,"pool reserve $1 τ, shallow (price moves easily)"],
   [/hacim\/piyasa değeri oranı ([\d.,]+)×/,"volume / market cap $1×"],
   [/spot ([\d.,]+) vs EMA ([\d.,]+) \(%([\d.,]+) sapma\)/,"spot $1 vs EMA $2 ($3% off)"],
   [/EMA fiyatı yok/,"no EMA price yet"],
@@ -792,7 +941,7 @@ countUp($("#k4"), net.riskli_sayisi, {});
   requestAnimationFrame(()=>{ arc.style.strokeDashoffset = C * (1 - exposed/100); });
   countUp($("#dialNum"), exposed, {dec:1, suffix:"%"});
   $("#dialK").innerHTML = `<b style="color:var(--ink-2);font-weight:600">${fmt(net.riskli_sayisi)}</b> subnets are high risk and
-    <b style="color:var(--ink-2);font-weight:600">${fmt(net.dikkat_sayisi)}</b> need attention —
+    <b style="color:var(--ink-2);font-weight:600">${fmt(net.dikkat_sayisi)}</b> need attention.
     ${fmt(net.ucuz_kayit_sayisi)} of ${fmt(net.subnet_sayisi)} price a UID below 0.001 τ.`;
 })();
 
@@ -844,7 +993,7 @@ function render(){
     const c = cls(r.risk);
     return `<div class="row" role="row" tabindex="0" data-n="${r.netuid}"
       aria-current="${selected && selected.netuid===r.netuid}" style="animation-delay:${Math.min(i*9,260)}ms">
-      <span class="uid">#${r.netuid}</span>
+      <span class="uid">#${esc(r.netuid)}</span>
       <span class="risk"><span class="num">${fmt(r.risk,1)}</span>
         <span class="bar"><i class="${c}" style="transform:scaleX(${Math.min(100,r.risk)/100})"></i></span></span>
       <span><span class="pill ${c}">${slug(r.risk)}</span></span>
@@ -923,12 +1072,12 @@ function detail(){
   }).join("");
   const finds = (s.findings||[]).slice(0,3).map(f=>{
     const [k,...rest] = f.split(":");
-    return `<div><b>${COMP[k.trim()]||k.trim()}</b> — ${trBody(rest.join(":").trim())}</div>`;
+    return `<div><b>${esc(COMP[k.trim()]||k.trim())}</b>: ${esc(trBody(rest.join(":").trim()))}</div>`;
   }).join("");
   box.innerHTML = `
     <div class="dhead">${gauge(s.risk)}
       <div>
-        <div class="t">Subnet #${s.netuid}
+        <div class="t">Subnet #${esc(s.netuid)}
           <span class="pill ${cls(s.risk)}">${slug(s.risk)}</span></div>
         <div class="s">alpha ${fmt(s.price_tao,6)} τ · mcap ${cap(s.market_cap_tao)} τ<br>
           burn ${s.burn_tao==null?"—":fmt(s.burn_tao,5)} τ · vol ${fmt(s.volume_tao,0)} τ ·
@@ -1011,11 +1160,11 @@ function sim(sync){
   $("#vS").textContent=(p.stake*100).toFixed(0)+"%"; $("#vE").textContent=p.emission;
 
   const micro = (selected.reserve_tao||0) < 250;
-  $("#assume").innerHTML = `pricing subnet <b>#${selected.netuid}</b> · UID burn <b>${p.burn.toFixed(5)} τ</b>
+  $("#assume").innerHTML = `pricing subnet <b>#${esc(selected.netuid)}</b> · UID burn <b>${p.burn.toFixed(5)} τ</b>
     · validator stake floor <b>${fmt(p.assumedStake,0)} τ</b> (pool reserve ${fmt(selected.reserve_tao,0)} τ)
     · emission <b>${p.emission} τ/day</b> · γ ${p.gamma}` +
     (micro ? ` <b style="color:var(--bad)">micro-pool</b>: under 250 τ there is no capital an attacker
-      has to lock, so these subnets cannot defend their emission — the fix is a burn floor, not more liquidity.` : "");
+      has to lock, so these subnets cannot defend their emission. The fix is a burn floor, not more liquidity.` : "");
 
   const list = runAttacks(p), sc = attackScore(list);
   const verdict = sc>=55?["mechanism is weak","bad"]:sc>=30?["needs tuning","warn"]:["resilient","ok"];
@@ -1064,6 +1213,273 @@ $("#refresh").onclick = async () => {
   }catch(e){ /* çevrimdışı önizleme: gömülü anlık görüntü kalır */ }
   b.textContent = eski; b.disabled = false;
 };
+
+
+/* ============================ gömülü terminal (yerel demo) ============================
+   Güvenlik: kabuk yok, eval yok, ağ yok. Komut beyaz listesi + textContent çıktısı.
+   Her komut, sayfaya gömülü anlık görüntü ve aynı Yuma-lite modeliyle yanıtlanır.
+   ==================================================================================== */
+const term = (() => {
+  const out = $("#termOut"), inp = $("#termIn");
+  if(!out || !inp) return null;
+  let hist = [], hi = -1;
+
+  const put = (text = "", cls = "") => {
+    const d = document.createElement("div");
+    d.className = "ln" + (cls ? " " + cls : "");
+    d.textContent = text;                       // innerHTML YOK
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
+    return d;
+  };
+  const rule = (ch = "─", n = 46) => put(ch.repeat(n), "dim");
+
+  function banner(){
+    put("ADVERSARY · local session", "acc");
+    put("mechanism red-team for Bittensor subnets", "dim");
+    put(`snapshot: block ${fmt(DATA.block)} · ${fmt(net.subnet_sayisi)} subnets · ${fmt(net.benzersiz_sahip)} owners`, "dim");
+    put("");
+    put("This session runs in your browser on the embedded snapshot.", "dim");
+    put("No shell, no network, no keys. Type 'help' for commands.", "dim");
+    put("");
+  }
+
+  function findSubnet(id){
+    return rows.find(r => String(r.netuid) === String(id)) || null;
+  }
+
+  const CMDS = {
+    help(){
+      put("Commands", "acc"); rule();
+      const rowsHelp = [
+        ["scan", "score every subnet from the embedded snapshot"],
+        ["subnets [--filter bad|warn|ok] [--top N]", "ranked list of subnets"],
+        ["show <netuid>", "one subnet: components and findings"],
+        ["attack <netuid> [--k 8] [--m 8] [--stake 0.15]", "price four attacks against it"],
+        ["fixes", "what to fix first, network wide"],
+        ["theme [light|dark]", "switch the dashboard theme"],
+        ["clear", "clear this screen"],
+        ["about", "what this page is, and what it is not"],
+      ];
+      rowsHelp.forEach(([c, d]) => { put("  " + c.padEnd(0), "cmd"); put("      " + d, "dim"); });
+      put("");
+      put("tip: ↑ / ↓ walks your command history.", "dim");
+    },
+    about(){
+      put("Adversary scores Bittensor subnet incentive mechanisms and prices attacks", "");
+      put("against them in TAO per day. The scanner talks to Finney directly and derives", "");
+      put("storage keys itself, so it needs no indexer and no API key.", "");
+      put("");
+      put("This page is a static snapshot built by tools/build_web.py.", "dim");
+      put("The model is Yuma-lite: close to the protocol, not protocol-exact.", "dim");
+      put("Numbers here are a lower bound on attack cost, never a guarantee.", "dim");
+    },
+    scan(){
+      put(`scanning snapshot (block ${fmt(DATA.block)}) ...`, "dim");
+      put("");
+      put(`subnets scored      ${fmt(net.subnet_sayisi)}`, "");
+      put(`unique owners       ${fmt(net.benzersiz_sahip)}`, "");
+      put(`network market cap  ${fmt(net.toplam_piyasa_degeri_tao)} τ`, "");
+      put(`median per subnet   ${fmt(net.medyan_piyasa_degeri_tao)} τ`, "");
+      put("");
+      put(`high risk           ${fmt(net.riskli_sayisi)}`, "bad");
+      put(`attention           ${fmt(net.dikkat_sayisi)}`, "warn");
+      put(`solid               ${fmt(net.saglam_sayisi)}`, "ok");
+      put(`cheap UID (<0.001τ) ${fmt(net.ucuz_kayit_sayisi)} of ${fmt(net.subnet_sayisi)}`, "bad");
+      put("");
+      put("top 5 by risk", "acc"); rule();
+      [...rows].sort((a,b)=>b.risk-a.risk).slice(0,5).forEach(r=>{
+        put(`  #${String(r.netuid).padEnd(5)} risk ${fmt(r.risk,1).padStart(5)}   ${slug(r.risk).padEnd(10)} ${
+          r.slip10==null?"":`10τ impact ${fmt(r.slip10,2)}%`}`, cls(r.risk)==="bad"?"bad":cls(r.risk)==="warn"?"warn":"ok");
+      });
+      put("");
+      put("exit code 1 (CI gate) when any subnet scores 55 or higher.", "dim");
+      return true;
+    },
+    subnets(args){
+      const f = (args.filter || "all").toLowerCase();
+      const top = Math.max(1, Math.min(40, parseInt(args.top || "10", 10) || 10));
+      let list = rows.filter(r => f === "all" || cls(r.risk) === f);
+      list.sort((a,b)=>b.risk-a.risk);
+      put(`${list.length} subnets match (${f}) · showing ${Math.min(top, list.length)}`, "acc"); rule();
+      list.slice(0, top).forEach(r=>{
+        put(`  #${String(r.netuid).padEnd(5)} ${fmt(r.risk,1).padStart(5)}  ${slug(r.risk).padEnd(10)} mcap ${cap(r.market_cap_tao)} τ`, );
+      });
+      put("");
+      put("use: show <netuid> for detail, attack <netuid> to price it", "dim");
+      return true;
+    },
+    show(args){
+      const id = args._[0] || args.netuid;
+      if(!id){ put("show needs a netuid, e.g. show 143", "bad"); return false; }
+      const s = findSubnet(id);
+      if(!s){ put(`no subnet #${String(id).slice(0,12)} in this snapshot`, "bad"); return false; }
+      put(`subnet #${s.netuid} · ${slug(s.risk)} (${fmt(s.risk,1)}/100)`, "acc"); rule();
+      put(`alpha price     ${fmt(s.price_tao,6)} τ`);
+      put(`market cap      ${cap(s.market_cap_tao)} τ`);
+      put(`UID burn        ${s.burn_tao==null?"n/a":fmt(s.burn_tao,5)+" τ"}`);
+      put(`pool reserve    ${fmt(s.reserve_tao,0)} τ`);
+      put(`10τ impact      ${s.slip10==null?"n/a":fmt(s.slip10,2)+"%"}`);
+      put("");
+      put("components", "acc");
+      Object.entries(s.components||{}).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
+        put(`  ${(COMP[k]||k).padEnd(20)} ${String(Math.round(v)).padStart(3)}`, cls(v)==="bad"?"bad":cls(v)==="warn"?"warn":"ok");
+      });
+      put("");
+      put("findings", "acc");
+      (s.findings||[]).forEach(f=>{
+        const [k, ...rest] = f.split(":");
+        put(`  ${(COMP[k.trim()]||k.trim())}: ${trBody(rest.join(":").trim())}`, "dim");
+      });
+      return true;
+    },
+    attack(args){
+      const id = args._[0] || args.netuid || (selected && selected.netuid);
+      const s = findSubnet(id);
+      if(!s){ put(`no subnet #${String(id).slice(0,12)} in this snapshot`, "bad"); return false; }
+      const k = Math.max(1, Math.min(64, parseInt(args.k || "8", 10) || 8));
+      const m = Math.max(2, Math.min(64, parseInt(args.m || "8", 10) || 8));
+      const stake = Math.max(0.01, Math.min(0.95, parseFloat(args.stake || "0.15") || 0.15));
+      const burn = s.burn_tao != null ? s.burn_tao : 0.0005;
+      const assumedStake = Math.max(250, Math.round(s.reserve_tao || 250));
+      const p = { nMiners:64, k, m, stake, emission:20, gamma:3.0, copyPen:0,
+                  commitReveal:false, burn, assumedStake };
+      if(!args._[0] && !args.netuid) put(`(no netuid given, using the subnet selected above)`, "dim");
+      put(`pricing attacks on #${s.netuid} · k=${k} m=${m} stake=${stake}`, "dim");
+      put("");
+      put(reserveLine(s, burn, assumedStake), "dim");
+      put("");
+      const list = runAttacks(p), sc = attackScore(list);
+      rule();
+      list.forEach(r=>{
+        const [v, why, c] = verdictOf(r);
+        put(`  ${r.nm.padEnd(9)} ${v.padEnd(11)} ${why}`, c === "bad" ? "bad" : c === "warn" ? "warn" : "ok");
+        put(`            captures ${(r.share*100).toFixed(2)}% · ${r.gain.toFixed(3)} τ/day · cost ${fmt(r.cost,3)} τ` +
+            (r.roi == null ? "" : ` · ROI ${r.roi>0?"+":""}${Math.round(r.roi)}%`) +
+            (r.apy == null ? "" : ` · APY ${r.apy>999?">999":Math.round(r.apy)}%`), "dim");
+      });
+      rule();
+      const weak = sc >= 55;
+      put(`mechanism score ${sc}/100 · ${weak ? "weak" : sc >= 30 ? "needs tuning" : "resilient"}`,
+          weak ? "bad" : sc >= 30 ? "warn" : "ok");
+      put(`exit code ${weak ? 1 : 0}`, weak ? "bad" : "ok");
+      put("");
+      put("recommendations", "acc");
+      recommendations(list).forEach(r => put("  · " + r, "dim"));
+      return true;
+    },
+    fixes(){
+      put("what to fix first", "acc"); rule();
+      put(`registration  ${net.ucuz_kayit_sayisi ?? "?"} of ${net.subnet_sayisi ?? "?"} subnets price a UID below 0.001 τ.`);
+      put("              A Sybil farm costs less than a transfer here.");
+      put(`depth         median pool reserve ${fmt(net.medyan_rezerv_tao,0)} τ.`);
+      put("              A 10 τ swap already moves the shallowest pools.");
+      put(`concentration ${net.benzersiz_sahip ?? "?"} owners for ${net.subnet_sayisi ?? "?"} subnets, largest runs ${net.tekil_sahip_subnet_sayisi ?? "?"} (property name differs).`);
+      return true;
+    },
+    theme(args){
+      const want = (args._[0] || "").toLowerCase();
+      const next = want === "dark" || want === "light" ? want
+        : (document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      document.documentElement.dataset.theme = next;
+      try{ localStorage.setItem("adv-theme", next); }catch(e){}
+      put(`theme set to ${next}`, "ok");
+      return true;
+    },
+    clear(){ out.replaceChildren(); banner(); return false; },
+  };
+
+  function reserveLine(s, burn, assumedStake){
+    return `UID burn ${burn.toFixed(5)} τ · validator stake floor ${fmt(assumedStake,0)} τ ` +
+           `(pool reserve ${fmt(s.reserve_tao,0)} τ) · emission 20 τ/day · γ 3.0`;
+  }
+  function recommendations(list){
+    const recs = [];
+    const sy = list.find(r => r.nm === "sybil");
+    if(sy && sy.roi != null && sy.roi >= 100)
+      recs.push(`raise the UID burn about ${Math.ceil((sy.roi+100)/100)}x so Sybil ROI turns negative`);
+    const fr = list.find(r => r.nm === "freeride");
+    if(fr && fr.roi != null && fr.roi > 0)
+      recs.push("free-riding a zero-work UID pays here, so raise registration cost or add new-UID immunity");
+    recs.push("enable commit-reveal weights plus a copy penalty");
+    recs.push("sharpen validator discrimination (γ ≥ 3)");
+    return recs;
+  }
+
+  /* --- komut ayrıştırma (beyaz liste: eval yok) --- */
+  function parse(raw){
+    const parts = raw.trim().split(/\s+/).filter(Boolean);
+    const name = (parts.shift() || "").toLowerCase();
+    const args = { _: [] };
+    for(let i = 0; i < parts.length; i++){
+      const t = parts[i];
+      if(t.startsWith("--")){
+        const key = t.slice(2).toLowerCase();
+        if(!["k","m","stake","filter","top","netuid"].includes(key)){ args.__bad = t; break; }
+        const val = parts[i+1] && !parts[i+1].startsWith("--") ? parts[++i] : "1";
+        args[key] = val;
+      } else {
+        args._.push(t);
+      }
+    }
+    return { name, args };
+  }
+
+  function run(raw){
+    const text = String(raw || "").trim();
+    put("adversary ▸ " + text.slice(0, 160), "cmd");
+    if(!text) return;
+    hist.unshift(text); hist = hist.slice(0, 50); hi = -1;
+    const { name, args } = parse(text);
+    if(args.__bad){ put(`unknown flag ${String(args.__bad).slice(0,20)}. try: help`, "bad"); return; }
+    const fn = Object.prototype.hasOwnProperty.call(CMDS, name) ? CMDS[name] : null;
+    if(!fn){
+      put(`unknown command: ${name.slice(0, 24)}. try: help`, "bad");
+      return;
+    }
+    try{ fn(args); }
+    catch(e){ put("command failed: " + String(e && e.message || e).slice(0, 120), "bad"); }
+  }
+
+  inp.addEventListener("keydown", e => {
+    if(e.key === "Enter"){ const v = inp.value; inp.value = ""; run(v); }
+    else if(e.key === "ArrowUp"){ if(hist.length){ hi = Math.min(hi + 1, hist.length - 1); inp.value = hist[hi]; e.preventDefault(); } }
+    else if(e.key === "ArrowDown"){ if(hist.length){ hi = Math.max(hi - 1, -1); inp.value = hi < 0 ? "" : hist[hi]; e.preventDefault(); } }
+  });
+  out.addEventListener("click", () => inp.focus());
+  $("#term")?.addEventListener("click", e => { if(!e.target.closest("button")) inp.focus(); });
+  document.querySelectorAll("#termHints button").forEach(b => {
+    b.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const c = b.dataset.cmd || b.textContent;
+      inp.value = ""; run(c);
+      inp.focus();
+    });
+  });
+
+  banner();
+  return { run };
+})();
+
+/* ============================ hero kartı: imlece tepki veren ışık ============================ */
+(function heroGlow(){
+  const card = document.querySelector(".hero-card");
+  if(!card || REDUCE || !matchMedia("(pointer: fine)").matches) return;
+  const glow = document.createElement("div");
+  glow.className = "glow"; glow.setAttribute("aria-hidden", "true");
+  card.appendChild(glow);
+  let raf = 0, px = 0, py = 0;
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    px = e.clientX - r.left - r.width / 2;
+    py = e.clientY - r.top - r.height / 2;
+    if(!raf) raf = requestAnimationFrame(() => {
+      glow.style.transform = `translate(${px * .35}px, ${py * .35}px)`;
+      raf = 0;
+    });
+  }, {passive: true});
+  card.addEventListener("pointerleave", () => { glow.style.transform = "translate(0,0)"; });
+})();
 
 /* görünür alana girince bir kez yükselterek aç (içerik zaten görünür) */
 (function reveals(){

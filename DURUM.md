@@ -7,6 +7,8 @@
 | Tarayıcı (146 subnet, risk skoru) | ✅ canlı zincirden çalışıyor | `adversary/metrics.py`, `chain.py` |
 | Saldırı simülatörü (Sybil / kopya / kartel / bedavacı) | ✅ fiyatlıyor, TAO/gün | `adversary/attacks.py` |
 | Panel (tek dosya HTML) | ✅ | `web/index.html`, `docs/screenshot.png` |
+| Gömülü terminal (tarayıcıda, yerel) | ✅ | `#try` bölümü: scan / attack / show / subnets / fixes |
+| Güvenlik sertleştirme | ✅ | CSP, kaçış, hız sınırı, parametre sıkıştırma, 127.0.0.1 varsayılan |
 | CLI + CI çıkış kodu | ✅ `exit 1` zayıf mekanizmada | `adversary/cli.py` |
 | **İngilizce çıktı** (`--lang en`) | ✅ yeni — jüri Türkçe okuyamaz | `adversary/i18n.py` |
 | Testler | ✅ 14 kontrol | `tests/test_all.py` |

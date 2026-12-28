@@ -148,7 +148,8 @@ def main(argv: list[str] | None = None) -> int:
     a.set_defaults(func=cmd_attack)
 
     sv = sub.add_parser("serve", help="web paneli")
-    sv.add_argument("--host", default="0.0.0.0")
+    sv.add_argument("--host", default="127.0.0.1",
+                    help="127.0.0.1 = sadece yerel (varsayılan), 0.0.0.0 = ağa aç")
     sv.add_argument("--port", type=int, default=8080)
     sv.set_defaults(func=cmd_serve)
 
