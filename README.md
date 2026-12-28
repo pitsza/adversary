@@ -49,6 +49,9 @@ No dashboard tells you that today.
 * **Pitch deck:** [`docs/pitch.pptx`](docs/pitch.pptx) · written pitch for the HackQuest
   form: [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 * **Offline dashboard:** `web/index.html` opens straight from disk (snapshot embedded).
+  Minimal by design — one accent colour, generous whitespace, no chrome competing with the data.
+  Light/dark theme (persisted), keyboard-selectable risk board, animated mechanism score, and
+  no motion for visitors who ask for reduced motion.
 
 ### Output language
 
