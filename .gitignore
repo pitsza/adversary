@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
-data/attack-*.json
-keys.json
-probe*.py
-*.log
+demo/_video/
+demo/_*.png
+*.webm

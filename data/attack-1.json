@@ -1,0 +1,87 @@
+{
+ "result": {
+  "params": {
+   "n_miners": 64,
+   "n_validators": 16,
+   "burn_tao": 0.0005,
+   "alpha_price_tao": 0.004887183,
+   "emission_tao_day": 20.0,
+   "miner_quality_avg": 0.6,
+   "quality_dispersion": 0.25,
+   "gamma": 3.0,
+   "validator_stake_gini": 0.5,
+   "self_weight_allowed": false,
+   "copy_penalty": 0.0,
+   "commit_reveal": false,
+   "immunity_blocks": 0,
+   "tempo_blocks": 360,
+   "extra": {}
+  },
+  "attacks": [
+   {
+    "attack": "sybil",
+    "baslik": "8 sahte UID ile emisyon sömürüsü",
+    "attacker_share_pct": 0.0,
+    "honest_share_pct": 100.0,
+    "attacker_tao_day": 0.0,
+    "cost_tao": 0.004,
+    "roi_pct": -99.1,
+    "honest_dilution_pct": 0.0,
+    "verdict": "DAYANIKLI: saldırı zararlı (×0.01)",
+    "detail": {
+     "n_uids": 72,
+     "gamma": 3.0,
+     "burn_tao": 0.0005
+    }
+   },
+   {
+    "attack": "copy",
+    "baslik": "Validator oy kopyalama (stake payı %5)",
+    "attacker_share_pct": 5.0,
+    "attacker_tao_day": 0.41,
+    "cost_tao": 0.0,
+    "roi_pct": null,
+    "honest_dilution_pct": 5.0,
+    "verdict": "YÜKSEK RİSK: iş yapmadan dividend",
+    "detail": {
+     "commit_reveal": false,
+     "copy_penalty": 0.0
+    }
+   },
+   {
+    "attack": "cartel",
+    "baslik": "8 madenci + %15 stake ile kartel",
+    "attacker_share_pct": 15.0,
+    "attacker_tao_day": 2.46,
+    "cost_tao": 0.004,
+    "roi_pct": 61400.0,
+    "honest_dilution_pct": 15.0,
+    "verdict": "ZAYIF: saldırı 615.0× kârlı",
+    "detail": {
+     "m": 8,
+     "validator_stake": 0.15
+    }
+   },
+   {
+    "attack": "freeride",
+    "baslik": "Sıfır iş yapan UID (uniform oy varsayımı)",
+    "attacker_share_pct": 1.54,
+    "attacker_tao_day": 0.1262,
+    "cost_tao": 0.0005,
+    "roi_pct": 25130.8,
+    "honest_dilution_pct": 1.54,
+    "verdict": "ZAYIF: saldırı 252.3× kârlı",
+    "detail": {
+     "n_uids": 65
+    }
+   }
+  ],
+  "attackability": 37.5,
+  "verdict": "dikkat"
+ },
+ "recommendations": [
+  "Commit-reveal oylamayı aç: oy kopyalama ve sondan bakma (last-look) saldırısını pahalı hâle getirir.",
+  "Kopya oy cezası ekle (pay × 0.2): kopyalayan validator dividend kaybeder.",
+  "Yeni UID'lere immunity (ör. 7200 blok) tanı: Sybil kaydı anında emisyon kapamaz, maliyeti artar."
+ ]
+}

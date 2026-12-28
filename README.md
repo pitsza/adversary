@@ -41,6 +41,27 @@ No dashboard tells you that today.
 
 ---
 
+## Demo (2 min, no setup)
+
+* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — live scan at a real block height, the risk
+  board, a priced attack on subnet 78 (copying earns **1,197% APY** → `MECHANISM WEAK`),
+  and the parameter deltas that fix it.
+* **Pitch deck:** [`docs/pitch.pptx`](docs/pitch.pptx) · written pitch for the HackQuest
+  form: [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
+* **Offline dashboard:** `web/index.html` opens straight from disk (snapshot embedded).
+
+### Output language
+
+The codebase is written in Turkish (team language); the CLI speaks English with
+`--lang en` (or `ADVERSARY_LANG=en`) — that is what the demo and the screenshots use.
+
+```bash
+python -m adversary.cli scan --lang en
+python -m adversary.cli attack --netuid 78 --k 16 --lang en
+```
+
+---
+
 ## Quickstart
 
 ```bash
@@ -52,7 +73,7 @@ python -m adversary.cli scan --json data/live.json   # scan all subnets
 python -m adversary.cli attack --netuid 1            # attack report (exit 1 if weak)
 python -m adversary.cli serve                        # dashboard on :8080
 python tools/build_web.py                            # rebuild offline dashboard
-python tests/test_all.py                             # 20+ unit tests, no network
+python tests/test_all.py                             # 14 checks, no network
 ```
 
 The dashboard is a **single self-contained HTML file** (`web/index.html`, snapshot

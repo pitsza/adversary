@@ -1,0 +1,20 @@
+yazıldı: data/live.json
+Bittensor ağı · blok 9818680 · 146 subnet
+toplam piyasa değeri 9,295,257 TAO · sağlam 125 / dikkat 11 / riskli 10
+
+netuid   risk etiket             mcap TAO   burn TAO  10TAO etki  en zayıf halka
+   143   69.6 🔴 yüksek risk           0.0    0.00076       7.90%  likidite=100
+   109   68.7 🔴 yüksek risk           0.0    0.00050       6.89%  likidite=100
+   144   68.1 🔴 yüksek risk           0.0    0.00052       6.46%  likidite=100
+    78   67.7 🔴 yüksek risk         571.0    0.01000      10.47%  likidite=100
+   145   67.7 🔴 yüksek risk           0.0    0.00889       6.34%  likidite=100
+   142   65.9 🔴 yüksek risk           0.0    0.00050       5.09%  likidite=100
+   138   63.6 🔴 yüksek risk           0.0    0.10000       5.20%  likidite=100
+   137   63.3 🔴 yüksek risk         222.7    0.20000       7.58%  likidite=100
+   134   63.0 🔴 yüksek risk         240.7    0.00050       5.69%  likidite=100
+   139   62.4 🔴 yüksek risk         366.5    0.08345       4.77%  likidite=95
+   133   56.1 🟠 dikkat              492.2    0.10000       5.06%  likidite=100
+    47   52.9 🟠 dikkat              690.0    0.25000       9.80%  likidite=100
+    70   49.9 🟠 dikkat              645.6    0.00050       3.88%  giris_maliyeti=100
+   136   48.2 🟠 dikkat            1,583.0    0.10000       2.09%  giris_maliyeti=95
+    76   47.7 🟠 dikkat            1,960.5    0.00050       2.70%  giris_maliyeti=100

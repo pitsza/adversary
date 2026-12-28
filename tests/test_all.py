@@ -132,4 +132,15 @@ if os.path.exists(live_path):
 else:
     ok("data/live.json yok (test atlandı)")
 
+# ---------------------------------------------------------------- i18n (EN)
+from adversary import i18n as _i18n
+
+assert _i18n.tr2en("ZAYIF: saldırı 252.3× kârlı") == "WEAK: attack 252.3× profitable"
+assert _i18n.tr2en("DAYANIKLI: saldırı zararlı (×0.01)").startswith("RESISTANT:")
+assert _i18n.tr2en("🔴 yüksek risk") == "🔴 high risk"
+assert _i18n.tr2en("hacim/piyasa değeri oranı 0.42×") == "volume/market-cap ratio 0.42×"
+assert _i18n.tr2en("likidite=100") == "liquidity=100"
+assert _i18n.tr2en("bilinmeyen metin") == "bilinmeyen metin"      # tanınmazsa aynen
+ok("i18n: verdict/gerekçe/etiket/bileşen çevirisi + tanınmaz metin aynen geçer")
+
 print(f"\ntoplam {_ok} kontrol geçti")
