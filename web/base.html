@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADVERSARY — Bittensor subnet incentive red-team</title>
+<style>
+  :root{
+    --bg:#08090f; --bg2:#0d0f18; --card:#12141f; --card2:#171a27; --line:#232738;
+    --txt:#e8eaf3; --dim:#8b90a8; --dim2:#606580;
+    --vio:#7c5cff; --vio2:#a78bfa; --cy:#22d3ee;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 15% -10%,#1b1740 0%,transparent 60%),
+               radial-gradient(900px 500px at 100% 0%,#0b2b33 0%,transparent 55%),
+               var(--bg);
+    color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--vio2);text-decoration:none}
+  .wrap{max-width:1440px;margin:0 auto;padding:22px 26px 70px}
+  /* ---------- top ---------- */
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.14em}
+  .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--vio),#22d3ee);
+        display:grid;place-items:center;font-size:15px;color:#06070c;font-weight:900}
+  .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#0f1120;
+        color:var(--dim);border-radius:999px;padding:6px 12px;font-size:12px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pz 2.4s infinite}
+  @keyframes pz{0%,100%{opacity:1}50%{opacity:.35}}
+  .spacer{flex:1}
+  .btn{border:1px solid var(--line);background:#12141f;color:var(--txt);border-radius:10px;
+       padding:9px 14px;font-size:13px;cursor:pointer;transition:.15s}
+  .btn:hover{background:#1b1f2f;border-color:#333a52}
+  .btn.primary{background:linear-gradient(135deg,var(--vio),#5b8cff);border:0;font-weight:600}
+  /* ---------- kpis ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .kpi{background:linear-gradient(180deg,var(--card),#0e1018);border:1px solid var(--line);
+       border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+  .kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
+              background:linear-gradient(90deg,var(--vio),transparent)}
+  .kpi .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);margin-bottom:8px}
+  .kpi .val{font-size:26px;font-weight:750;letter-spacing:-.02em}
+  .kpi .sub{font-size:12px;color:var(--dim);margin-top:6px}
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:1080px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+           padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600;display:flex;
+           align-items:center;gap:10px}
+  .card h2 .n{margin-left:auto;color:var(--dim2);letter-spacing:0;text-transform:none;font-size:12px}
+  /* ---------- table ---------- */
+  .tools{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+  input[type=search]{flex:1;min-width:160px;background:#0c0e17;border:1px solid var(--line);border-radius:10px;
+        color:var(--txt);padding:9px 12px;font-size:13px;outline:none}
+  input[type=search]:focus{border-color:var(--vio)}
+  .chip{border:1px solid var(--line);background:#0c0e17;border-radius:999px;padding:6px 11px;font-size:12px;
+        color:var(--dim);cursor:pointer}
+  .chip.on{background:#1a1533;border-color:var(--vio);color:#cfc4ff}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{position:sticky;top:0;background:#101322;color:var(--dim2);font-weight:600;font-size:11px;
+           letter-spacing:.1em;text-transform:uppercase;text-align:right;padding:10px 12px;cursor:pointer;
+           border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th:first-child,thead th:nth-child(2){text-align:left}
+  tbody td{padding:11px 12px;text-align:right;border-bottom:1px solid #1a1d2b;font-variant-numeric:tabular-nums}
+  tbody td:first-child,tbody td:nth-child(2){text-align:left}
+  tbody tr{cursor:pointer;transition:.12s}
+  tbody tr:hover{background:#141828}
+  tbody tr.sel{background:#191436;box-shadow:inset 3px 0 0 var(--vio)}
+  .uid{font-family:var(--mono);color:var(--dim);font-size:12px}
+  .name{font-weight:600}
+  .bar{height:5px;border-radius:99px;background:#1e2233;overflow:hidden;min-width:64px}
+  .bar>i{display:block;height:100%;border-radius:99px}
+  .lbl{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .lbl.ok{color:#7ee2a8;border-color:#1c5137;background:#0e2018}
+  .lbl.warn{color:#ffcc7a;border-color:#5c4416;background:#1d1608}
+  .lbl.bad{color:#ff9c9c;border-color:#5d2020;background:#1f0d0d}
+  .tblwrap{max-height:560px;overflow:auto}
+  .tblwrap::-webkit-scrollbar{width:9px}
+  .tblwrap::-webkit-scrollbar-thumb{background:#252a3d;border-radius:9px}
+  /* ---------- detail ---------- */
+  .detail{padding:16px 18px}
+  .dhead{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .gauge{width:84px;height:84px;position:relative;flex:0 0 auto}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .num{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:750}
+  .dmeta{flex:1;min-width:0}
+  .dmeta .t{font-size:17px;font-weight:700;margin-bottom:3px}
+  .dmeta .s{font-size:12px;color:var(--dim);font-family:var(--mono);word-break:break-all}
+  .comp{margin:10px 0}
+  .comp .row{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12px}
+  .comp .row .k{width:112px;color:var(--dim);text-transform:capitalize}
+  .comp .row .bar{flex:1}
+  .comp .row .v{width:34px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+  .find{font-size:12px;color:var(--dim);line-height:1.7;border-left:2px solid var(--line);padding-left:10px;margin:12px 0}
+  .find b{color:var(--txt);font-weight:600}
+  /* ---------- simulator ---------- */
+  .sim{border-top:1px solid var(--line);padding:14px 18px 18px;background:linear-gradient(180deg,#0e1018,transparent)}
+  .sim h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+  .sliders{display:grid;gap:10px;margin-bottom:14px}
+  .sl{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;font-size:12px;color:var(--dim)}
+  input[type=range]{-webkit-appearance:none;height:4px;border-radius:99px;background:#232738;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+      background:var(--vio);border:2px solid #0b0d16;cursor:pointer}
+  .sl .v{text-align:right;color:var(--txt);font-variant-numeric:tabular-nums}
+  .atk{display:grid;gap:8px}
+  .atkrow{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;
+          background:#0c0e17;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .atkrow .nm{font-weight:600;font-size:12.5px}
+  .atkrow .vd{font-size:11px;margin-top:2px}
+  .atkrow .v{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:2px}
+  .recs{margin-top:12px;font-size:12px;color:var(--dim);line-height:1.75}
+  .recs b{color:#cfc4ff}
+  .scorebadge{display:inline-flex;align-items:center;gap:8px;font-size:12px;border:1px solid var(--line);
+    background:#0c0e17;border-radius:999px;padding:6px 12px;margin-bottom:12px}
+  /* ---------- method ---------- */
+  .method{margin-top:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media(max-width:1080px){.method{grid-template-columns:1fr}}
+  .method .card{padding:0}
+  .method .body{padding:16px 18px;font-size:12.5px;color:var(--dim);line-height:1.8}
+  .method .body b{color:var(--txt)}
+  pre{background:#07080e;border:1px solid var(--line);border-radius:12px;padding:13px 15px;overflow:auto;
+      font-family:var(--mono);font-size:12px;color:#b9c0da;line-height:1.7}
+  code.k{color:var(--vio2)}
+  footer{margin-top:26px;color:var(--dim2);font-size:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="mark">A</span>ADVERSARY</div>
+    <span class="pill"><span class="dot"></span> live · Finney block <span id="blk">—</span></span>
+    <span class="pill" id="net">—</span>
+    <div class="spacer"></div>
+    <button class="btn" id="refresh">↻ refresh chain</button>
+    <button class="btn primary" onclick="document.getElementById('sim').scrollIntoView({behavior:'smooth'})">Run attack sim</button>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">Subnets scanned</div><div class="val" id="k1">—</div>
+      <div class="sub">direct from chain · no indexer API</div></div>
+    <div class="kpi"><div class="lab">Network market cap</div><div class="val" id="k2">—</div>
+      <div class="sub" id="k2s">—</div></div>
+    <div class="kpi"><div class="lab">Attention</div><div class="val" id="k3" style="color:var(--warn)">—</div>
+      <div class="sub">risk score 40–60</div></div>
+    <div class="kpi"><div class="lab">High risk</div><div class="val" id="k4" style="color:var(--bad)">—</div>
+      <div class="sub">farming / liquidity exposed</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Subnet risk board <span class="n" id="shown"></span></h2>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search subnet id…">
+        <span class="chip on" data-f="all">all</span>
+        <span class="chip" data-f="bad">high risk</span>
+        <span class="chip" data-f="warn">attention</span>
+        <span class="chip" data-f="ok">solid</span>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr>
+            <th data-s="netuid">netuid</th><th data-s="risk">risk</th><th>state</th>
+            <th data-s="market_cap_tao">mcap TAO</th><th data-s="burn_tao">burn TAO</th>
+            <th data-s="slip10">10 TAO impact</th><th>weakest link</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="sim">
+      <h2>Subnet detail <span class="n">click a row</span></h2>
+      <div class="detail" id="detail"></div>
+      <div class="sim">
+        <h3>Incentive attack simulator</h3>
+        <div class="scorebadge" id="attackability">—</div>
+        <div class="sliders">
+          <label class="sl">sybil UIDs
+            <input type="range" id="sK" min="1" max="64" value="8"><span class="v" id="vK">8</span></label>
+          <label class="sl">cartel miners
+            <input type="range" id="sM" min="2" max="64" value="8"><span class="v" id="vM">8</span></label>
+          <label class="sl">cartel stake %
+            <input type="range" id="sS" min="1" max="60" value="15"><span class="v" id="vS">15</span></label>
+          <label class="sl">emission TAO/day
+            <input type="range" id="sE" min="1" max="120" value="20"><span class="v" id="vE">20</span></label>
+        </div>
+        <div class="atk" id="atk"></div>
+        <div class="recs" id="recs"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="method">
+    <div class="card">
+      <h2>How it works — zero API keys</h2>
+      <div class="body">
+        <b>1. Chain reader.</b> The scanner talks to Finney over substrate JSON-RPC and derives storage
+        keys itself: <code class="k">twox128(pallet) + twox128(item) + identity(netuid)</code>.
+        Bittensor's per-subnet maps use the <b>Identity</b> hasher — most tooling misses this.
+        Bulk reads use <code class="k">state_queryStorageAt</code>, so 146 subnets ≈ 9 requests, no rate limits.<br>
+        <b>2. Risk score.</b> Six explainable components — liquidity impact (from the chain's own
+        <code class="k">swap_simSwapTaoForAlpha</code>), UID entry cost (burn), pool depth, turnover,
+        spot-vs-EMA displacement, and owner concentration (one coldkey owning many subnets).<br>
+        <b>3. Attack simulator.</b> A Yuma-lite model: validators weight miners ∝ quality<sup>γ</sup>,
+        stake-weighted consensus, 41/41/18 miner/validator/owner emission split. It prices four attacks —
+        Sybil UID farming, weight copying, cartel, free-riding — in <b>TAO per day, cost of attack, ROI and APY</b>.
+      </div>
+    </div>
+    <div class="card">
+      <h2>Same engine in CI</h2>
+      <div class="body" style="padding-bottom:0">
+        Subnet teams can gate a launch on mechanism robustness — the CLI exits non-zero when an attack is profitable.
+        <pre>pip install -r requirements.txt
+
+python -m adversary.cli scan
+python -m adversary.cli attack --netuid 1 --k 8 --m 8 --stake 0.15
+# → mekanizma skoru 30.7/100 · dikkat
+# exit code 1 if attackability ≥ 55 (CI gate)
+
+python -m adversary.cli serve   # this dashboard</pre>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>data: Bittensor finney (direct RPC)</span><span>·</span>
+    <span id="ts">—</span><span>·</span>
+    <span>assumptions documented in README · Yuma-lite ≠ protocol-exact</span>
+  </footer>
+</div>
+
+<script>
+/* ============================ data (injected) ============================ */
+const DATA = __SNAPSHOT_JSON__;
+
+/* ============================ helpers ============================ */
+const $ = s => document.querySelector(s);
+const fmt = (n, d=0) => (n===null||n===undefined||isNaN(n)) ? "—" :
+  Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls = r => r>=60?"bad":r>=40?"warn":"ok";
+const slug = r => r>=60?"high risk":r>=40?"attention":"solid";
+
+/* ============================ state ============================ */
+let rows = (DATA.subnets||[]).slice();
+let filter = "all", query = "", sortKey = "risk", sortDir = -1, selected = rows[0]||null;
+
+/* ============================ kpis ============================ */
+const net = DATA.network||{};
+$("#blk").textContent = fmt(DATA.block);
+$("#net").textContent = `${fmt(net.subnet_sayisi)} subnets · ${fmt(net.benzersiz_sahip)} owners`;
+$("#k1").textContent = fmt(net.subnet_sayisi);
+$("#k2").textContent = fmt(net.toplam_piyasa_degeri_tao) + " τ";
+$("#k2s").textContent = "median " + fmt(net.medyan_piyasa_degeri_tao) + " τ per subnet";
+$("#k3").textContent = fmt(net.dikkat_sayisi);
+$("#k4").textContent = fmt(net.riskli_sayisi);
+$("#ts").textContent = DATA.ts ? ("snapshot " + new Date(DATA.ts*1000).toISOString().replace("T"," ").slice(0,16) + " UTC") : "";
+
+/* ============================ table ============================ */
+function weak(c){ let k=null,v=-1; for(const [a,b] of Object.entries(c||{})) if(b>v){v=b;k=a;} return k?`${k} ${Math.round(v)}`:"—"; }
+
+function render(){
+  const tbody = $("#rows");
+  let list = rows.filter(r => {
+    const c = cls(r.risk);
+    if(filter==="bad" && c!=="bad") return false;
+    if(filter==="warn" && c!=="warn") return false;
+    if(filter==="ok" && c!=="ok") return false;
+    if(query && !String(r.netuid).includes(query)) return false;
+    return true;
+  });
+  list.sort((a,b)=>{
+    const av = a[sortKey]==null?-1:a[sortKey], bv = b[sortKey]==null?-1:b[sortKey];
+    return (av>bv?1:av<bv?-1:0)*sortDir;
+  });
+  $("#shown").textContent = `${list.length} shown`;
+  tbody.innerHTML = list.map(r=>`
+    <tr data-n="${r.netuid}" class="${selected&&selected.netuid===r.netuid?"sel":""}">
+      <td class="uid">#${r.netuid}</td>
+      <td>
+        <div class="row" style="display:flex;align-items:center;gap:9px">
+          <span class="name" style="min-width:34px">${fmt(r.risk,1)}</span>
+          <div class="bar" style="width:70px"><i style="width:${Math.min(100,r.risk)}%;
+            background:${r.risk>=60?"var(--bad)":r.risk>=40?"var(--warn)":"var(--ok)"}"></i></div>
+        </div>
+      </td>
+      <td><span class="lbl ${cls(r.risk)}">${slug(r.risk)}</span></td>
+      <td>${fmt(r.market_cap_tao,0)}</td>
+      <td>${r.burn_tao==null?"—":fmt(r.burn_tao,5)}</td>
+      <td>${r.slip10==null?"—":fmt(r.slip10,2)+"%"}</td>
+      <td style="text-align:left;color:var(--dim);font-size:12px">${weak(r.components)}</td>
+    </tr>`).join("");
+  tbody.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{
+    selected = rows.find(r=>r.netuid==tr.dataset.n);
+    render(); detail(); sim();
+  });
+}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); filter=c.dataset.f; render();
+});
+$("#q").oninput = e => { query=e.target.value.trim(); render(); };
+document.querySelectorAll("thead th[data-s]").forEach(th=>th.onclick=()=>{
+  const k=th.dataset.s; if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=-1;} render();
+});
+
+/* ============================ detail ============================ */
+function gauge(v){
+  const R=36, C=2*Math.PI*R, off=C*(1-Math.min(100,v)/100);
+  const col = v>=60?"#ef4444":v>=40?"#f59e0b":"#22c55e";
+  return `<div class="gauge"><svg width="84" height="84">
+    <circle cx="42" cy="42" r="${R}" stroke="#232738" stroke-width="8" fill="none"/>
+    <circle cx="42" cy="42" r="${R}" stroke="${col}" stroke-width="8" fill="none"
+      stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/>
+  </svg><div class="num">${fmt(v,1)}</div></div>`;
+}
+function detail(){
+  if(!selected){ $("#detail").innerHTML = "<p style='color:var(--dim)'>select a subnet</p>"; return; }
+  const s = selected, c = s.components||{};
+  const comps = Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div class="row"><span class="k">${k.replace(/_/g," ")}</span>
+      <div class="bar"><i style="width:${Math.min(100,v)}%;background:${
+        v>=60?"var(--bad)":v>=40?"var(--warn)":"var(--ok)"}"></i></div>
+      <span class="v">${Math.round(v)}</span></div>`).join("");
+  $("#detail").innerHTML = `
+    <div class="dhead">${gauge(s.risk)}
+      <div class="dmeta">
+        <div class="t">Subnet #${s.netuid} <span class="lbl ${cls(s.risk)}" style="margin-left:6px">${slug(s.risk)}</span></div>
+        <div class="s">alpha ${fmt(s.price_tao,6)} τ · mcap ${fmt(s.market_cap_tao,0)} τ ·
+          burn ${s.burn_tao==null?"—":fmt(s.burn_tao,5)} τ · vol ${fmt(s.volume_tao,0)} τ</div>
+      </div>
+    </div>
+    <div class="comp">${comps}</div>
+    <div class="find">${(s.findings||[]).slice(0,3).map(f=>{
+      const [k,...rest]=f.split(":"); return `<div><b>${k}</b>: ${rest.join(":")}</div>`;
+    }).join("")}</div>`;
+}
+
+/* ============================ Yuma-lite attack model (JS mirror) ============================ */
+const MINER=0.41, VAL=0.41;
+function weights(q, gamma){
+  const raw=q.map(x=>Math.pow(Math.max(0,x),Math.max(0.1,gamma)));
+  const s=raw.reduce((a,b)=>a+b,0);
+  return s<=0?q.map(()=>1/q.length):raw.map(x=>x/s);
+}
+function runAttacks(p){
+  const {nMiners,k,m,stake,emission,gamma,copyPen,commitReveal,assumedStake}=p;
+  const honest=[]; for(let i=0;i<nMiners;i++) honest.push(0.6);
+  const q=honest.concat(Array.from({length:k},()=>0.02));
+  const w=weights(q,gamma);
+  const minerPool=emission*MINER, valPool=emission*VAL, day=1;
+  const sybilShare=w.slice(nMiners).reduce((a,b)=>a+b,0);
+  const sybilGain=minerPool*sybilShare, sybilCost=k*Math.max(1e-9,p.burn);
+  const pen=Math.max(0,Math.min(1,1-(commitReveal&&copyPen<=0?0.85:copyPen)));
+  const copyStake=0.05, copyGain=valPool*copyStake*pen, copyCost=copyStake*assumedStake;
+  const cartelGain=minerPool*Math.min(1,stake)+valPool*stake, cartelCost=m*p.burn+stake*assumedStake;
+  const freeShare=1/(nMiners+1), freeGain=minerPool*freeShare, freeCost=Math.max(1e-9,p.burn);
+  const row=(nm,share,gain,cost,extra)=>({nm,share,gain,cost,roi:cost>0?(gain-cost)/cost*100:null,
+    apy:cost>0?gain*365/cost*100:null, ...extra});
+  return [
+    row("sybil", sybilShare, sybilGain, sybilCost),
+    row("copy", copyStake*pen, copyGain, copyCost),
+    row("cartel", Math.min(1,stake), cartelGain, cartelCost),
+    row("freeride", freeShare, freeGain, freeCost),
+  ];
+}
+function verdictOf(r){
+  if(r.apy!=null && ["copy","cartel"].includes(r.nm)){
+    if(r.apy>=100) return ["high risk", `copying pays ${Math.round(r.apy)}% APY`, "bad"];
+    if(r.apy>=30) return ["risky", `${Math.round(r.apy)}% APY`, "warn"];
+    return ["resilient", `${Math.round(r.apy)}% APY`, "ok"];
+  }
+  if(r.roi==null) return ["—","","warn"];
+  if(r.roi>=100) return ["weak", `attack ${(1+r.roi/100).toFixed(1)}× profitable`, "bad"];
+  if(r.roi>=0) return ["risky", `attack ${(1+r.roi/100).toFixed(2)}× profitable`, "warn"];
+  return ["resilient", `attack loses money`, "ok"];
+}
+function attackScore(rows){
+  let s=0;
+  rows.forEach(r=>{ const ref = r.apy!=null?Math.min(100,Math.max(0,r.apy/2)) :
+                    r.roi!=null?Math.min(100,Math.max(0,r.roi/2)) : 25; s+=ref; });
+  return Math.round(s/rows.length*10)/10;
+}
+function sim(){
+  if(!selected) return;
+  const p = {
+    nMiners: 64,
+    k: +$("#sK").value, m: +$("#sM").value, stake: +$("#sS").value/100,
+    emission: +$("#sE").value, gamma: 3.0,
+    copyPen: 0, commitReveal: false,
+    burn: selected.burn_tao || 0.0005,
+    assumedStake: Math.max(50, (selected.market_cap_tao||500) * 0.8)
+  };
+  $("#vK").textContent=p.k; $("#vM").textContent=p.m;
+  $("#vS").textContent=(p.stake*100).toFixed(0); $("#vE").textContent=p.emission;
+  const rows2 = runAttacks(p), sc = attackScore(rows2);
+  const verdict = sc>=55?["mechanism is weak","bad"]:sc>=30?["needs tuning","warn"]:["resilient","ok"];
+  $("#attackability").innerHTML = `mechanism score <b style="color:var(--${
+    verdict[1]==="bad"?"bad":verdict[1]==="warn"?"warn":"ok"})">${sc}/100</b> · ${verdict[0]}`;
+  $("#atk").innerHTML = rows2.map(r=>{
+    const [v,why,c]=verdictOf(r);
+    return `<div class="atkrow"><div class="nm">${r.nm}</div>
+      <div><div class="vd" style="color:var(--${c==="bad"?"bad":c==="warn"?"warn":"ok"})">
+        ${v} — ${why}</div>
+        <div class="v">captures ${(r.share*100).toFixed(2)}% · ${r.gain.toFixed(3)} τ/day ·
+        cost ${fmt(r.cost,3)} τ${r.roi==null?"":` · ROI ${r.roi>0?"+":""}${Math.round(r.roi)}%`}${
+        r.apy==null?"":` · APY ${Math.round(r.apy)}%`}</div></div></div>`;
+  }).join("");
+  const recs=[];
+  const sy = rows2.find(r=>r.nm==="sybil");
+  if(sy.roi!=null && sy.roi>=100) recs.push(`Raise the UID burn ~${Math.ceil((sy.roi+100)/100)}× — Sybil ROI flips negative.`);
+  const fr = rows2.find(r=>r.nm==="freeride");
+  if(fr.roi!=null && fr.roi>0) recs.push(`Free-riding a zero-work UID is profitable at this burn (${((1+fr.roi/100)).toFixed(1)}×). Raise registration cost or add immunity for new UIDs.`);
+  recs.push("Enable commit-reveal weights + copy penalty: weight copying loses its edge.");
+  recs.push("Sharpen validator discrimination (γ ≥ 3): low-quality UIDs collapse toward zero weight.");
+  $("#recs").innerHTML = "<b>Recommendations</b><br>" + recs.map(r=>"• "+r).join("<br>");
+}
+["sK","sM","sS","sE"].forEach(id=>$("#"+id).oninput=sim);
+
+/* ============================ refresh ============================ */
+$("#refresh").onclick = async () => {
+  const b=$("#refresh"); b.textContent="↻ scanning…"; b.disabled=true;
+  try{
+    const r = await fetch("/api/snapshot"); const j = await r.json();
+    if(j && j.subnets){ rows=j.subnets; selected=rows[0]; render(); detail(); sim();
+      $("#blk").textContent=fmt(j.block); }
+  }catch(e){ /* offline preview: keep embedded snapshot */ }
+  b.textContent="↻ refresh chain"; b.disabled=false;
+};
+
+/* ============================ init ============================ */
+render(); detail(); sim();
+</script>
+</body>
+</html>
