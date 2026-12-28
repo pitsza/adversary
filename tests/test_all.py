@@ -203,4 +203,19 @@ _sig = _ins.signature(_srvmod.serve)
 assert _sig.parameters["host"].default == "127.0.0.1"
 ok("sunucu: varsayılan olarak yalnız yerel makineye açılır")
 
+
+
+# ---------- 13) önizleme/sandbox dayanıklılığı ---------------------------
+# Sandbox'lı iframe'de localStorage ERİŞİMİ hata fırlatır; korumasız tek satır
+# tüm betiği öldürür ve sayfa boş kalır (canlıda yaşandı).
+assert "const depo" in _web and "catch(e){ return vars; }" in _web
+ok("panel: depolama erişimi güvenli sarmalayıcıdan geçiyor (sandbox'ta patlamaz)")
+
+assert 'localStorage.getItem("adv-theme")' not in _web
+assert _web.count("localStorage.") <= 2          # yalnız depo yardımcısının içinde
+ok("panel: korumasız localStorage çağrısı kalmadı")
+
+assert 'adımı atlandı' in _web
+ok("panel: açılış adımları tek tek korunuyor (biri patlarsa gerisi çalışır)")
+
 print(f"\ntoplam {_ok} kontrol geçti")

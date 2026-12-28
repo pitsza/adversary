@@ -843,6 +843,12 @@ const DATA = __SNAPSHOT_JSON__;
 
 /* ============================ yardımcılar ============================ */
 const $ = s => document.querySelector(s);
+
+/* güvenli depolama: sandbox'lı iframe / gizli mod / kota dolu → hata fırlatmaz */
+const depo = {
+  al(k, vars = null){ try{ return localStorage.getItem(k) ?? vars; }catch(e){ return vars; } },
+  yaz(k, v){ try{ localStorage.setItem(k, v); }catch(e){} },
+};
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt = (n, d=0) => (n===null||n===undefined||isNaN(n)) ? "—" :
   Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -878,12 +884,12 @@ document.querySelectorAll("[data-scroll]").forEach(b=>{
 
 /* tema */
 const themeBtn = $("#theme");
-const savedTheme = localStorage.getItem("adv-theme");
+const savedTheme = depo.al("adv-theme");
 if(savedTheme) document.documentElement.dataset.theme = savedTheme;
 themeBtn.onclick = () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
-  localStorage.setItem("adv-theme", next);
+  depo.yaz("adv-theme", next);
 };
 
 /* ============================ state ============================ */
@@ -1383,7 +1389,7 @@ const term = (() => {
       const next = want === "dark" || want === "light" ? want
         : (document.documentElement.dataset.theme === "dark" ? "light" : "dark");
       document.documentElement.dataset.theme = next;
-      try{ localStorage.setItem("adv-theme", next); }catch(e){}
+      depo.yaz("adv-theme", next);
       put(`theme set to ${next}`, "ok");
       return true;
     },
@@ -1494,8 +1500,19 @@ const term = (() => {
   els.forEach(e=>io.observe(e));
 })();
 
-/* ============================ açılış ============================ */
-fixes(); counts(); render(); detail(); sim(true);
+/* ============================ açılış ============================
+   Her adım ayrı korunur: biri patlarsa sayfanın geri kalanı çalışmaya devam eder
+   (sandbox'lı önizleme / eski tarayıcı gibi ortamlarda da içerik görünür kalsın).
+   ================================================================= */
+[["sabitler", () => fixes()],
+ ["sayaçlar", () => counts()],
+ ["liste", () => render()],
+ ["detay", () => detail()],
+ ["simülatör", () => sim(true)],
+].forEach(([ad, fn]) => {
+  try{ fn(); }
+  catch(e){ console.warn("başlatma adımı atlandı (" + ad + ")", e); }
+});
 </script>
 </body>
 </html>
