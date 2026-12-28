@@ -21,14 +21,24 @@ def _pct_rank(values: list[float], v: float) -> float:
 
 
 # --------------------------------------------------------------------- bileşenler
-def liquidity_risk(slip_pct: float | None) -> tuple[float, str]:
-    """10 TAO'luk satışın fiyatı kaç % bozuyor → çıkış likiditesi."""
+def liquidity_risk(slip_pct: float | None, reserve_tao: float | None = None
+                   ) -> tuple[float, str]:
+    """10 TAO'luk satışın fiyatı kaç % bozuyor → çıkış likiditesi.
+
+    Zincir simülasyonu cevap vermezse sabit-çarpım tahmini kullanılır
+    (10 TAO / havuz rezervi) ve bunun **tahmin** olduğu yazılır.
+    """
+    est = False
     if slip_pct is None:
-        return 50.0, "likidite verisi yok (zincir simülasyonu cevap vermedi)"
+        if not reserve_tao:
+            return 60.0, "likidite verisi yok (havuz rezervi de okunamadı)"
+        slip_pct = 10.0 / max(1e-9, reserve_tao) * 100.0
+        est = True
     s = abs(float(slip_pct))
     score = _clip(s / 5.0 * 100)         # %5 etki = tam risk
     why = (f"10 TAO ile giriş/çıkış fiyatı %{s:.2f} kaydırıyor"
-           + (" (derin kitap)" if s < 0.5 else " (sığ kitap — çıkış zor)"))
+           + (" (derin havuz)" if s < 0.5 else " (sığ havuz — çıkış zor)")
+           + (" [havuz rezervinden, sabit çarpım]" if est else ""))
     return score, why
 
 
@@ -99,7 +109,7 @@ WEIGHTS = {
 
 def score_subnet(row: dict, owner_counts: dict[str, int], total: int) -> dict:
     parts = {
-        "likidite": liquidity_risk(row.get("slip10")),
+        "likidite": liquidity_risk(row.get("slip10"), row.get("reserve_tao")),
         "giris_maliyeti": entry_cost_risk(row.get("burn_tao") or 0, row.get("price_tao") or 0),
         "derinlik": depth_risk(row.get("reserve_tao") or 0),
         "fiyat_sapmasi": price_displacement_risk(
@@ -138,6 +148,14 @@ def score_snapshot(snap: dict) -> dict:
         s["burn_tao"] = r.get("burn_tao")
         s["slip10"] = r.get("slip10")
         s["volume_tao"] = r.get("volume_tao")
+        # simülatör ve detay paneli için ek alanlar
+        s["reserve_tao"] = r.get("reserve_tao")
+        s["alpha_out"] = r.get("alpha_out")
+        s["reserve_alpha"] = r.get("reserve_alpha")
+        s["owner"] = r.get("owner")
+        s["mechanisms"] = r.get("mechanisms")
+        s["moving_price_norm"] = r.get("moving_price_norm")
+        s["slip10_est"] = r.get("slip10") is None
         scored.append(s)
     scored.sort(key=lambda x: -x["risk"])
     caps = [r.get("market_cap_tao") or 0 for r in rows]
@@ -151,6 +169,9 @@ def score_snapshot(snap: dict) -> dict:
         "riskli_sayisi": sum(1 for s in scored if s["risk"] >= 60),
         "tek_sahip_subnet_sayisi": max(owner_counts.values()) if owner_counts else 0,
         "benzersiz_sahip": len(owner_counts),
+        "medyan_burn_tao": round(median([r.get("burn_tao") or 0 for r in rows]), 6) if rows else 0,
+        "ucuz_kayit_sayisi": sum(1 for r in rows if (r.get("burn_tao") or 0) < 0.001),
+        "medyan_rezerv_tao": round(median([r.get("reserve_tao") or 0 for r in rows]), 2) if rows else 0,
     }
     return {"block": snap.get("block"), "ts": snap.get("ts"),
             "network": net, "subnets": scored}

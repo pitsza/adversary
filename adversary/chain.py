@@ -150,30 +150,59 @@ def alpha_prices(ch: Chain | None = None) -> dict[int, float]:
     return {int(r["netuid"]): float(r["price"]) / RAO for r in rows if r.get("price")}
 
 
-def slippage(ch: Chain, netuid: int, tao: float) -> dict:
-    """`tao` TAO ile alpha alırken oluşan fiyat etkisi (zincirin kendi simülasyonu)."""
+def slippage(ch: Chain, netuid: int, tao: float, spot: float | None = None) -> dict:
+    """`tao` TAO ile alpha alırken oluşan fiyat etkisi (zincirin kendi simülasyonu).
+
+    Finney `swap_simSwapTaoForAlpha` **SCALE tuple** döndürür (JSON'da byte listesi):
+        [0:8]   = giren TAO (rao)
+        [8:16]  = alınan alpha (rao)          ← 1e9 = 1 alpha
+        [16:24] = gerçekleşen fiyat (rao/alpha)
+        [40:48] = fee (rao)
+    Ağ tarafında fiyat haritası yeniden çekilmesin diye `spot` dışarıdan verilebilir.
+    """
     try:
         out = ch.rpc("swap_simSwapTaoForAlpha", [netuid, int(tao * RAO)])
     except Exception:
         return {"tao": tao, "alpha": None, "impact_pct": None}
-    alpha = None
-    fee = 0
-    if isinstance(out, dict):
-        alpha = out.get("alpha_amount") or out.get("alphaAmount")
-        fee = out.get("fee") or 0
+    raw = None
+    if isinstance(out, list) and out and isinstance(out[0], int):
+        raw = bytes(out)
+    elif isinstance(out, dict):
+        alpha_rao = out.get("alpha_amount") or out.get("alphaAmount")
+        price_rao = out.get("price") or out.get("executed_price")
+        spot = spot if spot is not None else (alpha_prices(ch).get(netuid) or 0)
+        got = (price_rao / RAO) if price_rao else None
+        imp = ((got - spot) / spot * 100) if spot and got else None
+        return {"tao": tao, "alpha": (alpha_rao / RAO) if alpha_rao else None,
+                "implied_price": got, "impact_pct": round(imp, 3) if imp is not None else None}
     elif isinstance(out, (int, float)):
-        alpha = out
-    spot = alpha_prices(ch).get(netuid) or 0
-    got_price = (tao * RAO) / alpha if alpha else 0       # TAO/alpha, gerçekleşen
-    imp = ((got_price - spot) / spot * 100) if spot and got_price else None
-    return {"tao": tao, "alpha": (alpha / 1e9) if alpha else None,
-            "implied_price": got_price,
-            "impact_pct": round(imp, 3) if imp is not None else None,
-            "fee_rao": fee}
+        raw = None
+    if raw and len(raw) >= 24:
+        alpha_rao = int.from_bytes(raw[8:16], "little")
+        price_rao = int.from_bytes(raw[16:24], "little")
+        got = price_rao / RAO if price_rao else None
+        spot = spot if spot is not None else (alpha_prices(ch).get(netuid) or 0)
+        imp = ((got - spot) / spot * 100) if spot and got else None
+        return {"tao": tao, "alpha": round(alpha_rao / RAO, 6),
+                "implied_price": got, "impact_pct": round(imp, 3) if imp is not None else None}
+    return {"tao": tao, "alpha": None, "impact_pct": None}
+
+
+def impact_from_reserve(reserve_tao: float, tao: float = 10.0) -> float | None:
+    """Sabit çarpım havuzunda `tao` kadarlık işlemin fiyat etkisi (%).
+
+    x·y = k ile satışta etki ≈ tao / (rezerv + tao). Zincirin `swap_simSwapTaoForAlpha`
+    metodu derinlik eğrisi vermiyor (10× tutar → 10× alpha, sabit fiyat) — ölçüldü;
+    bu yüzden derinlik sinyali rezervden hesaplanıyor, RPC değeri referans olarak tutuluyor.
+    """
+    if not reserve_tao or reserve_tao <= 0:
+        return None
+    return round(tao / (reserve_tao + tao) * 100, 3)
 
 
 def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
-                    with_slippage: bool = True, slip_top: int = 20) -> dict:
+                    with_slippage: bool = True, slip_top: int | None = None,
+                    pace: float = 0.05) -> dict:
     """Tüm subnetlerin tek geçişte ekonomik fotoğrafı (JSON)."""
     ch = ch or Chain()
     n = total_networks(ch)
@@ -220,8 +249,18 @@ def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
             mp = r.get("moving_price_tao") or 0
             r["moving_price_norm"] = round(mp * _med, 8) if mp else None
     rows.sort(key=lambda r: r["market_cap_tao"], reverse=True)
-    if with_slippage:                     # sadece en büyükler: düğümü yormamak için
-        for r in rows[:slip_top]:
-            if r["netuid"]:
-                r["slip10"] = slippage(ch, r["netuid"], 10)["impact_pct"]
+    # derinlik etkisi: her subnet için rezervden (sabit çarpım) — RPC'siz, hızlı
+    for r in rows:
+        r["slip10"] = impact_from_reserve(r["reserve_tao"], 10.0)
+        r["slip_source"] = "amm"
+    # zincirin kendi simülasyonu sadece çapraz kontrol için (en büyük N subnet)
+    if with_slippage and slip_top:
+        for i, r in enumerate(rows[:slip_top]):
+            if not r["netuid"]:
+                continue
+            sim = slippage(ch, r["netuid"], 10, spot=r["price_tao"])
+            r["sim_markup_pct"] = sim["impact_pct"]
+            r["sim_price_tao"] = round(sim["implied_price"], 8) if sim.get("implied_price") else None
+            if pace and i + 1 < slip_top:
+                time.sleep(pace)
     return {"block": ch.block(), "ts": int(time.time()), "count": len(rows), "rows": rows}

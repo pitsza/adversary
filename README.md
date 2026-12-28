@@ -37,6 +37,8 @@ The last line is the point: on subnet 1 a **zero-work UID costs 0.0005 TAO/day-e
 and captures 0.126 TAO/day** — registration is so cheap that mass UID farming pays.
 No dashboard tells you that today.
 
+![dashboard](docs/screenshot.png)
+
 ---
 
 ## Quickstart
@@ -78,8 +80,13 @@ key = twox128("SubtensorModule") + twox128(item) + identity(netuid_le_u16)
 Signals used per subnet: `Burn` (UID entry cost), `SubnetAlphaIn` (pool reserve),
 `SubnetAlphaOut` (circulating supply), `SubnetMovingPrice` (EMA; stored ≈4.3× scaled,
 normalised by the network median), `SubnetVolume`, `SubnetMechanism`, `SubnetOwner`,
-plus `swap_currentAlphaPriceAll` and `swap_simSwapTaoForAlpha` (the chain's own
-price-impact function).
+plus `swap_currentAlphaPriceAll` (spot price for every subnet in one call).
+
+**A finding while building this:** `swap_simSwapTaoForAlpha` is *not* a depth curve —
+10× the input returns 10× the alpha at a constant (slightly worse) price, and the
+markup swings from +3% to −96% between subnets. So depth impact is computed from the
+AMM reserve instead (`tao / (reserve + tao)`, constant product), and the RPC value is
+kept only as a cross-check field. Read the JSON, not the marketing.
 
 ---
 
@@ -87,7 +94,7 @@ price-impact function).
 
 | component | weight | what it catches |
 |---|---|---|
-| `likidite` | 26% | price impact of a 10 TAO swap — can you get out? |
+| `likidite` | 26% | price impact of a 10 τ swap, from the AMM reserve — can you get out? |
 | `giris_maliyeti` | 22% | UID burn vs alpha price — how cheap is a Sybil UID? |
 | `derinlik` | 16% | pool reserve in TAO — manipulable spot price |
 | `aktivite` | 14% | volume / market cap (log-scaled) |
@@ -131,8 +138,10 @@ tests/test_all.py      unit tests: hashing, metrics, attack model, CLI plumbing
 
 * The simulator is **Yuma-lite**, not a protocol-exact re-implementation; the
   emission split and quality→weight curve are documented assumptions.
-* `assumed_stake_tao` (validator stake size) is estimated from pool reserve when
-  not supplied — explicit CLI/UI input, never hidden.
+* `assumed_stake_tao` (validator stake under management) defaults to the subnet's AMM
+  pool reserve, floored at 250 τ. That is a **lower bound** on the capital an attacker
+  must lock, so cost of attack is a lower bound and APY an upper bound. It is an
+  explicit, editable input in both CLI and UI — never hidden.
 * Weight matrices are not read yet (per-neuron storage is not exposed over the
   public RPC path we use); copying detection is a *priced scenario*, not an
   observed fact. Roadmap below.

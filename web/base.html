@@ -99,6 +99,18 @@
   .find{font-size:12px;color:var(--dim);line-height:1.7;border-left:2px solid var(--line);padding-left:10px;margin:12px 0}
   .find b{color:var(--txt);font-weight:600}
   /* ---------- simulator ---------- */
+  .assume{font-size:11.5px;color:var(--dim);margin:-4px 0 10px;line-height:1.6}
+  .assume b{color:var(--txt);font-weight:600}
+  .inputs{display:flex;gap:14px;margin:10px 0 4px;flex-wrap:wrap}
+  .inputs label{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim)}
+  .inputs input{width:104px;background:#0b0d14;border:1px solid var(--line);border-radius:8px;
+    color:var(--txt);padding:6px 8px;font-size:12px;font-family:inherit}
+  .inputs input:focus{outline:none;border-color:#4b5570}
+  .hint{font-size:11px;color:var(--dim);line-height:1.6;margin:6px 0 12px}
+  .fixes{padding:14px 18px 18px;border-top:1px solid var(--line)}
+  .fixes .f{display:flex;gap:10px;font-size:12px;color:var(--dim);margin-top:7px;line-height:1.55}
+  .fixes .f b{color:var(--txt);min-width:96px;font-weight:600}
+  .cap{color:var(--dim);font-size:11px}
   .sim{border-top:1px solid var(--line);padding:14px 18px 18px;background:linear-gradient(180deg,#0e1018,transparent)}
   .sim h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
   .sliders{display:grid;gap:10px;margin-bottom:14px}
@@ -171,6 +183,12 @@
           <tbody id="rows"></tbody>
         </table>
       </div>
+      <div class="fixes">
+        <h2 style="margin:0">What to fix first <span class="n">whole network</span></h2>
+        <div class="f"><b>registration</b><span id="fx1"></span></div>
+        <div class="f"><b>depth</b><span id="fx2"></span></div>
+        <div class="f"><b>concentration</b><span id="fx3"></span></div>
+      </div>
     </div>
 
     <div class="card" id="sim">
@@ -179,6 +197,7 @@
       <div class="sim">
         <h3>Incentive attack simulator</h3>
         <div class="scorebadge" id="attackability">—</div>
+        <div class="assume" id="assume"></div>
         <div class="sliders">
           <label class="sl">sybil UIDs
             <input type="range" id="sK" min="1" max="64" value="8"><span class="v" id="vK">8</span></label>
@@ -189,6 +208,12 @@
           <label class="sl">emission TAO/day
             <input type="range" id="sE" min="1" max="120" value="20"><span class="v" id="vE">20</span></label>
         </div>
+        <div class="inputs">
+          <label>UID burn τ <input type="number" id="iBurn" step="0.0001" min="0"></label>
+          <label>validator stake τ <input type="number" id="iStake" step="50" min="1"></label>
+        </div>
+        <p class="hint">Stake defaults to this subnet's AMM pool reserve — a <b>floor</b> for the
+          capital an attacker must lock, so cost of attack is a lower bound and APY an upper bound.</p>
         <div class="atk" id="atk"></div>
         <div class="recs" id="recs"></div>
       </div>
@@ -203,8 +228,9 @@
         keys itself: <code class="k">twox128(pallet) + twox128(item) + identity(netuid)</code>.
         Bittensor's per-subnet maps use the <b>Identity</b> hasher — most tooling misses this.
         Bulk reads use <code class="k">state_queryStorageAt</code>, so 146 subnets ≈ 9 requests, no rate limits.<br>
-        <b>2. Risk score.</b> Six explainable components — liquidity impact (from the chain's own
-        <code class="k">swap_simSwapTaoForAlpha</code>), UID entry cost (burn), pool depth, turnover,
+        <b>2. Risk score.</b> Six explainable components — depth impact of a 10 τ swap (constant-product
+        from the AMM reserve; the chain's <code class="k">swap_simSwapTaoForAlpha</code> returns a flat
+        markup that does not scale with size — we measured it), UID entry cost (burn), pool depth, turnover,
         spot-vs-EMA displacement, and owner concentration (one coldkey owning many subnets).<br>
         <b>3. Attack simulator.</b> A Yuma-lite model: validators weight miners ∝ quality<sup>γ</sup>,
         stake-weighted consensus, 41/41/18 miner/validator/owner emission split. It prices four attacks —
@@ -242,6 +268,7 @@ const DATA = __SNAPSHOT_JSON__;
 const $ = s => document.querySelector(s);
 const fmt = (n, d=0) => (n===null||n===undefined||isNaN(n)) ? "—" :
   Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cap = n => n==null||isNaN(n) ? "—" : (n>=1 ? fmt(n,0) : n>=0.001 ? fmt(n,3) : "<0.001");
 const cls = r => r>=60?"bad":r>=40?"warn":"ok";
 const slug = r => r>=60?"high risk":r>=40?"attention":"solid";
 
@@ -259,6 +286,13 @@ $("#k2s").textContent = "median " + fmt(net.medyan_piyasa_degeri_tao) + " τ per
 $("#k3").textContent = fmt(net.dikkat_sayisi);
 $("#k4").textContent = fmt(net.riskli_sayisi);
 $("#ts").textContent = DATA.ts ? ("snapshot " + new Date(DATA.ts*1000).toISOString().replace("T"," ").slice(0,16) + " UTC") : "";
+
+function fixes(){
+  const cheap = net.ucuz_kayit_sayisi ?? "—", total = net.subnet_sayisi ?? "—";
+  $("#fx1").textContent = `${cheap} of ${total} subnets price a UID below 0.001 τ while network median burn is ${net.medyan_burn_tao ?? "—"} τ. Any of them can be Sybil-farmed for less than the cost of one transfer.`;
+  $("#fx2").textContent = `Median AMM pool reserve is ${fmt(net.medyan_rezerv_tao,0)} τ — a 10 τ swap moves the price noticeably on the shallowest subnets (see the impact column).`;
+  $("#fx3").textContent = `${net.benzersiz_sahip ?? "—"} unique owners across ${total} subnets; the largest single owner runs ${net.tek_sahip_subnet_sayisi ?? "—"}.`;
+}
 
 /* ============================ table ============================ */
 function weak(c){ let k=null,v=-1; for(const [a,b] of Object.entries(c||{})) if(b>v){v=b;k=a;} return k?`${k} ${Math.round(v)}`:"—"; }
@@ -289,14 +323,14 @@ function render(){
         </div>
       </td>
       <td><span class="lbl ${cls(r.risk)}">${slug(r.risk)}</span></td>
-      <td>${fmt(r.market_cap_tao,0)}</td>
+      <td>${cap(r.market_cap_tao)}</td>
       <td>${r.burn_tao==null?"—":fmt(r.burn_tao,5)}</td>
       <td>${r.slip10==null?"—":fmt(r.slip10,2)+"%"}</td>
       <td style="text-align:left;color:var(--dim);font-size:12px">${weak(r.components)}</td>
     </tr>`).join("");
   tbody.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{
     selected = rows.find(r=>r.netuid==tr.dataset.n);
-    render(); detail(); sim();
+    render(); detail(); sim(true);
   });
 }
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
@@ -330,7 +364,7 @@ function detail(){
     <div class="dhead">${gauge(s.risk)}
       <div class="dmeta">
         <div class="t">Subnet #${s.netuid} <span class="lbl ${cls(s.risk)}" style="margin-left:6px">${slug(s.risk)}</span></div>
-        <div class="s">alpha ${fmt(s.price_tao,6)} τ · mcap ${fmt(s.market_cap_tao,0)} τ ·
+        <div class="s">alpha ${fmt(s.price_tao,6)} τ · mcap ${cap(s.market_cap_tao)} τ ·
           burn ${s.burn_tao==null?"—":fmt(s.burn_tao,5)} τ · vol ${fmt(s.volume_tao,0)} τ</div>
       </div>
     </div>
@@ -385,18 +419,29 @@ function attackScore(rows){
                     r.roi!=null?Math.min(100,Math.max(0,r.roi/2)) : 25; s+=ref; });
   return Math.round(s/rows.length*10)/10;
 }
-function sim(){
+function sim(sync){
   if(!selected) return;
+  if(sync){
+    $("#iBurn").value = (selected.burn_tao ?? 0.0005);
+    $("#iStake").value = Math.max(250, Math.round(selected.reserve_tao || 250));
+  }
   const p = {
     nMiners: 64,
     k: +$("#sK").value, m: +$("#sM").value, stake: +$("#sS").value/100,
     emission: +$("#sE").value, gamma: 3.0,
     copyPen: 0, commitReveal: false,
-    burn: selected.burn_tao || 0.0005,
-    assumedStake: Math.max(50, (selected.market_cap_tao||500) * 0.8)
+    burn: +$("#iBurn").value || 0,
+    assumedStake: Math.max(1, +$("#iStake").value || 0)
   };
+  sim.synced = sim.synced || {};
   $("#vK").textContent=p.k; $("#vM").textContent=p.m;
   $("#vS").textContent=(p.stake*100).toFixed(0); $("#vE").textContent=p.emission;
+  const micro = (selected.reserve_tao||0) < 250;
+  $("#assume").innerHTML = `subnet <b>#${selected.netuid}</b> · UID burn <b>${p.burn.toFixed(5)} τ</b>
+    · validator stake floor <b>${fmt(p.assumedStake,0)} τ</b> (pool reserve ${fmt(selected.reserve_tao,0)} τ)
+    · emission <b>${p.emission} τ/day</b> · γ ${p.gamma}` +
+    (micro ? ` <b style="color:var(--bad)">micro-pool</b>: below 250 τ there is no capital an attacker
+      must lock, so these subnets cannot defend their emission — the fix is a burn floor, not more liquidity.` : "");
   const rows2 = runAttacks(p), sc = attackScore(rows2);
   const verdict = sc>=55?["mechanism is weak","bad"]:sc>=30?["needs tuning","warn"]:["resilient","ok"];
   $("#attackability").innerHTML = `mechanism score <b style="color:var(--${
@@ -408,7 +453,7 @@ function sim(){
         ${v} — ${why}</div>
         <div class="v">captures ${(r.share*100).toFixed(2)}% · ${r.gain.toFixed(3)} τ/day ·
         cost ${fmt(r.cost,3)} τ${r.roi==null?"":` · ROI ${r.roi>0?"+":""}${Math.round(r.roi)}%`}${
-        r.apy==null?"":` · APY ${Math.round(r.apy)}%`}</div></div></div>`;
+        r.apy==null?"":` · APY ${r.apy>999?">999":Math.round(r.apy)}%`}</div></div></div>`;
   }).join("");
   const recs=[];
   const sy = rows2.find(r=>r.nm==="sybil");
@@ -419,21 +464,21 @@ function sim(){
   recs.push("Sharpen validator discrimination (γ ≥ 3): low-quality UIDs collapse toward zero weight.");
   $("#recs").innerHTML = "<b>Recommendations</b><br>" + recs.map(r=>"• "+r).join("<br>");
 }
-["sK","sM","sS","sE"].forEach(id=>$("#"+id).oninput=sim);
+["sK","sM","sS","sE","iBurn","iStake"].forEach(id=>$("#"+id).oninput=()=>sim());
 
 /* ============================ refresh ============================ */
 $("#refresh").onclick = async () => {
   const b=$("#refresh"); b.textContent="↻ scanning…"; b.disabled=true;
   try{
     const r = await fetch("/api/snapshot"); const j = await r.json();
-    if(j && j.subnets){ rows=j.subnets; selected=rows[0]; render(); detail(); sim();
+    if(j && j.subnets){ rows=j.subnets; selected=rows[0]; render(); detail(); sim(true);
       $("#blk").textContent=fmt(j.block); }
   }catch(e){ /* offline preview: keep embedded snapshot */ }
   b.textContent="↻ refresh chain"; b.disabled=false;
 };
 
 /* ============================ init ============================ */
-render(); detail(); sim();
+fixes(); render(); detail(); sim(true);
 </script>
 </body>
 </html>

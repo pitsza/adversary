@@ -58,7 +58,7 @@ def cmd_attack(args) -> int:
         emission_tao_day=args.emission,
         gamma=args.gamma, commit_reveal=args.commit_reveal,
         copy_penalty=args.copy_penalty, self_weight_allowed=args.self_weight,
-        assumed_stake_tao=max(50.0, reserve),
+        assumed_stake_tao=max(250.0, reserve),   # UI ile aynı taban
     )
     res = attacks.run_all(p, k=args.k, m=args.m, validator_stake=args.stake,
                           stake_share=args.copy_stake)
