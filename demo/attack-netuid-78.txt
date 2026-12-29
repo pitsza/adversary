@@ -2,10 +2,10 @@ $ python -m adversary.cli attack --netuid 78 --k 8
 subnet 78 · burn 0.01000 TAO · alpha 0.002183 TAO
 mechanism score: 75.0/100 → MECHANISM WEAK
 
-  sybil     share %0.0    per day 0.000 TAO · cost 0.0800 TAO · ROI -100.0 → RESISTANT: attack loses money (×0.00)
-  copy      share %5.0    per day 0.410 TAO · cost 12.5000 TAO · ROI 1197.2 → HIGH RISK: copying yields 1197% APY
-  cartel    share %15.0   per day 2.460 TAO · cost 37.5800 TAO · ROI 2389.3 → HIGH RISK: cartel yields 2389% APY
-  freeride  share %1.54   per day 0.126 TAO · cost 0.0100 TAO · ROI 1161.5 → WEAK: attack is 12.6× profitable
+  sybil     share 0.0%   per day 0.000 TAO · cost 0.0800 TAO · ROI -100.0 → RESISTANT: attack loses money (×0.00)
+  copy      share 5.0%   per day 0.410 TAO · cost 12.5000 TAO · ROI 1197.2 → HIGH RISK: copying yields 1197% APY
+  cartel    share 15.0%  per day 2.460 TAO · cost 37.5800 TAO · ROI 2389.3 → HIGH RISK: cartel yields 2389% APY
+  freeride  share 1.54%  per day 0.126 TAO · cost 0.0100 TAO · ROI 1161.5 → WEAK: attack is 12.6× profitable
 
 recommendations:
   • Enable commit-reveal voting: it makes weight copying and last-look attacks expensive.
