@@ -30,7 +30,7 @@ python tools/build_web.py         # only if you touched web/base.html
 
 ## Style and language
 
-All code, comments, docs, commit messages and UI strings are in English. Use plain ASCII punctuation in prose: commas, colons and parentheses instead of em dashes and en dashes. CI fails on em dash, en dash and non-ASCII letters outside the allow list, so this is not a matter of taste here.
+All code, comments, docs, commit messages and UI strings are in English.
 
 Python: standard library typing, no framework, functions small enough to read in a browser tab. Keep the scoring maths pure and side-effect free so it stays testable without a network.
 

@@ -13,7 +13,7 @@
   <a href="web/index.html"><b>Live dashboard</b></a> (one file, opens offline) &nbsp;·&nbsp;
   <a href="assets/demo.mp4">Demo video, 68 s</a> &nbsp;·&nbsp;
   <a href="docs/MECHANISM.md">Mechanism notes</a> &nbsp;·&nbsp;
-  <a href="docs/SUBMISSION.md">Written pitch</a> &nbsp;·&nbsp;
+  <a href="docs/PITCH.md">Pitch</a> &nbsp;·&nbsp;
   <a href="SECURITY.md">Security</a>
 </p>
 
@@ -34,11 +34,11 @@ netuid   risk label              mcap TAO   burn TAO 10TAO impact  weakest link
     78   67.7 🔴 high risk           571.0    0.01000      10.47%  liquidity=100
 ```
 
-## The 60 second judge path
+## Try it in 60 seconds
 
 1. Open [`web/index.html`](web/index.html) in a browser. It is one self contained file with the snapshot embedded, so it works from disk with no server and no network. If you prefer live data, `python -m adversary.cli serve` rescans Finney from your machine.
 2. Look at the risk board: 146 subnets, sorted, each with the single component that pushed it up. The left column is the leaderboard, the right panel explains the score in one sentence.
-3. Run `python -m adversary.cli attack --netuid 1 --k 8`. On subnet 1 a zero work UID costs about 0.0005 TAO and captures 0.126 TAO per day, which is a 252x return. Registration is cheap enough that mass UID farming pays, and nothing in the public dashboards shows that today.
+3. Run `python -m adversary.cli attack --netuid 1 --k 8`. On subnet 1 a zero work UID costs about 0.0005 TAO and captures 0.126 TAO per day, which is a 252x return. That is the free-riding attack: a UID that does no useful work still earns a share of emission, while a plain Sybil farm on this subnet loses money. Nothing in the public dashboards shows that today.
 4. Read the last block of that output: it prints the parameter changes that close the hole, with the multipliers the simulator needs to make the attack unprofitable.
 5. Watch [`assets/demo.mp4`](assets/demo.mp4) (68 seconds, silent) if you want the same story in one pass.
 
@@ -119,7 +119,7 @@ Served through `adversary.cli serve` the same page can rescan the chain on reque
 
 * **Video:** [`assets/demo.mp4`](assets/demo.mp4), 68 seconds, 1080p, silent by design (no voice over, no music bed). It shows the Sybil problem, the dashboard, one real `attack --netuid 1` run, and the four parameter deltas that fix it.
 * **Long cut:** [`assets/demo_full.mp4`](assets/demo_full.mp4), 2:04, the earlier terminal style walkthrough.
-* **Deck:** [`assets/pitch.pptx`](assets/pitch.pptx). **Written pitch:** [`docs/SUBMISSION.md`](docs/SUBMISSION.md). **Judge map:** [`docs/JUDGING.md`](docs/JUDGING.md).
+* **Deck:** [`assets/pitch.pptx`](assets/pitch.pptx). **Pitch:** [`docs/PITCH.md`](docs/PITCH.md).
 
 Everything in the video is generated from code in this repo:
 
@@ -189,8 +189,6 @@ assets/demo_full.mp4          long cut, 2:04
 assets/screenshot.png         dashboard capture used in this README
 assets/pitch.pptx             deck
 docs/MECHANISM.md             attack model, formulas, assumptions
-docs/JUDGING.md               where each judging criterion is evidenced
-docs/SUBMISSION.md            written pitch for the hackathon form
 docs/PITCH.md                 pitch narrative and go to market
 docs/LIMITATIONS.md           what the model does not cover
 docs/ARCHITECTURE.md          module map and data flow
@@ -214,7 +212,7 @@ The suite is plain Python with no test runner dependency, because a runner that 
 
 Fourteen of the twenty nine checks are about the security posture instead of the maths: the dashboard CSP, the absence of eval and inline handlers, the HTML escape helper, the absence of shell execution, the server headers, the removal of wildcard CORS, the per IP rate limit, query parameter clamping (`k=999999` becomes 64, `k=abc` becomes 8, `stake=nan` becomes the default), loopback by default, and the guarded storage wrapper that keeps the page alive in a sandbox.
 
-CI runs the same suite on every push plus a dashboard build check, a dash check and a credential sweep. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+CI runs the same suite on every push plus a dashboard build check and a credential sweep. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Roadmap
 
