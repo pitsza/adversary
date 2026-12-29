@@ -41,11 +41,14 @@ No dashboard tells you that today.
 
 ---
 
-## Demo (2 min, no setup)
+## Demo (62 s, no setup)
 
-* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — live scan at a real block height, the risk
-  board, a priced attack on subnet 78 (copying earns **1,197% APY** → `MECHANISM WEAK`),
+* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — 62 seconds, no voice-over: the problem
+  (30 Sybil UIDs collapse honest emission to **17%**), the dashboard, one real
+  `attack --netuid 1` run — free-riding turns **0.0005 TAO** into **0.126 TAO/day (252×)** —
   and the parameter deltas that fix it.
+  Longer terminal-style walkthrough: [`docs/demo_full.mp4`](docs/demo_full.mp4) (2:04).
+  Rebuild it with `tools/render_demo.sh` (Playwright frames → ffmpeg, deterministic).
 * **Pitch deck:** [`docs/pitch.pptx`](docs/pitch.pptx) · written pitch for the HackQuest
   form: [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 * **Offline dashboard:** `web/index.html` opens straight from disk (snapshot embedded).

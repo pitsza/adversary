@@ -266,7 +266,7 @@ def main() -> int:
         ff = imageio_ffmpeg.get_ffmpeg_exe()
     except Exception:
         ff = "ffmpeg"
-    mp4 = os.path.join(ROOT, "docs", "demo.mp4")
+    mp4 = os.path.join(ROOT, "docs", "demo_full.mp4")
     cmd = [ff, "-y", "-i", path, "-c:v", "libx264", "-preset", "medium", "-crf", "21",
            "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", mp4]
     r = subprocess.run(cmd, capture_output=True, text=True)

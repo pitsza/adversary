@@ -12,7 +12,7 @@
 | CLI + CI çıkış kodu | ✅ `exit 1` zayıf mekanizmada | `adversary/cli.py` |
 | **İngilizce çıktı** (`--lang en`) | ✅ yeni — jüri Türkçe okuyamaz | `adversary/i18n.py` |
 | Testler | ✅ 14 kontrol | `tests/test_all.py` |
-| **Demo videosu (2:04, 1080p)** | ✅ yeni | `docs/demo.mp4` |
+| **Demo videosu (0:62, 1080p, Apple tarzı)** | ✅ yeni | `docs/demo.mp4` (uzun kesim: `docs/demo_full.mp4`) |
 | **Pitch deck (9 slayt, İngilizce)** | ✅ yeni | `docs/pitch.pptx` |
 | **Başvuru formu metni (kopyala-yapıştır)** | ✅ yeni | `docs/SUBMISSION.md` |
 | README (İngilizce, demo + kurulum) | ✅ | `README.md` |
@@ -23,7 +23,7 @@ Teslim listesi 5 madde — 4'ü hazır:
 
 1. **Proje adı + track + açıklama** → `docs/SUBMISSION.md` ✅
 2. **Açık kaynak GitHub repo + çalışan prototip** → kod hazır, **ama GitHub'a hiç push edilmemiş** ⚠️
-3. **Demo video** → `docs/demo.mp4` ✅ (2 dk, ses yok; istersen seslendirme eklerim)
+3. **Demo video** → `docs/demo.mp4` ✅ (62 sn, ses yok, 7 sahne, deterministik render)
 4. **Testnet kurulumu** → sadece Track 1 için, bize gerekmiyor ✅
 5. **Kısa pitch + pazara giriş (GTM)** → `docs/pitch.pptx` + `SUBMISSION.md` ✅
 

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ADVERSARY — demo</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --dim:#6e6e73; --line:#e3e3e8;
+    --accent:#0071e3; --green:#30d158; --amber:#ff9f0a; --red:#ff453a; --violet:#7c5cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+  .wash{position:absolute;inset:0;background:
+      radial-gradient(1200px 620px at 18% -8%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(1000px 700px at 96% 108%, #eef4ff 0%, rgba(245,245,247,0) 62%);}
+  .grid{position:absolute;inset:0;opacity:.35;background-image:
+      linear-gradient(to right,rgba(0,0,0,.035) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(0,0,0,.035) 1px,transparent 1px);
+      background-size:96px 96px; mask-image:radial-gradient(circle at 50% 40%,#000 42%,transparent 78%)}
+  .scene{position:absolute;inset:0;padding:96px 140px;display:flex;flex-direction:column;
+    justify-content:center;opacity:0;will-change:transform,opacity}
+  .row{display:flex;align-items:center;gap:28px}
+  .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;
+    background:rgba(0,113,227,.08);color:var(--accent);font-size:23px;font-weight:600;letter-spacing:.2px}
+  .dot-live{width:11px;height:11px;border-radius:50%;background:var(--accent)}
+  h1{font-size:132px;line-height:.98;letter-spacing:-5.5px;font-weight:700}
+  h2{font-size:76px;line-height:1.06;letter-spacing:-2.4px;font-weight:650}
+  .sub{font-size:35px;line-height:1.42;color:var(--dim);font-weight:450;max-width:1180px}
+  .cap{font-size:27px;color:var(--dim);letter-spacing:.1px}
+  .mono{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .word{display:inline-block;will-change:transform,opacity}
+
+  /* S1 */
+  #wordmark{font-size:170px;font-weight:700;letter-spacing:-7px;line-height:1}
+  #wordmark span{display:inline-block;opacity:0}
+
+  /* S2 chart */
+  .chartwrap{display:flex;align-items:flex-end;gap:88px;margin-top:44px}
+  .bars{display:flex;align-items:flex-end;gap:18px;height:330px}
+  .bar{width:52px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#63b3ff,#0071e3);
+    box-shadow:0 10px 24px rgba(0,113,227,.22);transform-origin:bottom}
+  .sybils{display:grid;grid-template-columns:repeat(10,1fr);gap:14px;width:520px}
+  .uid{width:40px;height:40px;border-radius:11px;background:#ffe1df;border:1.5px solid #ffc9c5;
+    display:flex;align-items:center;justify-content:center;color:#c8372d;font-size:15px;
+    font-weight:600;opacity:0}
+  .labels{display:flex;gap:96px;margin-top:22px}
+  .lab{font-size:24px;color:var(--dim);white-space:nowrap}
+  .lab b{color:var(--ink);font-weight:650}
+  .sharebox{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;
+    padding:34px 40px;box-shadow:0 26px 60px rgba(0,0,0,.08);min-width:420px}
+  .sharebar{height:22px;border-radius:11px;background:#ececf1;overflow:hidden;margin-top:18px;
+    display:flex}
+  .sharebar i{display:block;height:100%}
+  .big{font-size:56px;font-weight:700;letter-spacing:-2px}
+  .strike{position:relative;color:var(--dim)}
+
+  /* S3 cards */
+  .cards{display:flex;gap:36px;margin-top:54px}
+  .card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:44px 40px;
+    box-shadow:0 30px 70px rgba(0,0,0,.07);opacity:0}
+  .card h3{font-size:33px;font-weight:650;letter-spacing:-.6px;margin:26px 0 12px}
+  .card p{font-size:24px;line-height:1.45;color:var(--dim)}
+  .ico{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+  .ico svg{width:34px;height:34px}
+
+  /* S4 window */
+  .window{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+    box-shadow:0 44px 110px rgba(0,0,0,.16);position:relative}
+  .winbar{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;
+    border-bottom:1px solid var(--line);background:#fbfbfd}
+  .wdot{width:13px;height:13px;border-radius:50%}
+  .winurl{flex:1;text-align:center;font-size:19px;color:var(--dim)}
+  .shot{width:100%;display:block}
+  .cursor{position:absolute;width:26px;height:26px;border-radius:50%;
+    background:rgba(0,113,227,.22);border:2px solid #0071e3;box-shadow:0 0 0 8px rgba(0,113,227,.10)}
+  .chips{display:flex;gap:20px;margin-top:34px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:14px 26px;
+    font-size:23px;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+  .chip b{font-weight:650}
+
+  /* S5 terminal */
+  .term{background:#0b0f14;border-radius:26px;box-shadow:0 44px 110px rgba(0,0,0,.34);
+    overflow:hidden;width:100%;max-width:1640px}
+  .tbar{height:50px;display:flex;align-items:center;gap:10px;padding:0 22px;background:#0f151d;
+    border-bottom:1px solid #1b2430}
+  .tpath{color:#7d8ea3;font-size:18px;margin-left:12px}
+  .tbody{position:relative;padding:34px 40px 40px;font-size:25px;line-height:1.85;color:#dbe4ee;white-space:pre;
+    font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .tcmd{color:#30d158}
+  .tdim{color:#7d8ea3}
+  .tweak{color:#ff9f0a}
+  .tbad{color:#ff6b6b}
+  .tgood{color:#30d158}
+  .tline{display:block}
+  .tmark{position:absolute;background:rgba(255,159,10,.13);border:1px solid rgba(255,159,10,.5);
+    border-radius:14px}
+
+  /* S6 */
+  .hero-num{font-size:240px;font-weight:700;letter-spacing:-12px;line-height:.9}
+  .chips2{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap}
+  .chip2{background:rgba(0,113,227,.07);border:1px solid rgba(0,113,227,.22);color:var(--accent);
+    border-radius:18px;padding:20px 30px;font-size:26px;font-weight:600;opacity:0}
+
+  /* S7 */
+  #endmark{font-size:132px;font-weight:700;letter-spacing:-5px}
+  .url{font-size:38px;color:var(--accent);font-weight:600;letter-spacing:-.4px}
+  .foot{font-size:24px;color:var(--dim)}
+  #progress{position:absolute;left:0;bottom:0;height:3px;background:rgba(0,113,227,.9);
+    box-shadow:0 0 18px rgba(0,113,227,.5);border-radius:0 3px 3px 0}
+  #brand{position:absolute;left:140px;top:64px;font-size:24px;font-weight:650;letter-spacing:.4px;
+    color:var(--dim);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="wash"></div><div class="grid"></div>
+  <div id="brand">ADVERSARY</div>
+
+  <!-- 1 · hook -->
+  <section class="scene" id="s1">
+    <div class="badge"><span class="dot-live"></span>Track 2 · Tools &amp; Infrastructure</div>
+    <div id="wordmark" style="margin-top:34px"></div>
+    <div class="sub" id="s1sub" style="margin-top:30px">
+      Red-team your subnet's incentives before the farmers do.
+    </div>
+  </section>
+
+  <!-- 2 · problem -->
+  <section class="scene" id="s2">
+    <h2>Every subnet ships an incentive<br>mechanism nobody can test.</h2>
+    <div class="chartwrap">
+      <div>
+        <div class="bars" id="bars"></div>
+        <div class="labels"><div class="lab">Honest miners · emission share
+          <b id="honestPct" style="margin-left:8px">100%</b></div></div>
+      </div>
+      <div>
+        <div class="sybils" id="sybils"></div>
+        <div class="labels"><div class="lab">Sybil UIDs registered
+          <b id="sybilN" style="margin-left:8px">0</b></div></div>
+      </div>
+      <div class="sharebox">
+        <div class="cap">What the mechanism pays out</div>
+        <div class="sharebar"><i id="shHonest" style="background:linear-gradient(90deg,#63b3ff,#0071e3);width:100%"></i>
+          <i id="shSybil" style="background:linear-gradient(90deg,#ff9f9a,#ff453a);width:0"></i></div>
+        <div class="row" style="justify-content:space-between;margin-top:22px">
+          <span class="cap">honest</span><span class="cap">sybils</span>
+        </div>
+        <div class="big" id="farmLine" style="margin-top:18px;opacity:0">farmers find it first.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · what it does -->
+  <section class="scene" id="s3">
+    <h2>ADVERSARY reads the chain<br>and prices the attacks.</h2>
+    <div class="cards">
+      <div class="card" id="c1">
+        <div class="ico" style="background:rgba(0,113,227,.10)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <h3>Finney, straight from RPC</h3>
+        <p>No API keys, no indexer, no vendor. One command, current block.</p>
+      </div>
+      <div class="card" id="c2">
+        <div class="ico" style="background:rgba(124,92,255,.10)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c5cff" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
+        </div>
+        <h3>146 subnets, 6 risks</h3>
+        <p>Explainable economic score, with the weakest link named.</p>
+      </div>
+      <div class="card" id="c3">
+        <div class="ico" style="background:rgba(48,209,88,.12)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        </div>
+        <h3>Attacks priced in TAO</h3>
+        <p>Sybil, copy, cartel, free-ride: profit per day, cost, ROI, APY.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · product -->
+  <section class="scene" id="s4">
+    <div class="window" id="win">
+      <div class="winbar">
+        <span class="wdot" style="background:#ff5f57"></span>
+        <span class="wdot" style="background:#febc2e"></span>
+        <span class="wdot" style="background:#28c840"></span>
+        <span class="winurl mono">adversary · web/index.html — offline, snapshot embedded</span>
+      </div>
+      <img class="shot" id="shot" src="../../docs/screenshot.png" alt="dashboard">
+      <div class="cursor" id="cur"></div>
+    </div>
+    <div class="chips" id="chips">
+      <div class="chip">block <b id="blk">9,818,692</b></div>
+      <div class="chip"><b id="nsub">146</b> subnets</div>
+      <div class="chip"><b id="mcap">9.30M</b> TAO</div>
+      <div class="chip"><span style="color:#ff453a">■</span> <b id="nrisk">10</b> high risk</div>
+    </div>
+  </section>
+
+  <!-- 5 · attack -->
+  <section class="scene" id="s5">
+    <div class="term" id="term">
+      <div class="tbar">
+        <span class="wdot" style="background:#ff5f57"></span><span class="wdot" style="background:#febc2e"></span>
+        <span class="wdot" style="background:#28c840"></span>
+        <span class="tpath mono">python -m adversary.cli attack --netuid 1 --k 8</span>
+      </div>
+      <div class="tbody" id="tbody"></div>
+    </div>
+  </section>
+
+  <!-- 6 · verdict -->
+  <section class="scene" id="s6">
+    <div class="cap" id="s6cap" style="font-size:30px">free-riding on subnet 1</div>
+    <div class="row" style="gap:74px;margin-top:6px">
+      <div class="hero-num" id="hero">0×</div>
+      <div class="sub" style="max-width:760px">
+        <b style="color:#1d1d1f">0.0005 TAO</b> of cost captures <b style="color:#1d1d1f">0.126 TAO</b> a day.
+        Zero work, every day, until someone patches it.
+      </div>
+    </div>
+    <div class="chips2" id="fixes">
+      <div class="chip2">commit-reveal voting</div>
+      <div class="chip2">copy penalty ×0.2</div>
+      <div class="chip2">7200-block immunity</div>
+      <div class="chip2">registration cost ×40</div>
+    </div>
+  </section>
+
+  <!-- 7 · end -->
+  <section class="scene" id="s7" style="align-items:center;text-align:center">
+    <div id="endmark">ADVERSARY</div>
+    <div class="url" style="margin-top:26px">github.com/pitsza/adversary</div>
+    <div class="foot" style="margin-top:22px">Zero API keys · runs offline · one number you can put in CI</div>
+  </section>
+
+  <div id="progress" style="width:0"></div>
+</div>
+
+<script>
+const DUR = 62000;                      // ms
+const FPS = 30;
+
+/* ---- yardımcılar (deterministik; CSS animasyonu YOK) ---- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const easeInOut=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const P=(t,a,b)=>clamp((t-a)/(b-a));               // faz ilerlemesi 0..1
+const seg=(t,a,b)=>easeInOut(P(t,a,b));
+
+/* 1 · wordmark */
+const wm=document.getElementById('wordmark');
+"ADVERSARY".split("").forEach((ch,i)=>{
+  const s=document.createElement('span'); s.textContent=ch===' '?'&nbsp;':ch; wm.appendChild(s);
+});
+const letters=[...wm.children];
+
+/* 2 · bars + sybils */
+const barsEl=document.getElementById('bars');
+for(let i=0;i<6;i++){const b=document.createElement('div');b.className='bar';b.style.height='330px';barsEl.appendChild(b);}
+const bars=[...barsEl.children];
+const sybEl=document.getElementById('sybils'); const uids=[];
+for(let i=0;i<30;i++){const d=document.createElement('div');d.className='uid';d.textContent='uid';sybEl.appendChild(d);uids.push(d);}
+
+/* 5 · terminal satırları */
+const TLINES=[
+  {t:'<span class="tcmd">$ python -m adversary.cli attack --netuid 1 --k 8</span>', from:0},
+  {t:'', from:0},
+  {t:'<span class="tdim">subnet 1 · burn 0.00050 TAO · alpha 0.004887 TAO</span>', from:1200},
+  {t:'<span class="tdim">mechanism score: 30.7/100 → </span><span class="tweak">attention</span>', from:1900},
+  {t:'', from:0},
+  {t:'  sybil      share %0.0    day 0.000 TAO · cost 0.0040  · ROI  <span class="tgood">-99.1</span>   → RESISTANT', from:2600},
+  {t:'  copy       share %5.0    day 0.410 TAO · cost 986.12  · ROI <span class="tgood">-100.0</span>  → RESISTANT', from:3300},
+  {t:'  cartel     share %15.0   day 2.460 TAO · cost 2958.35 · ROI  <span class="tgood">-99.9</span>   → RESISTANT', from:4000},
+  {t:'  freeride   share %1.54   day 0.126 TAO · cost 0.0005  · ROI <span class="tbad">25130.8</span> → <span class="tbad">WEAK</span>', from:4700, hot:true}
+];
+const tbody=document.getElementById('tbody');
+
+/* ---- sahne görünürlüğü ---- */
+const SC={s1:[0,5000], s2:[5000,13500], s3:[13500,21500], s4:[21500,32500],
+          s5:[32500,46000], s6:[46000,54000], s7:[54000,62000]};
+const FADE=620;
+function sceneVis(el,[a,b],t,drift=0){
+  const inn=easeInOut(P(t,a,a+FADE));
+  const out=1-easeInOut(P(t,b-FADE,b));
+  const o=Math.min(inn,out);
+  const dr=drift*easeInOut(P(t,a,b));          // sahne boyunca çok hafif yaklaşma
+  el.style.opacity=o;
+  el.style.transform=`translateY(${(1-inn)*26}px) scale(${0.985+0.015*inn+dr})`;
+  el.style.pointerEvents=o>0.5?'auto':'none';
+}
+
+function seek(t){
+  /* sahneler */
+  const DRIFT={s2:0.012,s3:0.022,s6:0.018};
+  for(const id in SC){ sceneVis(document.getElementById(id),SC[id],t,DRIFT[id]||0); }
+  document.getElementById('brand').style.opacity = easeInOut(P(t,1400,2100)) * (1-easeInOut(P(t,53000,54500)));
+  document.getElementById('progress').style.width=(t/DUR*1920)+'px';
+
+  /* S1: harf harf */
+  letters.forEach((s,i)=>{
+    const a=easeOut(P(t,500+i*70,1050+i*70));
+    s.style.opacity=a;
+    s.style.transform=`translateY(${(1-a)*40}px)`;
+  });
+  document.getElementById('s1sub').style.opacity=easeOut(P(t,1900,2900));
+  document.getElementById('s1sub').style.transform=`translateY(${(1-easeOut(P(t,1900,2900)))*18}px)`;
+
+  /* S2: 30 sybil + dürüst payın çöküşü */
+  const add=easeOut(P(t,6300,10200));               // sybil eklenmesi
+  const n=Math.round(add*30);
+  uids.forEach((d,i)=>{ const a=easeOut(P(t,6300+i*95,6600+i*95));
+    d.style.opacity=a; d.style.transform=`scale(${0.6+0.4*a})`; });
+  document.getElementById('sybilN').textContent=n;
+  const h=p=>Math.round(100/(1+p*30/6));            // 6 dürüst + 30 sybil → pay
+  const hp=Math.max(17,h(n/30));
+  document.getElementById('honestPct').textContent=hp+'%';
+  bars.forEach((b,i)=>{ const k=easeInOut(P(t,6300+i*120,10300+i*120));
+    b.style.height=(330*(1-(1-hp/100)*k))+'px';
+    b.style.opacity=1-0.55*k; });
+  document.getElementById('shHonest').style.width=(100-(100-hp)*add)+'%';
+  document.getElementById('shSybil').style.width=((100-hp)*add)+'%';
+  const fl=easeOut(P(t,10300,11200));
+  const f=document.getElementById('farmLine');
+  f.style.opacity=fl; f.style.transform=`translateY(${(1-fl)*16}px)`;
+
+  /* S3: kartlar sırayla */
+  ["c1","c2","c3"].forEach((id,i)=>{
+    const a=easeOut(P(t,14700+i*520,15600+i*520));
+    const el=document.getElementById(id);
+    el.style.opacity=a; el.style.transform=`translateY(${(1-a)*40}px)`;
+  });
+
+  /* S4: pencere yerleşir, imleç gezer, çipler gelir */
+  const wIn=easeOut(P(t,22000,23400));
+  const win=document.getElementById('win');
+  win.style.transform=`translateY(${(1-wIn)*46}px) scale(${1.045-0.045*wIn})`;
+  win.style.opacity=wIn;
+  const cx=1100+220*Math.sin(P(t,24000,32000)*Math.PI*1.15);
+  const cy=520+120*Math.cos(P(t,24000,32000)*Math.PI*0.9);
+  const cur=document.getElementById('cur');
+  cur.style.left=(cx-13)+'px'; cur.style.top=(cy-13)+'px';
+  cur.style.opacity=0.9*easeInOut(P(t,23800,25000));
+  ["blk","nsub","mcap","nrisk"].forEach((id,i)=>{
+    document.getElementById(id).style.opacity=easeOut(P(t,24800+i*280,25400+i*280));
+  });
+
+  /* S5: terminal yazımı */
+  const t0=33000;
+  let html="";
+  let hotBox=null;
+  TLINES.forEach((ln,i)=>{
+    const a=easeOut(P(t,t0+ln.from,t0+ln.from+450));
+    if(!a) return;
+    if(ln.hot && a>0.5) hotBox=i;
+    const raw=ln.t;
+    // karakter karakter yazma (ilk 2 satırda)
+    let vis=raw;
+    if(i<2 && raw){
+      const k=Math.floor(clamp((t-t0-200)/650)*raw.length);
+      vis=raw.slice(0,k);
+    }
+    html+=`<span class="tline" style="opacity:${a}">${vis||'&nbsp;'}</span>`;
+  });
+  // vurgu kutusu (freeride satırı)
+  let mark='';
+  if(t>t0+5100){
+    const a=easeOut(P(t,t0+5100,t0+5700));
+    mark=`<div class="tmark" style="left:18px;right:18px;top:414px;height:47px;opacity:${a*0.95}"></div>`;
+  }
+  tbody.innerHTML=html+mark;
+
+  /* S6: 252× sayacı + düzeltme çipleri */
+  const k=easeOut(P(t,46500,49500));
+  document.getElementById('hero').textContent=Math.round(252*k)+'×';
+  document.getElementById('hero').style.color = k>0.99 ? '#ff453a' : '#1d1d1f';
+  const capA=easeOut(P(t,46100,46900));
+  document.getElementById('s6cap').style.opacity=capA;
+  [...document.getElementById('fixes').children].forEach((c,i)=>{
+    const a=easeOut(P(t,50400+i*300,51100+i*300));
+    c.style.opacity=a; c.style.transform=`translateY(${(1-a)*18}px)`;
+  });
+
+  /* S7 */
+  const e7=easeOut(P(t,54800,56200));
+  document.getElementById('endmark').style.opacity=e7;
+  document.getElementById('endmark').style.letterSpacing=(-5-3*e7)+'px';
+}
+window.seek=seek;
+window.__dur=DUR;
+seek(0);
+</script>
+</body>
+</html>
