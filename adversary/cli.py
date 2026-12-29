@@ -68,7 +68,7 @@ def cmd_attack(args) -> int:
           f"alpha {p.alpha_price_tao:.6f} TAO")
     print(f"mechanism score: {res['attackability']}/100 → {res['verdict']}\n")
     for a in res["attacks"]:
-        print(f"  {a['attack']:<9} share %{a['attacker_share_pct']:<6} "
+        print(f"  {a['attack']:<9} share {str(a['attacker_share_pct']) + '%':<7}"
               f"per day {a['attacker_tao_day']:.3f} TAO · cost {a['cost_tao']:.4f} TAO"
               f" · ROI {a['roi_pct']} → {a['verdict']}")
     print("\nrecommendations:")
