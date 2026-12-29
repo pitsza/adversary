@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="150" viewBox="0 0 920 150" role="img" aria-label="ADVERSARY">
+  <rect width="920" height="150" fill="none"/>
+  <g fill="none" stroke="#111827" stroke-width="6" stroke-linejoin="round">
+    <path d="M40 22 L84 22 L112 50 L112 100 L84 128 L40 128 L12 100 L12 50 Z"/>
+  </g>
+  <g fill="#111827">
+    <circle cx="62" cy="46" r="5"/>
+    <circle cx="34" cy="74" r="5"/>
+    <circle cx="62" cy="102" r="5"/>
+    <circle cx="90" cy="74" r="5"/>
+  </g>
+  <g stroke="#6b7280" stroke-width="3">
+    <line x1="62" y1="46" x2="34" y2="74"/>
+    <line x1="62" y1="46" x2="90" y2="74"/>
+    <line x1="34" y1="74" x2="62" y2="102"/>
+    <line x1="90" y1="74" x2="62" y2="102"/>
+  </g>
+  <text x="146" y="86" font-family="Helvetica, Arial, sans-serif" font-size="46" letter-spacing="6" font-weight="700" fill="#111827">ADVERSARY</text>
+  <text x="148" y="112" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="2.5" fill="#6b7280">SUBNET INCENTIVE RED TEAM</text>
+</svg>

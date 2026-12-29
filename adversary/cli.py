@@ -1,4 +1,4 @@
-"""ADVERSARY CLI — subnet scanning and attack simulation.
+"""ADVERSARY CLI, subnet scanning and attack simulation.
 
     python -m adversary.cli scan                          # network risk table
     python -m adversary.cli scan --json data/live.json    # JSON snapshot

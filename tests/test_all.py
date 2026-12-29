@@ -136,7 +136,7 @@ else:
     ok("data/live.json missing (test skipped)")
 
 # ---------- 8) English-only output ----------------------------------------
-_turkish = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
+_turkish = re.compile(r"[\u00e7\u011f\u0131\u00f6\u015f\u00fc\u00c7\u011e\u0130\u00d6\u015e\u00dc]")
 assert not _turkish.search(json.dumps(scored, ensure_ascii=False))
 assert not _turkish.search(json.dumps(r, ensure_ascii=False))
 ok("output: risk + attack payloads contain no Turkish characters (English only)")
@@ -149,7 +149,7 @@ ok("dashboard: restrictive CSP meta tag (no external requests)")
 
 _urls = re.findall(r"https?://[^\s\"')]+", _web)
 assert all(u.startswith("http://www.w3.org/") for u in _urls), _urls[:5]
-ok("dashboard: the only external reference is the SVG namespace — no CDN/font/analytics")
+ok("dashboard: the only external reference is the SVG namespace, no CDN/font/analytics")
 
 assert "eval(" not in _web and "new Function" not in _web
 ok("dashboard: no eval / new Function (no code-injection surface)")

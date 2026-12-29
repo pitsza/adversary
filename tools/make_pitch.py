@@ -1,4 +1,4 @@
-"""Pitch deck builder — docs/pitch.pptx (16:9, dark theme, English)."""
+"""Pitch deck builder, assets/pitch.pptx (16:9, dark theme, English).
 
     python3 tools/make_pitch.py
 """
@@ -89,7 +89,7 @@ def build() -> str:
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
 
-    # 1 — kapak -----------------------------------------------------------
+    # 1, kapak -----------------------------------------------------------
     s = slide(prs)
     b = card(s, 0.9, 0.9, 6.4, 0.42, PANEL)
     text(s, 1.05, 1.0, 6.2, 0.3,
@@ -101,13 +101,13 @@ def build() -> str:
          size=30, color=TXT)
     text(s, 0.9, 4.35, 10.6, 1.2,
          "A scanner + attack simulator for Bittensor subnets: it prices Sybil farming,\n"
-         "weight copying, validator cartels and free-riding in TAO per day — then prints\n"
+         "weight copying, validator cartels and free-riding in TAO per day, then prints\n"
          "the parameter change that kills the attack.",
          size=15, color=DIM)
     kpi_row(s, 5.75, [("146", "subnets scanned live"), ("0", "API keys required"),
                       ("6", "economic risk components"), ("exit 1", "CI gate on weak mechanism")])
 
-    # 2 — problem --------------------------------------------------------
+    # 2, problem --------------------------------------------------------
     s = slide(prs, "the problem")
     text(s, 0.9, 1.15, 11.5, 1.0, "A subnet's product is its incentive mechanism.\n"
                                   "Teams ship it blind.", size=34, bold=True)
@@ -125,8 +125,8 @@ def build() -> str:
         text(s, x + 0.3, yy + 0.2, 5.2, 0.4, h, size=18, bold=True, color=AMBER)
         text(s, x + 0.3, yy + 0.72, 5.2, 0.75, d, size=12.5, color=DIM)
 
-    # 3 — solution --------------------------------------------------------
-    s = slide(prs, "the solution — one loop")
+    # 3, solution --------------------------------------------------------
+    s = slide(prs, "the solution, one loop")
     text(s, 0.9, 1.1, 11.5, 0.8, "scan  →  price the attack  →  print the parameter delta  →  re-run",
          size=24, color=GREEN, bold=True)
     cols = [
@@ -140,8 +140,8 @@ def build() -> str:
         text(s, x + 0.3, 2.4, 3.1, 0.4, t, size=19, bold=True, color=GREEN)
         text(s, x + 0.3, 3.0, 3.1, 3.0, d, size=12, color=TXT)
 
-    # 4 — live evidence ---------------------------------------------------
-    s = slide(prs, "live proof — real chain, real numbers")
+    # 4, live evidence ---------------------------------------------------
+    s = slide(prs, "live proof, real chain, real numbers")
     text(s, 0.9, 1.05, 11.5, 0.6, "Block 9,818,692 · 146 subnets · 9.30M TAO market cap · "
                                   "125 solid / 11 attention / 10 high-risk", size=15, color=TXT)
     shot = os.path.join(ROOT, "docs", "screenshot.png")
@@ -156,20 +156,20 @@ def build() -> str:
          "freeride  12.6× profitable\n\n"
          "A staked validator copies weights\n"
          "and earns 12× the cost of the\n"
-         "attack — before anyone notices.",
+         "attack, before anyone notices.",
          size=12.5, color=TXT)
     text(s, 9.0, 5.55, 3.2, 0.8, "Reproducible: one command, one block height.",
          size=11, color=DIM)
 
-    # 5 — mechanism design ------------------------------------------------
-    s = slide(prs, "incentive mechanism design — 30% of the score")
+    # 5, mechanism design ------------------------------------------------
+    s = slide(prs, "incentive mechanism design, 30% of the score")
     text(s, 0.9, 1.05, 11.5, 0.7, "The harness models the mechanism, not a chart of it.",
          size=26, bold=True)
     rows = [
         ("Emission split", "validator / miner share from Yuma consensus, γ-discriminated weights"),
         ("Copy attack", "validator stake × dividend share vs. cost of copying and slashing risk"),
         ("Commit-reveal", "toggles last-look exposure; the price of copying changes with it"),
-        ("Copy penalty", "weight × factor for identical weight vectors — dividend forfeiture"),
+        ("Copy penalty", "weight × factor for identical weight vectors, dividend forfeiture"),
         ("Immunity window", "new UIDs cannot capture emission instantly → Sybil ROI collapses"),
         ("Burn cost", "registration price vs. expected TAO/day per UID → ROI sign flip"),
     ]
@@ -179,19 +179,19 @@ def build() -> str:
         text(s, 1.15, y + 0.15, 2.9, 0.4, k, size=14, bold=True, color=BLUE)
         text(s, 4.15, y + 0.16, 8.0, 0.4, v, size=12.5, color=TXT)
     text(s, 0.9, 6.95, 11.5, 0.35,
-         "Every row is a parameter the subnet team can change today — and see the score move.",
+         "Every row is a parameter the subnet team can change today, and see the score move.",
          size=12, color=GREEN)
 
-    # 6 — Bittensor'a uygunluk -------------------------------------------
+    # 6, Bittensor'a uygunluk -------------------------------------------
     s = slide(prs, "why Bittensor")
     text(s, 0.9, 1.1, 11.5, 0.8, "The mechanism IS the product. That is Bittensor's whole thesis.",
          size=26, bold=True)
     text(s, 0.9, 2.2, 11.5, 3.4,
-         "• The tool reads consensus state directly — the same engine works for a subnet\n"
+         "• The tool reads consensus state directly, the same engine works for a subnet\n"
          "  that launched this morning, with no integration and no permission.\n\n"
          "• Distributed competition is the input to the model: γ, weights, stake distribution\n"
          "  and burn are exactly what determines whether competition stays honest.\n\n"
-         "• It makes incentive design cheap to iterate — the thing every subnet team\n"
+         "• It makes incentive design cheap to iterate, the thing every subnet team\n"
          "  currently does by guesswork, then pays for in emissions.",
          size=15, color=TXT, space=10)
     kpi_row(s, 5.6, [("30%", "of judging is mechanism design"),
@@ -199,7 +199,7 @@ def build() -> str:
                      ("9", "RPC calls for a full scan"),
                      ("MIT", "open source, stdlib only")], width=2.9)
 
-    # 7 — scalability -----------------------------------------------------
+    # 7, scalability -----------------------------------------------------
     s = slide(prs, "scalability & economic sustainability")
     left = ("TECHNICAL\n\n"
             "• 9 RPC calls per full network scan\n"
@@ -220,7 +220,7 @@ def build() -> str:
     card(s, 6.9, 1.7, 5.55, 4.6)
     text(s, 7.2, 1.95, 5.0, 4.1, right, size=13, color=TXT)
 
-    # 8 — GTM -------------------------------------------------------------
+    # 8, GTM -------------------------------------------------------------
     s = slide(prs, "go-to-market")
     steps = [
         ("Week 1-2", "Public risk list", "Weekly post: 146 subnets, top-10 weak mechanisms. Free, shareable, quotable."),
@@ -238,7 +238,7 @@ def build() -> str:
          "Distribution wedge: subnets are launched weekly; every new subnet is a fresh, "
          "unscored mechanism.", size=12, color=AMBER)
 
-    # 9 — closing ---------------------------------------------------------
+    # 9, closing ---------------------------------------------------------
     s = slide(prs)
     text(s, 0.9, 1.5, 11.5, 1.0, "Put mechanism risk in CI.", size=44, bold=True)
     text(s, 0.9, 2.75, 11.5, 2.0,
@@ -247,8 +247,8 @@ def build() -> str:
          "python -m adversary.cli serve         # risk board\n",
          size=16, color=GREEN)
     text(s, 0.9, 4.9, 11.5, 1.2,
-         "Repo: github.com/pitsza/adversary   ·   Demo video: docs/demo.mp4   ·   MIT\n"
-         "Team: Rıdvan Emir Çavdar", size=14, color=DIM)
+         "Repo: github.com/pitsza/adversary   ·   Demo video: assets/demo.mp4   ·   MIT\n"
+         "Team: R\u0131dvan Emir \u00c7avdar", size=14, color=DIM)
 
     out = os.path.join(ROOT, "docs", "pitch.pptx")
     prs.save(out)

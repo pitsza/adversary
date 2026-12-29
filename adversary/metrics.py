@@ -40,7 +40,7 @@ def liquidity_risk(slip_pct: float | None, reserve_tao: float | None = None
     s = abs(float(slip_pct))
     score = _clip(s / 5.0 * 100)         # 5% impact = full risk
     why = (f"10 TAO in/out moves the price by {s:.2f}%"
-           + (" (deep pool)" if s < 0.5 else " (shallow pool — hard to exit)")
+           + (" (deep pool)" if s < 0.5 else " (shallow pool, hard to exit)")
            + (" [from pool reserve, constant product]" if est else ""))
     return score, why
 
@@ -53,7 +53,7 @@ def entry_cost_risk(burn_tao: float, price_tao: float) -> tuple[float, str]:
     alpha_equiv = burn_tao / price_tao if price_tao else 0
     score = _clip(100 - min(100, alpha_equiv / 200 * 100))   # 200 alpha ~ safe
     why = (f"one UID costs {burn_tao:.4f} TAO (~{alpha_equiv:,.0f} alpha)"
-           + (" — cheap for Sybils" if score > 60 else " — reasonable"))
+           + (", cheap for Sybils" if score > 60 else ", reasonable"))
     return score, why
 
 
@@ -63,7 +63,7 @@ def depth_risk(reserve_tao: float) -> tuple[float, str]:
         return 55.0, "pool reserve unreadable"
     score = _clip(100 - min(100, reserve_tao / 300 * 100))   # 300 TAO = deep
     why = (f"{reserve_tao:,.0f} TAO in the pool"
-           + (" — shallow (price moves easily)" if score > 60 else " — reasonable depth"))
+           + (", shallow (price moves easily)" if score > 60 else ", reasonable depth"))
     return score, why
 
 
@@ -96,7 +96,7 @@ def owner_concentration_risk(owner: str | None, owner_counts: dict[str, int],
     share = k / max(1, total)
     score = _clip(min(100, (k - 1) * 18 + share * 100))
     why = (f"this owner runs {k} subnets on the network"
-           + (" — centralisation risk" if k >= 3 else ""))
+           + (", centralisation risk" if k >= 3 else ""))
     return score, why
 
 

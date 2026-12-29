@@ -1,4 +1,4 @@
-"""ADVERSARY — risk engine for Bittensor subnet economics.
+"""ADVERSARY, risk engine for Bittensor subnet economics.
 
 `metrics.py`  : explainable "risk score" computed from chain data
 `attacks.py`  : Yuma-lite incentive simulator (Sybil / copy / cartel / free-ride)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build docs/demo.mp4 from scratch: deterministic frames (and optional music).
+# Build assets/demo.mp4 from scratch: deterministic frames (and optional music).
 #
 #   bash tools/render_demo.sh              # silent cut (what the README ships)
 #   MUSIC=1 bash tools/render_demo.sh      # same cut with the generated music bed
@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-OUT=${1:-docs/demo.mp4}
+OUT=${1:-assets/demo.mp4}
 FRAMES=${FRAMES_DIR:-/tmp/adversary_frames}
 MUSIC=${MUSIC:-0}
 mkdir -p build

@@ -1,4 +1,4 @@
-"""Reader that talks to the Finney (Bittensor) chain DIRECTLY — no API key.
+"""Reader that talks to the Finney (Bittensor) chain DIRECTLY, no API key.
 
 Why it matters: most Bittensor tooling depends on third-party indexers with API
 keys. Here storage is read over substrate JSON-RPC instead:
@@ -50,7 +50,7 @@ class Chain:
             r.raise_for_status()
             break
         else:
-            raise RuntimeError(f"{method}: node busy (429) — try again")
+            raise RuntimeError(f"{method}: node busy (429), try again")
         j = r.json()
         if "error" in j:
             raise RuntimeError(f"{method}: {j['error']}")
@@ -191,9 +191,10 @@ def slippage(ch: Chain, netuid: int, tao: float, spot: float | None = None) -> d
 def impact_from_reserve(reserve_tao: float, tao: float = 10.0) -> float | None:
     """Price impact (%) of a `tao` sized trade in a constant-product pool.
 
-    With x·y = k the impact of a sell is ≈ tao / (reserve + tao). The chain's
-    `swap_simSwapTaoForAlpha` gives no depth curve (10x size -> 10x alpha, flat
-    price) — verified — so the depth signal is derived from the reserve and the
+    With x·y = k the impact of a sell is ≈ tao / (reserve + tao). The chain's own
+    `swap_simSwapTaoForAlpha` gives no depth curve (10x size returns 10x alpha at a
+    flat price, measured), so the depth signal is derived from the reserve and the
+    RPC value is kept only as a cross-check field.
     """
     if not reserve_tao or reserve_tao <= 0:
         return None
@@ -249,7 +250,7 @@ def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
             mp = r.get("moving_price_tao") or 0
             r["moving_price_norm"] = round(mp * _med, 8) if mp else None
     rows.sort(key=lambda r: r["market_cap_tao"], reverse=True)
-    # depth impact: from the reserve for every subnet (constant product) — no RPC, fast
+    # depth impact: from the reserve for every subnet (constant product), no RPC, fast
     for r in rows:
         r["slip10"] = impact_from_reserve(r["reserve_tao"], 10.0)
         r["slip_source"] = "amm"

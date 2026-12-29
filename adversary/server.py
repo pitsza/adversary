@@ -1,4 +1,4 @@
-"""Zero-dependency web server (stdlib) — serves the dashboard and the JSON API.
+"""Zero-dependency web server (stdlib), serves the dashboard and the JSON API.
 
     GET /                        -> web/index.html (live data embedded)
     GET /api/snapshot            -> fresh chain scan (60 s cache)
@@ -129,7 +129,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         ip = (self.client_address or ("?",))[0]
         if not _rate_ok(ip):
-            return self._send(429, b'{"error":"cok fazla istek, biraz bekle"}')
+            return self._send(429, b'{"error":"too many requests, slow down"}')
         try:
             if u.path in ("/", "/index.html"):
                 with open(os.path.join(ROOT, "web", "index.html"), "rb") as f:

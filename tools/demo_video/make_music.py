@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the background music bed for docs/demo.mp4.
+"""Generate the optional background music bed for assets/demo.mp4.
 
 The track is synthesised from scratch (no samples, no third-party loops) so the
-repository stays licence-clean: everything in docs/demo.mp4 is either our own
+repository stays licence-clean: everything in assets/demo.mp4 is either our own
 code or our own audio.
 
     python tools/demo_video/make_music.py            # -> build/music.wav (68 s)
@@ -60,7 +60,7 @@ def midi_to_hz(n: float) -> float:
 
 
 def env_ad(n: int, attack: float, release: float, curve: float = 3.0) -> np.ndarray:
-    """Fast attack, exponential decay, short release — a soft mallet envelope."""
+    """Fast attack, exponential decay, short release, a soft mallet envelope."""
     t = np.arange(n) / SR
     a = np.clip(t / max(attack, 1e-4), 0, 1)
     d = np.exp(-curve * t / max(release, 1e-4))
@@ -133,7 +133,7 @@ def build() -> np.ndarray:
     n = int(DUR * SR)
     buf = np.zeros((n, 2))
 
-    # 1. pad bed — carries the whole track
+    # 1. pad bed, carries the whole track
     for start, end, (name, notes) in CHORDS:
         dur = end - start
         seg_n = int(dur * SR)
@@ -142,7 +142,7 @@ def build() -> np.ndarray:
             add(buf, pad(note, seg_n, g, detune=-0.0015), start, pan=-0.35)
             add(buf, pad(note, seg_n, g, detune=+0.0015), start, pan=+0.35)
 
-    # 2. mallet arpeggio — from the "problem" scene on, 8th notes
+    # 2. mallet arpeggio, from the "problem" scene on, 8th notes
     for start, end, (name, notes) in CHORDS:
         if end <= 6.5:
             continue
@@ -154,7 +154,7 @@ def build() -> np.ndarray:
             g = 0.135 if at >= 16.5 else 0.090
             add(buf, mallet(note, seg_n, g), at, pan=(-0.30 if s % 2 else 0.30))
 
-    # 3. bass pulse on beats 1 and 3 — from the dashboard scene on
+    # 3. bass pulse on beats 1 and 3, from the dashboard scene on
     for start, end, (name, notes) in CHORDS:
         if end <= 16.5:
             continue
@@ -165,7 +165,7 @@ def build() -> np.ndarray:
                 add(buf, bass(notes[0], int(1.1 * SR), 0.135), at, pan=0.0)
             beat += 1
 
-    # 4. kick + shaker — groove lands with the dashboard, lifts at the verdict
+    # 4. kick + shaker, groove lands with the dashboard, lifts at the verdict
     for start, end, _ in CHORDS:
         if end <= 25.5:
             continue
@@ -182,12 +182,12 @@ def build() -> np.ndarray:
                 add(buf, hat(int(0.05 * SR), 0.014 * loud), at + 3*BEAT/4, pan=-0.3)
             beat += 1
 
-    # 5. finale swell — a held chord under the end card
+    # 5. finale swell, a held chord under the end card
     add(buf, pad(C5, int(6.0 * SR), 0.05), 61.5, pan=-0.2)
     add(buf, pad(G4, int(6.0 * SR), 0.045), 61.5, pan=+0.2)
     add(buf, pad(E5, int(6.0 * SR), 0.035), 61.5, pan=0.0)
 
-    # 6. space — three short delays, low-passed, mixed low
+    # 6. space, three short delays, low-passed, mixed low
     wet = np.zeros_like(buf)
     for delay, g in ((0.037, 0.30), (0.061, 0.22), (0.089, 0.16)):
         d = int(delay * SR)
@@ -197,7 +197,7 @@ def build() -> np.ndarray:
         wet[:, ch] = np.convolve(wet[:, ch], kernel, mode="same")
     buf = buf + 0.42 * wet
 
-    # 7. shape — fade in, fade out, soft clip, peak normalise
+    # 7. shape, fade in, fade out, soft clip, peak normalise
     t = np.arange(n) / SR
     fade_in = np.clip(t / 1.6, 0, 1)[:, None]
     fade_out = np.clip((DUR - t) / 5.0, 0, 1)[:, None] ** 1.4

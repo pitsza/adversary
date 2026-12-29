@@ -1,13 +1,12 @@
-"""Long-form demo video builder — 1080p capture of real CLI output + dashboard.
+"""Long-form demo video builder, 1080p capture of real CLI output + dashboard.
 
     python3 tools/make_demo.py            # build demo/demo.html and record the video
     python3 tools/make_demo.py --html     # only build the HTML (open it in a browser)
 
 The video is recorded with Playwright (headless Chromium) and then converted to
-mp4 with ffmpeg. Every line on screen is **real** `adversary` output — nothing is
+mp4 with ffmpeg. Every line on screen is **real** `adversary` output, nothing is
 typed by hand. The 68-second cut used in the README is built by
 tools/render_demo.sh instead.
-"""
 """
 from __future__ import annotations
 
@@ -37,7 +36,7 @@ def build_html() -> str:
     scan = _read("scan_en.txt").splitlines()
     attack1 = _read("attack_en.txt").splitlines()
     attack78 = _read("attack78_en.txt").splitlines()
-    shot = _img_b64("docs/screenshot.png")
+    shot = _img_b64("assets/screenshot.png")
 
     def esc(lines):
         return json.dumps([l.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -45,7 +44,7 @@ def build_html() -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>ADVERSARY — demo</title>
+<title>ADVERSARY, demo</title>
 <style>
   :root {{
     --bg:#080b10; --panel:#0f151d; --line:#1d2836; --txt:#dbe4ee; --dim:#7d8ea3;
@@ -100,7 +99,7 @@ def build_html() -> str:
   <div class="badge">Track 2 · Tools &amp; Infrastructure · 2026 Bittensor Global Hackathon</div>
   <h1>ADVERSARY<span class="accent">.</span></h1>
   <div class="sub">Red-team your subnet's incentives <i>before</i> the farmers do.<br>
-  <span class="dim">Prices the attacks that farm a subnet — in TAO/day, cost of attack, ROI and APY.</span></div>
+  <span class="dim">Prices the attacks that farm a subnet, in TAO/day, cost of attack, ROI and APY.</span></div>
   <div class="note">zero API key · reads Finney directly · CI exit code</div>
 </section>
 
@@ -110,26 +109,26 @@ def build_html() -> str:
   Teams ship it <span class="bad">blind</span>.</h1>
   <div class="sub" style="margin-top:34px">
   • No way to test Sybil UID farming, weight copying, cartels or free-riding before launch<br>
-  • Stakers pick subnets on price and vibes — no mechanism-risk signal<br>
+  • Stakers pick subnets on price and vibes, no mechanism-risk signal<br>
   • Existing tooling is <i>observability</i>: charts of what already happened<br>
   • Attackers already run the math off-chain. The asymmetry favours them.
   </div>
 </section>
 
 <section class="scene" id="s3">
-  <div class="step">1 · SCAN — every subnet, scored from the chain itself</div>
+  <div class="step">1 · SCAN, every subnet, scored from the chain itself</div>
   <div class="term">
     <div class="bar"><span class="dot" style="background:#ff5f56"></span>
       <span class="dot" style="background:#ffbd2e"></span>
       <span class="dot" style="background:#27c93f"></span>
-      <span class="path">adversary — bash</span></div>
+      <span class="path">adversary, bash</span></div>
     <div class="body" id="t1"></div>
   </div>
   <div class="note">146 subnets · 9 RPC calls · snapshot stamped with block height</div>
 </section>
 
 <section class="scene" id="s4">
-  <div class="step">2 · RISK BOARD — six explainable components per subnet</div>
+  <div class="step">2 · RISK BOARD, six explainable components per subnet</div>
   <img class="shot" src="{shot}" alt="dashboard">
   <div class="kpi">
     <div><b>146</b><span>subnets scored</span></div>
@@ -140,24 +139,24 @@ def build_html() -> str:
 </section>
 
 <section class="scene" id="s5">
-  <div class="step">3 · ATTACK — the number nobody else prints</div>
+  <div class="step">3 · ATTACK, the number nobody else prints</div>
   <div class="term">
     <div class="bar"><span class="dot" style="background:#ff5f56"></span>
       <span class="dot" style="background:#ffbd2e"></span>
       <span class="dot" style="background:#27c93f"></span>
-      <span class="path">adversary — bash</span></div>
+      <span class="path">adversary, bash</span></div>
     <div class="body" id="t2"></div>
   </div>
   <div class="note">live subnet 78 · copying stake earns 1197% APY → MECHANISM WEAK</div>
 </section>
 
 <section class="scene" id="s6">
-  <div class="step">4 · FIX — every recommendation is a parameter delta</div>
+  <div class="step">4 · FIX, every recommendation is a parameter delta</div>
   <div class="term" style="flex:0 0 auto">
     <div class="bar"><span class="dot" style="background:#ff5f56"></span>
       <span class="dot" style="background:#ffbd2e"></span>
       <span class="dot" style="background:#27c93f"></span>
-      <span class="path">adversary — bash</span></div>
+      <span class="path">adversary, bash</span></div>
     <div class="body" id="t3"></div>
   </div>
   <div class="sub" style="margin-top:30px">Same engine, one loop:
