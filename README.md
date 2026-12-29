@@ -44,7 +44,7 @@ No dashboard tells you that today.
 
 ## Demo (68 s, no setup)
 
-* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — 68 seconds, 1080p, music bed, no
+* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — 68 seconds, 1080p, silent, no
   voice-over: the problem (30 Sybil UIDs collapse honest emission to **17%**), the
   dashboard, one real `attack --netuid 1` run — free-riding turns **0.0005 TAO** into
   **0.126 TAO/day (252×)** — and the four parameter deltas that fix it.
@@ -59,17 +59,18 @@ No dashboard tells you that today.
 
 ### Rebuilding the video
 
-Everything in `docs/demo.mp4` is generated from code in this repo — the frames, and
-the music (synthesised, so there is no third-party licence anywhere):
+Everything in `docs/demo.mp4` is generated from code in this repo:
 
 ```bash
 pip install playwright imageio-ffmpeg && python3 -m playwright install chromium
-bash tools/render_demo.sh          # frames -> mp4 with audio, ~3 minutes
+bash tools/render_demo.sh            # silent cut, ~3 minutes
+MUSIC=1 bash tools/render_demo.sh    # same cut with a generated music bed
 ```
 
 `tools/demo_video/timeline.html` is the 1920×1080 render surface: every animation is a
 pure function of `window.seek(t)`, so any frame can be re-rendered in isolation and the
-output is byte-stable. `tools/demo_video/make_music.py` writes the 68-second soundtrack.
+output is byte-stable. `tools/demo_video/make_music.py` can synthesise an optional
+68-second soundtrack (own code, no third-party licence); the shipped cut is silent.
 
 ---
 
@@ -165,7 +166,7 @@ data/live.json                latest chain scan (real, block-stamped)
 demo/*.txt                    captured CLI transcripts (real output, block-stamped)
 docs/                         video, screenshots, deck, written pitch
 tools/build_web.py            inject data/live.json into the dashboard
-tools/render_demo.sh          build docs/demo.mp4 (frames + music + mux)
+tools/render_demo.sh          build docs/demo.mp4 (frames -> mp4, MUSIC=1 adds audio)
 tools/demo_video/             video render surface, frame grabber, music synth
 tests/test_all.py             unit tests: hashing, metrics, attack model, CLI, dashboard
 ```
