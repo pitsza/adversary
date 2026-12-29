@@ -86,7 +86,8 @@ jobs:
               re.IGNORECASE,
           )
 
-          allow = {".gitignore"}
+          # this workflow holds the patterns themselves, so it cannot be scanned
+          allow = {".github/workflows/ci.yml"}
           for p in pathlib.Path(".").rglob("*"):
               if not p.is_file() or ".git/" in str(p):
                   continue
@@ -100,7 +101,7 @@ jobs:
                   problems.append(f"{p}: looks like a committed credential")
               if turkish.search(text):
                   problems.append(f"{p}: Turkish characters found, repo is English only")
-              if p.name not in allow and banned.search(text):
+              if str(p) not in allow and banned.search(text):
                   problems.append(f"{p}: generation credit found, remove it")
 
           if problems:
