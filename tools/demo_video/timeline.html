@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ADVERSARY — 68 s product demo</title>
+<title>ADVERSARY, 68 s product demo</title>
 <!--
-  Deterministic render surface for docs/demo.mp4.
-  Everything is driven by window.seek(t) — no CSS animations, no timers, no randomness —
+  Deterministic render surface for assets/demo.mp4.
+  Everything is driven by window.seek(t): no CSS animations, no timers, no randomness,
   so any frame can be re-rendered in isolation and the video is reproducible.
   Layout: 1920x1080 @ 30 fps.  Render with: tools/render_demo.sh
 -->
@@ -41,11 +41,11 @@
   .note b{color:var(--ink);font-weight:650}
   .mono{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-  /* S1 — wordmark */
+  /* S1: wordmark */
   #wordmark{font-size:168px;font-weight:700;letter-spacing:-7px;line-height:1}
   #wordmark span{display:inline-block;opacity:0}
 
-  /* S2 — sybil chart */
+  /* S2: sybil chart */
   .chartwrap{display:flex;align-items:flex-end;gap:84px;margin-top:36px}
   .bars{display:flex;align-items:flex-end;gap:18px;height:300px}
   .bar{width:52px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#63b3ff,#0071e3);
@@ -63,7 +63,7 @@
   .sharebar i{display:block;height:100%}
   .big{font-size:52px;font-weight:700;letter-spacing:-2px;line-height:1.05}
 
-  /* S3 — capability cards */
+  /* S3: capability cards */
   .cards{display:flex;gap:34px;margin-top:46px}
   .card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:42px 38px;
     box-shadow:0 30px 70px rgba(0,0,0,.07);opacity:0}
@@ -72,7 +72,7 @@
   .ico{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center}
   .ico svg{width:34px;height:34px}
 
-  /* S4 — dashboard window */
+  /* S4: dashboard window */
   .window{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;
     box-shadow:0 44px 110px rgba(0,0,0,.16);position:relative}
   .winbar{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;
@@ -91,7 +91,7 @@
     font-size:23px;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.06)}
   .chip b{font-weight:650}
 
-  /* S5 — terminal */
+  /* S5: terminal */
   .term{background:#0b0f14;border-radius:26px;box-shadow:0 44px 110px rgba(0,0,0,.34);
     overflow:hidden;width:100%;max-width:1640px}
   .tbar{height:50px;display:flex;align-items:center;gap:10px;padding:0 22px;background:#0f151d;
@@ -107,13 +107,13 @@
   .tline{display:block}
   .tmark{position:absolute;left:18px;right:18px;border-radius:14px;opacity:0}
 
-  /* S6 — verdict */
+  /* S6: verdict */
   .hero-num{font-size:236px;font-weight:700;letter-spacing:-12px;line-height:.9}
   .chips2{display:flex;gap:18px;margin-top:40px;flex-wrap:wrap}
   .chip2{background:rgba(0,113,227,.07);border:1px solid rgba(0,113,227,.22);color:var(--accent);
     border-radius:18px;padding:20px 30px;font-size:26px;font-weight:600;opacity:0}
 
-  /* S7 — end card */
+  /* S7: end card */
   #endmark{font-size:132px;font-weight:700;letter-spacing:-5px}
   .url{font-size:38px;color:var(--accent);font-weight:600;letter-spacing:-.4px}
 
@@ -137,7 +137,7 @@
     </div>
     <div class="note" id="s1note" style="margin-top:26px;max-width:1080px">
       An adversarial simulator for Bittensor: it reads each subnet's incentive mechanism and
-      prices what an attacker would actually earn — no API keys, no indexer.
+      prices what an attacker would actually earn. No API keys, no indexer.
     </div>
   </section>
 
@@ -177,7 +177,7 @@
   <section class="scene" id="s3">
     <h2>ADVERSARY reads the chain<br>and prices the attacks.</h2>
     <div class="note" id="s3note" style="margin-top:22px">
-      One command, straight from Finney — no vendor, no snapshot service, no credentials.
+      One command, straight from Finney. No vendor, no snapshot service, no credentials.
     </div>
     <div class="cards">
       <div class="card" id="c1">
@@ -194,7 +194,7 @@
             <path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
         </div>
         <h3>146 subnets, 6 risk classes</h3>
-        <p>An explainable score per subnet, with the weakest link named — not a black box.</p>
+        <p>An explainable score per subnet, with the weakest link named. No black box.</p>
       </div>
       <div class="card" id="c3">
         <div class="ico" style="background:rgba(48,209,88,.12)">
@@ -206,7 +206,7 @@
       </div>
     </div>
     <div class="note" id="s3foot" style="margin-top:34px">
-      Everything that follows is real output, captured at block <b>9,818,692</b>.
+      Everything that follows is real output, captured at block <b>9,818,690</b>.
     </div>
   </section>
 
@@ -217,9 +217,9 @@
         <span class="wdot" style="background:#ff5f57"></span>
         <span class="wdot" style="background:#febc2e"></span>
         <span class="wdot" style="background:#28c840"></span>
-        <span class="winurl mono">adversary · web/index.html — offline, snapshot embedded</span>
+        <span class="winurl mono">adversary · web/index.html (offline, snapshot embedded)</span>
       </div>
-      <img class="shot" id="shot" src="../../docs/screenshot.png" alt="ADVERSARY dashboard">
+      <img class="shot" id="shot" src="../../assets/screenshot.png" alt="ADVERSARY dashboard">
       <div class="click" id="ring"></div>
       <div class="cursor" id="cur">
         <svg viewBox="0 0 24 32" width="26" height="34" aria-hidden="true">
@@ -229,7 +229,7 @@
       </div>
     </div>
     <div class="chips" id="chips">
-      <div class="chip" id="ch1">block <b id="blk">9,818,692</b></div>
+      <div class="chip" id="ch1">block <b id="blk">9,818,690</b></div>
       <div class="chip" id="ch2"><b id="nsub">146</b> subnets</div>
       <div class="chip" id="ch3"><b id="mcap">9.30M</b> TAO</div>
       <div class="chip" id="ch4"><span style="color:#ff453a">■</span> <b id="nrisk">10</b> high risk</div>
@@ -243,7 +243,7 @@
   <!-- 5 · attack report ---------------------------------------------------- -->
   <section class="scene" id="s5">
     <div class="note" id="s5cap" style="margin-bottom:26px">
-      Subnet 1 again — this time asked the attacker's question: <b>what does each attack cost,
+      Subnet 1 again, this time asked the attacker's question: <b>what does each attack cost,
       and what does it pay per day?</b>
     </div>
     <div class="term" id="term">
@@ -256,7 +256,7 @@
       <div class="tbody" id="tbody"></div>
     </div>
     <div class="row" id="s5foot" style="margin-top:26px;gap:16px;opacity:0">
-      <span class="cap">Three attacks lose money. One does not —</span>
+      <span class="cap">Three attacks lose money. One does not:</span>
       <span class="cap" style="color:var(--red);font-weight:600">free-ride: 0.0005 TAO in,
         0.126 TAO/day out.</span>
     </div>
@@ -375,18 +375,18 @@ for (let i = 0; i < 30; i++) {
 const TLINES = [
   { t: '<span class="tcmd">$ python -m adversary.cli attack --netuid 1 --k 8</span>', at: 0 },
   { t: '', at: 0 },
-  { t: '<span class="tdim">subnet 1 · burn 0.00050 TAO · alpha 0.004887 TAO</span>', at: 1300 },
+  { t: '<span class="tdim">subnet 1 · burn 0.00050 TAO · alpha 0.004883 TAO</span>', at: 1300 },
   { t: '<span class="tdim">mechanism score: 30.7/100 → </span><span class="tweak">attention</span>', at: 2000 },
   { t: '', at: 0 },
   { t: '  sybil      share %0.0    day 0.000 TAO · cost 0.0040  · ROI  <span class="tgood">-99.1</span>   → RESISTANT', at: 2700 },
-  { t: '  copy       share %5.0    day 0.410 TAO · cost 986.12  · ROI <span class="tgood">-100.0</span>  → RESISTANT', at: 3300 },
-  { t: '  cartel     share %15.0   day 2.460 TAO · cost 2958.35 · ROI  <span class="tgood">-99.9</span>   → RESISTANT', at: 3900 },
+  { t: '  copy       share %5.0    day 0.410 TAO · cost 985.37  · ROI  <span class="tgood">15.2</span>   → resistant', at: 3300 },
+  { t: '  cartel     share %15.0   day 2.460 TAO · cost 2956.10 · ROI  <span class="tweak">30.4</span>   → RISKY', at: 3900 },
   { t: '  freeride   share %1.54   day 0.126 TAO · cost 0.0005  · ROI <span class="tbad">25130.8</span> → <span class="tbad">WEAK</span>', at: 4500 }
 ];
 const tbody = $('tbody');
 
 /* --------------------------------------------------------------------------
-   seek(t) — the only entry point used by the renderer
+   seek(t), the only entry point used by the renderer
    -------------------------------------------------------------------------- */
 function seek(t) {
   const DRIFT = { s2: 0.012, s3: 0.020, s6: 0.016 };

@@ -4,7 +4,7 @@
    "n_miners": 64,
    "n_validators": 16,
    "burn_tao": 0.0005,
-   "alpha_price_tao": 0.004887183,
+   "alpha_price_tao": 0.004882528,
    "emission_tao_day": 20.0,
    "miner_quality_avg": 0.6,
    "quality_dispersion": 0.25,
@@ -15,19 +15,20 @@
    "commit_reveal": false,
    "immunity_blocks": 0,
    "tempo_blocks": 360,
+   "assumed_stake_tao": 19707.300065875635,
    "extra": {}
   },
   "attacks": [
    {
     "attack": "sybil",
-    "baslik": "8 sahte UID ile emisyon sömürüsü",
+    "title": "emission farming with 8 fake UIDs",
     "attacker_share_pct": 0.0,
     "honest_share_pct": 100.0,
     "attacker_tao_day": 0.0,
     "cost_tao": 0.004,
     "roi_pct": -99.1,
     "honest_dilution_pct": 0.0,
-    "verdict": "DAYANIKLI: saldırı zararlı (×0.01)",
+    "verdict": "RESISTANT: attack loses money (×0.01)",
     "detail": {
      "n_uids": 72,
      "gamma": 3.0,
@@ -36,13 +37,14 @@
    },
    {
     "attack": "copy",
-    "baslik": "Validator oy kopyalama (stake payı %5)",
+    "title": "validator weight copying (stake share 5%)",
     "attacker_share_pct": 5.0,
     "attacker_tao_day": 0.41,
-    "cost_tao": 0.0,
-    "roi_pct": null,
+    "cost_tao": 985.365,
+    "roi_pct": 15.2,
+    "apy_pct": 15.2,
     "honest_dilution_pct": 5.0,
-    "verdict": "YÜKSEK RİSK: iş yapmadan dividend",
+    "verdict": "resistant (copying yields 15% APY)",
     "detail": {
      "commit_reveal": false,
      "copy_penalty": 0.0
@@ -50,13 +52,14 @@
    },
    {
     "attack": "cartel",
-    "baslik": "8 madenci + %15 stake ile kartel",
+    "title": "cartel of 8 miners holding 15% of stake",
     "attacker_share_pct": 15.0,
     "attacker_tao_day": 2.46,
-    "cost_tao": 0.004,
-    "roi_pct": 61400.0,
+    "cost_tao": 2956.099,
+    "roi_pct": 30.4,
+    "apy_pct": 30.4,
     "honest_dilution_pct": 15.0,
-    "verdict": "ZAYIF: saldırı 615.0× kârlı",
+    "verdict": "RISKY: cartel yields 30% APY",
     "detail": {
      "m": 8,
      "validator_stake": 0.15
@@ -64,24 +67,24 @@
    },
    {
     "attack": "freeride",
-    "baslik": "Sıfır iş yapan UID (uniform oy varsayımı)",
+    "title": "zero-work UID (uniform-weight assumption)",
     "attacker_share_pct": 1.54,
     "attacker_tao_day": 0.1262,
     "cost_tao": 0.0005,
     "roi_pct": 25130.8,
     "honest_dilution_pct": 1.54,
-    "verdict": "ZAYIF: saldırı 252.3× kârlı",
+    "verdict": "WEAK: attack is 252.3× profitable",
     "detail": {
      "n_uids": 65
     }
    }
   ],
-  "attackability": 37.5,
-  "verdict": "dikkat"
+  "attackability": 30.7,
+  "verdict": "attention"
  },
  "recommendations": [
-  "Commit-reveal oylamayı aç: oy kopyalama ve sondan bakma (last-look) saldırısını pahalı hâle getirir.",
-  "Kopya oy cezası ekle (pay × 0.2): kopyalayan validator dividend kaybeder.",
-  "Yeni UID'lere immunity (ör. 7200 blok) tanı: Sybil kaydı anında emisyon kapamaz, maliyeti artar."
+  "Enable commit-reveal voting: it makes weight copying and last-look attacks expensive.",
+  "Add a copy penalty (share × 0.2): copying validators lose dividends.",
+  "Give new UIDs immunity (e.g. 7200 blocks): a fresh Sybil can no longer capture emission right away, and the attack gets pricier."
  ]
 }

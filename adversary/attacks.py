@@ -1,22 +1,22 @@
 """Yuma-lite: an open simulator that attacks a subnet's incentive mechanism.
 
-The point is to answer a subnet owner's question — *how gameable is my mechanism?* —
+The point is to answer a subnet owner's question, *how gameable is my mechanism?*,
 **in money**. For every attack it reports:
 
     captured emission share  ·  cost of the attack  ·  ROI  ·  how much honest
     miners get diluted (%)
 
-Model (a simplified Bittensor Yuma consensus — assumptions are listed in README):
+Model (a simplified Bittensor Yuma consensus, assumptions are listed in README):
 1. Validator weight: `w[v][m] ∝ quality_m ^ gamma` (gamma = discrimination sharpness).
 2. Miner incentive: stake-weighted consensus -> miner share `share_i`.
 3. Emission split: 41% miners · 41% validators · 18% subnet owner.
 4. Cost: `burn_tao` per fake UID plus, for validators, the opportunity cost of stake.
 
 Attacks:
-  sybil        – register k low-quality UIDs and farm the miner emission
-  copy         – a validator copies the top validator's weights (paid work, no work done)
-  cartel       – m miners + 1 validator form a ring and only vote for each other
-  freeride     – a miner doing zero work collects a share under default weights
+  sybil        register k low-quality UIDs and farm the miner emission
+  copy         a validator copies the top validator's weights (paid work, no work done)
+  cartel       m miners + 1 validator form a ring and only vote for each other
+  freeride     a miner doing zero work collects a share under default weights
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ OWNER_SHARE = 0.18
 
 @dataclass
 class Params:
-    """Subnet hiperparametreleri + piyasa verisi."""
+    """Subnet hyperparameters plus the market data the simulator needs."""
     n_miners: int = 64
     n_validators: int = 16
     burn_tao: float = 0.05             # UID registration / burn cost
@@ -41,7 +41,7 @@ class Params:
     quality_dispersion: float = 0.25   # quality spread (std)
     gamma: float = 3.0                 # validator discrimination sharpness
     validator_stake_gini: float = 0.5  # stake inequality (0 = even, 1 = one hand)
-    self_weight_allowed: bool = False  # madenci kendi oyuna sahip olabiliyor mu
+    self_weight_allowed: bool = False  # can a miner hold its own stake weight
     copy_penalty: float = 0.0          # copy penalty (0-1): copier keeps share × (1-p)
     commit_reveal: bool = False        # commit-reveal enabled? (makes copying harder)
     immunity_blocks: int = 0           # new-UID immunity (blocks) -> 0 = none
@@ -58,7 +58,7 @@ def _stake_vector(n: int, gini: float) -> list[float]:
     if n <= 0:
         return []
     g = max(0.0, min(0.95, float(gini)))
-    # geometrik azalma: r, gini ile artar
+    # geometric decay: the ratio rises with the gini coefficient
     r = 1.0 + 6.0 * g
     w = [r ** (-i) for i in range(n)]
     s = sum(w)
@@ -107,7 +107,7 @@ def attack_sybil(p: Params, k: int = 8) -> dict:
     dilution = (attacker_share * 100)
     return {
         "attack": "sybil",
-        "baslik": f"emission farming with {k} fake UIDs",
+        "title": f"emission farming with {k} fake UIDs",
         "attacker_share_pct": round(attacker_share * 100, 2),
         "honest_share_pct": round(honest_share * 100, 2),
         "attacker_tao_day": round(attacker_tao, 4),
@@ -133,14 +133,16 @@ def attack_copy(p: Params, stake_share: float = 0.05) -> dict:
     cost = copy_stake * p.assumed_stake_tao     # locked capital (opportunity cost)
     return {
         "attack": "copy",
-        "baslik": f"validator weight copying (stake share {copy_stake*100:.0f}%)",
+        "title": f"validator weight copying (stake share {copy_stake*100:.0f}%)",
         "attacker_share_pct": round(copy_stake * pen * 100, 2),
         "attacker_tao_day": round(gained, 4),
         "cost_tao": round(cost, 4),
-        "roi_pct": None if cost <= 0 else _roi(gained, cost),
+        # locked capital is not consumed, so the return is stated over a 365 day
+        # horizon against the capital at risk, never against a single day
+        "roi_pct": round(gained * 365 / cost * 100, 1) if cost > 0 else None,
         "apy_pct": round(gained * 365 / cost * 100, 1) if cost > 0 else None,
         "honest_dilution_pct": round(copy_stake * pen * 100, 2),
-        "verdict": _verdict_apy(gained, cost, copy_stake),
+        "verdict": _verdict_apy(gained, cost, copy_stake, "copying"),
         "detail": {"commit_reveal": p.commit_reveal, "copy_penalty": p.copy_penalty},
     }
 
@@ -157,14 +159,14 @@ def attack_cartel(p: Params, m: int = 8, validator_stake: float = 0.15) -> dict:
     cost = m * p.burn_tao + validator_stake * p.assumed_stake_tao
     return {
         "attack": "cartel",
-        "baslik": f"{m} madenci + %{validator_stake*100:.0f} stake ile kartel",
+        "title": f"cartel of {m} miners holding {validator_stake*100:.0f}% of stake",
         "attacker_share_pct": round(max(0.0, min(1.0, validator_stake)) * 100, 2),
         "attacker_tao_day": round(captured, 4),
         "cost_tao": round(cost, 4),
-        "roi_pct": _roi(captured, cost),
+        "roi_pct": round(captured * 365 / cost * 100, 1) if cost > 0 else None,
         "apy_pct": round(captured * 365 / cost * 100, 1) if cost > 0 else None,
         "honest_dilution_pct": round(max(0.0, min(1.0, validator_stake)) * 100, 2),
-        "verdict": _verdict(captured, cost),
+        "verdict": _verdict_apy(captured, cost, validator_stake, "cartel"),
         "detail": {"m": m, "validator_stake": validator_stake},
     }
 
@@ -178,7 +180,7 @@ def attack_freeride(p: Params) -> dict:
     cost = p.burn_tao
     return {
         "attack": "freeride",
-        "baslik": "zero-work UID (uniform-weight assumption)",
+        "title": "zero-work UID (uniform-weight assumption)",
         "attacker_share_pct": round(share * 100, 2),
         "attacker_tao_day": round(got, 4),
         "cost_tao": round(cost, 4),
@@ -189,16 +191,22 @@ def attack_freeride(p: Params) -> dict:
     }
 
 
-def _verdict_apy(gain: float, cost: float, share: float) -> str:
-    """For capital-hungry attacks, look at the annualised yield (APY)."""
+def _verdict_apy(gain: float, cost: float, share: float = 0.0,
+                 what: str = "copying") -> str:
+    """For capital-hungry attacks, look at the annualised yield (APY).
+
+    Cost here is locked capital, not a burn, so a one day gain against it would
+    read as a catastrophic loss while the position is plainly profitable.
+    The same 365 day horizon is used for the ROI field, so the two agree.
+    """
     if cost <= 0:
         return "HIGH RISK: no capital cost at all"
     apy = gain * 365 / cost * 100
     if apy >= 100:
-        return f"HIGH RISK: copying yields {apy:.0f}% APY"
+        return f"HIGH RISK: {what} yields {apy:.0f}% APY"
     if apy >= 30:
-        return f"RISKY: copying yields {apy:.0f}% APY"
-    return f"resistant (copying yields {apy:.0f}% APY)"
+        return f"RISKY: {what} yields {apy:.0f}% APY"
+    return f"resistant ({what} yields {apy:.0f}% APY)"
 
 
 def _verdict(gain: float, cost: float) -> str:
@@ -223,7 +231,7 @@ def run_all(p: Params, k: int = 8, m: int = 8, validator_stake: float = 0.15,
         apy = r.get("apy_pct")
         roi = r.get("roi_pct")
         if apy is not None:
-            score += max(0.0, min(100.0, apy / 2.0))        # %200 APY = tam risk
+            score += max(0.0, min(100.0, apy / 2.0))        # 200% APY is treated as full risk
         elif roi is not None:
             score += max(0.0, min(100.0, roi / 2.0))
         else:

@@ -2703,9 +2703,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 7.90% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0007 TAO (~0 alpha) — cheap for Sybils",
-     "depth: 117 TAO in the pool — shallow (price moves easily)",
+     "liquidity: 10 TAO in/out moves the price by 7.90% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0007 TAO (~0 alpha), cheap for Sybils",
+     "depth: 117 TAO in the pool, shallow (price moves easily)",
      "activity: market cap not computable",
      "slippage: no EMA price yet",
      "ownership: this owner runs 1 subnets on the network"
@@ -2736,9 +2736,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 6.89% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "depth: 135 TAO in the pool — reasonable depth",
+     "liquidity: 10 TAO in/out moves the price by 6.89% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "depth: 135 TAO in the pool, reasonable depth",
      "activity: market cap not computable",
      "slippage: no EMA price yet",
      "ownership: this owner runs 1 subnets on the network"
@@ -2769,9 +2769,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 6.46% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "depth: 145 TAO in the pool — reasonable depth",
+     "liquidity: 10 TAO in/out moves the price by 6.46% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "depth: 145 TAO in the pool, reasonable depth",
      "activity: market cap not computable",
      "slippage: no EMA price yet",
      "ownership: this owner runs 1 subnets on the network"
@@ -2802,9 +2802,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 10.47% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0100 TAO (~3 alpha) — cheap for Sybils",
-     "depth: 86 TAO in the pool — shallow (price moves easily)",
+     "liquidity: 10 TAO in/out moves the price by 10.47% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0100 TAO (~3 alpha), cheap for Sybils",
+     "depth: 86 TAO in the pool, shallow (price moves easily)",
      "activity: volume / market cap ratio 5.37×",
      "slippage: spot 0.002965 vs EMA 0.002980 (0.50% drift)",
      "ownership: this owner runs 1 subnets on the network"
@@ -2835,9 +2835,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 6.34% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0087 TAO (~2 alpha) — cheap for Sybils",
-     "depth: 148 TAO in the pool — reasonable depth",
+     "liquidity: 10 TAO in/out moves the price by 6.34% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0087 TAO (~2 alpha), cheap for Sybils",
+     "depth: 148 TAO in the pool, reasonable depth",
      "activity: market cap not computable",
      "slippage: no EMA price yet",
      "ownership: this owner runs 1 subnets on the network"
@@ -2868,11 +2868,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 5.09% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 5.09% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: market cap not computable",
      "slippage: no EMA price yet",
-     "depth: 187 TAO in the pool — reasonable depth",
+     "depth: 187 TAO in the pool, reasonable depth",
      "ownership: this owner runs 1 subnets on the network"
     ],
     "price_tao": 0.00405991,
@@ -2901,11 +2901,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 5.20% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.1000 TAO (~24 alpha) — cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 5.20% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.1000 TAO (~24 alpha), cheap for Sybils",
      "activity: market cap not computable",
      "slippage: no EMA price yet",
-     "depth: 182 TAO in the pool — reasonable depth",
+     "depth: 182 TAO in the pool, reasonable depth",
      "ownership: this owner runs 1 subnets on the network"
     ],
     "price_tao": 0.00424687,
@@ -2934,10 +2934,10 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 7.58% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 7.58% (shallow pool, hard to exit)",
      "slippage: spot 0.002605 vs EMA 0.003647 (28.57% drift)",
-     "entry_cost: one UID costs 0.2000 TAO (~77 alpha) — cheap for Sybils",
-     "depth: 122 TAO in the pool — reasonable depth",
+     "entry_cost: one UID costs 0.2000 TAO (~77 alpha), cheap for Sybils",
+     "depth: 122 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 39.99×",
      "ownership: this owner runs 1 subnets on the network"
     ],
@@ -2967,10 +2967,10 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 5.69% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 5.69% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 7.05×",
-     "depth: 166 TAO in the pool — reasonable depth",
+     "depth: 166 TAO in the pool, reasonable depth",
      "slippage: spot 0.004555 vs EMA 0.004572 (0.38% drift)",
      "ownership: this owner runs 1 subnets on the network"
     ],
@@ -3000,10 +3000,10 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 4.77% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.0820 TAO (~18 alpha) — cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 4.77% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.0820 TAO (~18 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 3.69×",
-     "depth: 200 TAO in the pool — reasonable depth",
+     "depth: 200 TAO in the pool, reasonable depth",
      "slippage: spot 0.004449 vs EMA 0.004807 (7.46% drift)",
      "ownership: this owner runs 1 subnets on the network"
     ],
@@ -3033,9 +3033,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 5.06% (shallow pool — hard to exit)",
-     "entry_cost: one UID costs 0.1000 TAO (~32 alpha) — cheap for Sybils",
-     "depth: 188 TAO in the pool — reasonable depth",
+     "liquidity: 10 TAO in/out moves the price by 5.06% (shallow pool, hard to exit)",
+     "entry_cost: one UID costs 0.1000 TAO (~32 alpha), cheap for Sybils",
+     "depth: 188 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 18.19×",
      "slippage: spot 0.003131 vs EMA 0.003088 (1.42% drift)",
      "ownership: this owner runs 1 subnets on the network"
@@ -3066,9 +3066,9 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 9.80% (shallow pool — hard to exit)",
-     "depth: 92 TAO in the pool — shallow (price moves easily)",
-     "entry_cost: one UID costs 0.2500 TAO (~111 alpha) — reasonable",
+     "liquidity: 10 TAO in/out moves the price by 9.80% (shallow pool, hard to exit)",
+     "depth: 92 TAO in the pool, shallow (price moves easily)",
+     "entry_cost: one UID costs 0.2500 TAO (~111 alpha), reasonable",
      "activity: volume / market cap ratio 18.13×",
      "slippage: spot 0.002246 vs EMA 0.002304 (2.50% drift)",
      "ownership: this owner runs 1 subnets on the network"
@@ -3099,10 +3099,10 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 3.88% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 3.88% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 26.22×",
-     "depth: 248 TAO in the pool — reasonable depth",
+     "depth: 248 TAO in the pool, reasonable depth",
      "slippage: spot 0.001897 vs EMA 0.001854 (2.34% drift)",
      "ownership: this owner runs 1 subnets on the network"
     ],
@@ -3132,12 +3132,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 2.70% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 2.70% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 10.79×",
      "slippage: spot 0.002930 vs EMA 0.002600 (12.67% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 361 TAO in the pool — reasonable depth"
+     "depth: 361 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00292975,
     "market_cap_tao": 1960.5538,
@@ -3165,10 +3165,10 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 3.69% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 3.69% (shallow pool, hard to exit)",
      "slippage: spot 0.003297 vs EMA 0.003530 (6.61% drift)",
-     "depth: 261 TAO in the pool — reasonable depth",
+     "depth: 261 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 57.33×",
      "ownership: this owner runs 1 subnets on the network"
     ],
@@ -3198,12 +3198,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~10 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~10 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 3.60×",
      "slippage: spot 0.010484 vs EMA 0.009153 (14.54% drift)",
-     "liquidity: 10 TAO in/out moves the price by 2.12% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 2.12% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 462 TAO in the pool — reasonable depth"
+     "depth: 462 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01048426,
     "market_cap_tao": 1544.0234,
@@ -3232,11 +3232,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 2.33×",
-     "entry_cost: one UID costs 1.0000 TAO (~54 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 2.71% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~54 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 2.71% (shallow pool, hard to exit)",
      "slippage: spot 0.018480 vs EMA 0.017197 (7.46% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 359 TAO in the pool — reasonable depth"
+     "depth: 359 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01847953,
     "market_cap_tao": 1197.9592,
@@ -3264,12 +3264,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0100 TAO (~2 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 2.79% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0100 TAO (~2 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 2.79% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 12.14×",
      "slippage: spot 0.004173 vs EMA 0.004224 (1.20% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 348 TAO in the pool — reasonable depth"
+     "depth: 348 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00417328,
     "market_cap_tao": 931.1037,
@@ -3297,10 +3297,10 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 3.45% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 3.45% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 61.66×",
-     "depth: 280 TAO in the pool — reasonable depth",
+     "depth: 280 TAO in the pool, reasonable depth",
      "slippage: spot 0.001117 vs EMA 0.001125 (0.66% drift)",
      "ownership: this owner runs 1 subnets on the network"
     ],
@@ -3330,12 +3330,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 9.88% (shallow pool — hard to exit)",
-     "depth: 91 TAO in the pool — shallow (price moves easily)",
+     "liquidity: 10 TAO in/out moves the price by 9.88% (shallow pool, hard to exit)",
+     "depth: 91 TAO in the pool, shallow (price moves easily)",
      "activity: volume / market cap ratio 39.91×",
      "slippage: spot 0.000666 vs EMA 0.000651 (2.30% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "entry_cost: one UID costs 1.0000 TAO (~1,501 alpha) — reasonable"
+     "entry_cost: one UID costs 1.0000 TAO (~1,501 alpha), reasonable"
     ],
     "price_tao": 0.00066606,
     "market_cap_tao": 205.9975,
@@ -3364,11 +3364,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 0.74×",
-     "entry_cost: one UID costs 1.0000 TAO (~44 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 1.62% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~44 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 1.62% (shallow pool, hard to exit)",
      "slippage: spot 0.022833 vs EMA 0.021411 (6.64% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 608 TAO in the pool — reasonable depth"
+     "depth: 608 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.02283299,
     "market_cap_tao": 1904.9414,
@@ -3396,11 +3396,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~34 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 3.28% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0500 TAO (~34 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 3.28% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 37.44×",
      "slippage: spot 0.001489 vs EMA 0.001503 (0.96% drift)",
-     "depth: 295 TAO in the pool — reasonable depth",
+     "depth: 295 TAO in the pool, reasonable depth",
      "ownership: this owner runs 1 subnets on the network"
     ],
     "price_tao": 0.00148871,
@@ -3429,12 +3429,12 @@
      "ownership": 40.0
     },
     "findings": [
-     "entry_cost: one UID costs 1.0000 TAO (~1 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 1.0000 TAO (~1 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 10.68×",
      "slippage: no EMA price yet",
      "ownership: no owner information",
      "liquidity: 10 TAO in/out moves the price by 0.00% (deep pool)",
-     "depth: 1,093,221 TAO in the pool — reasonable depth"
+     "depth: 1,093,221 TAO in the pool, reasonable depth"
     ],
     "price_tao": 1.0,
     "market_cap_tao": 5811154.32,
@@ -3462,12 +3462,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 8.94×",
-     "liquidity: 10 TAO in/out moves the price by 1.31% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 1.31% (shallow pool, hard to exit)",
      "slippage: spot 0.003055 vs EMA 0.003080 (0.81% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 756 TAO in the pool — reasonable depth"
+     "depth: 756 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00305474,
     "market_cap_tao": 1331.7406,
@@ -3495,12 +3495,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~27 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~27 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 9.85×",
-     "liquidity: 10 TAO in/out moves the price by 1.91% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 1.91% (shallow pool, hard to exit)",
      "slippage: spot 0.003743 vs EMA 0.003767 (0.64% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 513 TAO in the pool — reasonable depth"
+     "depth: 513 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00374251,
     "market_cap_tao": 1943.3098,
@@ -3528,12 +3528,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.5347 TAO (~27 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.5347 TAO (~27 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 2.65×",
      "slippage: spot 0.019671 vs EMA 0.021605 (8.95% drift)",
-     "liquidity: 10 TAO in/out moves the price by 0.62% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.62% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,599 TAO in the pool — reasonable depth"
+     "depth: 1,599 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01967149,
     "market_cap_tao": 6494.1702,
@@ -3561,12 +3561,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 1.0000 TAO (~36 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 1.0000 TAO (~36 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 1.85×",
      "slippage: spot 0.027451 vs EMA 0.029212 (6.03% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.43% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 2,327 TAO in the pool — reasonable depth"
+     "depth: 2,327 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.02745142,
     "market_cap_tao": 4576.2525,
@@ -3595,11 +3595,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 2.02×",
-     "liquidity: 10 TAO in/out moves the price by 3.77% (shallow pool — hard to exit)",
-     "depth: 255 TAO in the pool — reasonable depth",
+     "liquidity: 10 TAO in/out moves the price by 3.77% (shallow pool, hard to exit)",
+     "depth: 255 TAO in the pool, reasonable depth",
      "slippage: spot 0.004545 vs EMA 0.004637 (1.97% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "entry_cost: one UID costs 0.9900 TAO (~218 alpha) — reasonable"
+     "entry_cost: one UID costs 0.9900 TAO (~218 alpha), reasonable"
     ],
     "price_tao": 0.00454527,
     "market_cap_tao": 823.9159,
@@ -3627,12 +3627,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~5 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0500 TAO (~5 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 5.46×",
      "liquidity: 10 TAO in/out moves the price by 0.37% (deep pool)",
      "slippage: spot 0.009316 vs EMA 0.009365 (0.52% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 2,692 TAO in the pool — reasonable depth"
+     "depth: 2,692 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00931619,
     "market_cap_tao": 11898.8402,
@@ -3660,12 +3660,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 21.94×",
-     "liquidity: 10 TAO in/out moves the price by 0.98% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.98% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002123 vs EMA 0.002123 (0.04% drift)",
-     "depth: 1,014 TAO in the pool — reasonable depth"
+     "depth: 1,014 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00212345,
     "market_cap_tao": 2833.9379,
@@ -3693,12 +3693,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 18.91×",
      "slippage: spot 0.003603 vs EMA 0.003468 (3.89% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.48% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 2,063 TAO in the pool — reasonable depth"
+     "depth: 2,063 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00360311,
     "market_cap_tao": 9370.8338,
@@ -3726,12 +3726,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.5000 TAO (~4 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.5000 TAO (~4 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 5.09×",
      "slippage: spot 0.124697 vs EMA 0.122792 (1.55% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.01% (deep pool)",
-     "depth: 197,202 TAO in the pool — reasonable depth"
+     "depth: 197,202 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.12469723,
     "market_cap_tao": 642515.2347,
@@ -3759,12 +3759,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0010 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0010 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 23.95×",
-     "liquidity: 10 TAO in/out moves the price by 0.74% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.74% (shallow pool, hard to exit)",
      "slippage: spot 0.002595 vs EMA 0.002612 (0.65% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,336 TAO in the pool — reasonable depth"
+     "depth: 1,336 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00259461,
     "market_cap_tao": 6282.8929,
@@ -3792,12 +3792,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 14.31×",
      "slippage: spot 0.013506 vs EMA 0.013211 (2.23% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.32% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 3,072 TAO in the pool — reasonable depth"
+     "depth: 3,072 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01350574,
     "market_cap_tao": 8951.3799,
@@ -3825,12 +3825,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 11.71×",
      "liquidity: 10 TAO in/out moves the price by 0.32% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.003911 vs EMA 0.003909 (0.05% drift)",
-     "depth: 3,102 TAO in the pool — reasonable depth"
+     "depth: 3,102 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00391104,
     "market_cap_tao": 7166.5233,
@@ -3858,12 +3858,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 10.92×",
      "liquidity: 10 TAO in/out moves the price by 0.26% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002552 vs EMA 0.002551 (0.04% drift)",
-     "depth: 3,910 TAO in the pool — reasonable depth"
+     "depth: 3,910 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0025517,
     "market_cap_tao": 9116.2129,
@@ -3891,12 +3891,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 9.45×",
      "slippage: spot 0.021837 vs EMA 0.021641 (0.90% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.08% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 12,351 TAO in the pool — reasonable depth"
+     "depth: 12,351 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.02183658,
     "market_cap_tao": 83676.8419,
@@ -3924,12 +3924,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.3000 TAO (~41 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.3000 TAO (~41 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 4.74×",
-     "liquidity: 10 TAO in/out moves the price by 0.62% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.62% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.007367 vs EMA 0.007379 (0.16% drift)",
-     "depth: 1,608 TAO in the pool — reasonable depth"
+     "depth: 1,608 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00736694,
     "market_cap_tao": 2849.2229,
@@ -3957,12 +3957,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0100 TAO (~1 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0100 TAO (~1 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 10.34×",
      "slippage: spot 0.016584 vs EMA 0.016749 (0.99% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.09% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 10,629 TAO in the pool — reasonable depth"
+     "depth: 10,629 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01658387,
     "market_cap_tao": 41010.2174,
@@ -3990,12 +3990,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~5 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0500 TAO (~5 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 25.68×",
-     "liquidity: 10 TAO in/out moves the price by 0.57% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.57% (shallow pool, hard to exit)",
      "slippage: spot 0.009204 vs EMA 0.009069 (1.49% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,739 TAO in the pool — reasonable depth"
+     "depth: 1,739 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00920419,
     "market_cap_tao": 3107.4475,
@@ -4023,12 +4023,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 10.25×",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.01% (deep pool)",
      "slippage: spot 0.037252 vs EMA 0.037275 (0.06% drift)",
-     "depth: 94,613 TAO in the pool — reasonable depth"
+     "depth: 94,613 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.03725174,
     "market_cap_tao": 161520.2151,
@@ -4056,12 +4056,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 12.64×",
      "slippage: spot 0.022309 vs EMA 0.022607 (1.32% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.02% (deep pool)",
-     "depth: 52,452 TAO in the pool — reasonable depth"
+     "depth: 52,452 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0223091,
     "market_cap_tao": 101633.2036,
@@ -4090,11 +4090,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 1.62×",
-     "entry_cost: one UID costs 1.0000 TAO (~99 alpha) — reasonable",
-     "liquidity: 10 TAO in/out moves the price by 1.18% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~99 alpha), reasonable",
+     "liquidity: 10 TAO in/out moves the price by 1.18% (shallow pool, hard to exit)",
      "slippage: spot 0.010149 vs EMA 0.010221 (0.71% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 841 TAO in the pool — reasonable depth"
+     "depth: 841 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01014889,
     "market_cap_tao": 2292.9948,
@@ -4122,12 +4122,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~2 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0500 TAO (~2 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 21.22×",
      "slippage: spot 0.026625 vs EMA 0.025413 (4.77% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.02% (deep pool)",
-     "depth: 58,121 TAO in the pool — reasonable depth"
+     "depth: 58,121 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0266251,
     "market_cap_tao": 122666.4895,
@@ -4155,12 +4155,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 27.84×",
      "liquidity: 10 TAO in/out moves the price by 0.47% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002063 vs EMA 0.002061 (0.10% drift)",
-     "depth: 2,093 TAO in the pool — reasonable depth"
+     "depth: 2,093 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00206261,
     "market_cap_tao": 2757.0993,
@@ -4188,12 +4188,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0048 TAO (~2 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0048 TAO (~2 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 20.29×",
      "liquidity: 10 TAO in/out moves the price by 0.31% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002797 vs EMA 0.002797 (0.02% drift)",
-     "depth: 3,215 TAO in the pool — reasonable depth"
+     "depth: 3,215 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00279748,
     "market_cap_tao": 8363.4055,
@@ -4221,12 +4221,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 25.37×",
      "liquidity: 10 TAO in/out moves the price by 0.39% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001581 vs EMA 0.001580 (0.09% drift)",
-     "depth: 2,554 TAO in the pool — reasonable depth"
+     "depth: 2,554 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00158148,
     "market_cap_tao": 3199.4698,
@@ -4254,12 +4254,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0200 TAO (~2 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0200 TAO (~2 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 26.25×",
      "slippage: spot 0.009949 vs EMA 0.009455 (5.23% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.04% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 23,086 TAO in the pool — reasonable depth"
+     "depth: 23,086 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00994945,
     "market_cap_tao": 43524.6803,
@@ -4287,12 +4287,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 13.60×",
      "slippage: spot 0.045590 vs EMA 0.045688 (0.22% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.01% (deep pool)",
-     "depth: 128,341 TAO in the pool — reasonable depth"
+     "depth: 128,341 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.04558955,
     "market_cap_tao": 192769.5007,
@@ -4320,12 +4320,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 18.62×",
      "liquidity: 10 TAO in/out moves the price by 0.18% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.010204 vs EMA 0.010185 (0.19% drift)",
-     "depth: 5,428 TAO in the pool — reasonable depth"
+     "depth: 5,428 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01020429,
     "market_cap_tao": 27379.2198,
@@ -4353,12 +4353,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~19 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~19 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 9.00×",
      "liquidity: 10 TAO in/out moves the price by 0.14% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.005403 vs EMA 0.005404 (0.01% drift)",
-     "depth: 7,274 TAO in the pool — reasonable depth"
+     "depth: 7,274 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0054034,
     "market_cap_tao": 17737.5231,
@@ -4386,12 +4386,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0559 TAO (~2 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0559 TAO (~2 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 14.69×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.037093 vs EMA 0.037053 (0.11% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.01% (deep pool)",
-     "depth: 69,270 TAO in the pool — reasonable depth"
+     "depth: 69,270 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.03709291,
     "market_cap_tao": 118087.337,
@@ -4420,11 +4420,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 1.87×",
-     "entry_cost: one UID costs 1.0000 TAO (~85 alpha) — reasonable",
-     "liquidity: 10 TAO in/out moves the price by 0.73% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~85 alpha), reasonable",
+     "liquidity: 10 TAO in/out moves the price by 0.73% (shallow pool, hard to exit)",
      "slippage: spot 0.011789 vs EMA 0.011872 (0.70% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,368 TAO in the pool — reasonable depth"
+     "depth: 1,368 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01178868,
     "market_cap_tao": 3207.6551,
@@ -4452,12 +4452,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2500 TAO (~8 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.2500 TAO (~8 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 14.12×",
      "slippage: spot 0.033079 vs EMA 0.032783 (0.90% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.03% (deep pool)",
-     "depth: 39,844 TAO in the pool — reasonable depth"
+     "depth: 39,844 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.03307851,
     "market_cap_tao": 186000.4114,
@@ -4486,11 +4486,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 2.95×",
-     "entry_cost: one UID costs 1.0000 TAO (~122 alpha) — reasonable",
-     "liquidity: 10 TAO in/out moves the price by 1.62% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~122 alpha), reasonable",
+     "liquidity: 10 TAO in/out moves the price by 1.62% (shallow pool, hard to exit)",
      "slippage: spot 0.008195 vs EMA 0.008335 (1.68% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 609 TAO in the pool — reasonable depth"
+     "depth: 609 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00819463,
     "market_cap_tao": 1493.6605,
@@ -4518,12 +4518,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 21.02×",
      "slippage: spot 0.007644 vs EMA 0.007597 (0.61% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.07% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 15,000 TAO in the pool — reasonable depth"
+     "depth: 15,000 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00764353,
     "market_cap_tao": 35906.4156,
@@ -4551,12 +4551,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 25.59×",
      "liquidity: 10 TAO in/out moves the price by 0.19% (deep pool)",
      "slippage: spot 0.008335 vs EMA 0.008384 (0.58% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 5,310 TAO in the pool — reasonable depth"
+     "depth: 5,310 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00833528,
     "market_cap_tao": 6588.3318,
@@ -4584,12 +4584,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 24.40×",
      "liquidity: 10 TAO in/out moves the price by 0.15% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002739 vs EMA 0.002743 (0.14% drift)",
-     "depth: 6,531 TAO in the pool — reasonable depth"
+     "depth: 6,531 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00273885,
     "market_cap_tao": 12019.657,
@@ -4617,12 +4617,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 30.96×",
      "slippage: spot 0.003693 vs EMA 0.003626 (1.86% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.10% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 9,919 TAO in the pool — reasonable depth"
+     "depth: 9,919 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00369312,
     "market_cap_tao": 13578.9446,
@@ -4650,12 +4650,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 23.23×",
      "slippage: spot 0.058766 vs EMA 0.058340 (0.73% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.01% (deep pool)",
-     "depth: 184,697 TAO in the pool — reasonable depth"
+     "depth: 184,697 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.05876636,
     "market_cap_tao": 228109.0513,
@@ -4683,12 +4683,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0050 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0050 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 23.39×",
      "liquidity: 10 TAO in/out moves the price by 0.05% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.012878 vs EMA 0.012857 (0.16% drift)",
-     "depth: 21,023 TAO in the pool — reasonable depth"
+     "depth: 21,023 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01287752,
     "market_cap_tao": 55468.851,
@@ -4716,12 +4716,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~8 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~8 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 27.46×",
      "slippage: spot 0.012193 vs EMA 0.011878 (2.66% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.08% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 12,329 TAO in the pool — reasonable depth"
+     "depth: 12,329 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0121933,
     "market_cap_tao": 23918.2704,
@@ -4749,12 +4749,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~17 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0500 TAO (~17 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 19.71×",
      "liquidity: 10 TAO in/out moves the price by 0.21% (deep pool)",
      "slippage: spot 0.002895 vs EMA 0.002918 (0.81% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 4,640 TAO in the pool — reasonable depth"
+     "depth: 4,640 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00289465,
     "market_cap_tao": 11399.6823,
@@ -4782,12 +4782,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 38.24×",
      "slippage: spot 0.007415 vs EMA 0.007581 (2.20% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.09% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 11,086 TAO in the pool — reasonable depth"
+     "depth: 11,086 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0074148,
     "market_cap_tao": 21211.0492,
@@ -4815,12 +4815,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0250 TAO (~10 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0250 TAO (~10 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 23.20×",
      "liquidity: 10 TAO in/out moves the price by 0.17% (deep pool)",
      "slippage: spot 0.002558 vs EMA 0.002553 (0.22% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 5,709 TAO in the pool — reasonable depth"
+     "depth: 5,709 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00255838,
     "market_cap_tao": 8667.293,
@@ -4848,12 +4848,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 33.60×",
      "slippage: spot 0.008383 vs EMA 0.008499 (1.37% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.05% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 19,395 TAO in the pool — reasonable depth"
+     "depth: 19,395 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00838269,
     "market_cap_tao": 37860.0884,
@@ -4882,11 +4882,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 2.21×",
-     "entry_cost: one UID costs 1.0000 TAO (~86 alpha) — reasonable",
-     "liquidity: 10 TAO in/out moves the price by 0.54% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~86 alpha), reasonable",
+     "liquidity: 10 TAO in/out moves the price by 0.54% (shallow pool, hard to exit)",
      "slippage: spot 0.011652 vs EMA 0.011689 (0.31% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,847 TAO in the pool — reasonable depth"
+     "depth: 1,847 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01165188,
     "market_cap_tao": 3550.9793,
@@ -4914,12 +4914,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 52.09×",
      "liquidity: 10 TAO in/out moves the price by 0.36% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001598 vs EMA 0.001596 (0.09% drift)",
-     "depth: 2,764 TAO in the pool — reasonable depth"
+     "depth: 2,764 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00159786,
     "market_cap_tao": 3333.3597,
@@ -4947,12 +4947,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0097 TAO (~1 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0097 TAO (~1 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 32.38×",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.03% (deep pool)",
      "slippage: spot 0.013616 vs EMA 0.013617 (0.00% drift)",
-     "depth: 34,820 TAO in the pool — reasonable depth"
+     "depth: 34,820 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.013616,
     "market_cap_tao": 54926.8887,
@@ -4980,12 +4980,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.5000 TAO (~30 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.5000 TAO (~30 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 34.47×",
      "slippage: spot 0.016758 vs EMA 0.015711 (6.66% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.17% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 6,023 TAO in the pool — reasonable depth"
+     "depth: 6,023 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01675767,
     "market_cap_tao": 9865.026,
@@ -5013,12 +5013,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 41.52×",
      "liquidity: 10 TAO in/out moves the price by 0.15% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002280 vs EMA 0.002279 (0.04% drift)",
-     "depth: 6,554 TAO in the pool — reasonable depth"
+     "depth: 6,554 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00228017,
     "market_cap_tao": 8883.2056,
@@ -5046,12 +5046,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "slippage: spot 0.002891 vs EMA 0.002769 (4.43% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.27% (deep pool)",
      "activity: volume / market cap ratio 95.56×",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 3,766 TAO in the pool — reasonable depth"
+     "depth: 3,766 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00289111,
     "market_cap_tao": 7034.2956,
@@ -5079,12 +5079,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~11 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~11 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 42.25×",
      "slippage: spot 0.008715 vs EMA 0.008411 (3.61% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.08% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 13,211 TAO in the pool — reasonable depth"
+     "depth: 13,211 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00871458,
     "market_cap_tao": 45036.0871,
@@ -5112,12 +5112,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 38.62×",
      "liquidity: 10 TAO in/out moves the price by 0.05% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.005465 vs EMA 0.005475 (0.18% drift)",
-     "depth: 19,037 TAO in the pool — reasonable depth"
+     "depth: 19,037 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00546546,
     "market_cap_tao": 18166.6587,
@@ -5145,12 +5145,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 56.34×",
      "slippage: spot 0.005706 vs EMA 0.005597 (1.95% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.11% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 9,298 TAO in the pool — reasonable depth"
+     "depth: 9,298 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00570642,
     "market_cap_tao": 28060.9223,
@@ -5178,12 +5178,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 46.40×",
      "liquidity: 10 TAO in/out moves the price by 0.16% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001639 vs EMA 0.001637 (0.07% drift)",
-     "depth: 6,373 TAO in the pool — reasonable depth"
+     "depth: 6,373 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00163864,
     "market_cap_tao": 4630.6944,
@@ -5211,12 +5211,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 0.57% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 0.57% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 94.88×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001908 vs EMA 0.001907 (0.01% drift)",
-     "depth: 1,751 TAO in the pool — reasonable depth"
+     "depth: 1,751 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00190753,
     "market_cap_tao": 4535.9792,
@@ -5244,12 +5244,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1500 TAO (~27 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1500 TAO (~27 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 21.21×",
      "slippage: spot 0.005640 vs EMA 0.005572 (1.22% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.13% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 7,865 TAO in the pool — reasonable depth"
+     "depth: 7,865 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00563994,
     "market_cap_tao": 23980.8287,
@@ -5277,12 +5277,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0747 TAO (~8 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0747 TAO (~8 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 37.96×",
      "liquidity: 10 TAO in/out moves the price by 0.10% (deep pool)",
      "slippage: spot 0.009753 vs EMA 0.009793 (0.41% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 10,253 TAO in the pool — reasonable depth"
+     "depth: 10,253 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00975261,
     "market_cap_tao": 15640.9009,
@@ -5310,12 +5310,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 60.95×",
      "liquidity: 10 TAO in/out moves the price by 0.24% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001612 vs EMA 0.001611 (0.06% drift)",
-     "depth: 4,151 TAO in the pool — reasonable depth"
+     "depth: 4,151 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00161241,
     "market_cap_tao": 4112.7877,
@@ -5343,11 +5343,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0067 TAO (~3 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0067 TAO (~3 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.47% (deep pool)",
      "slippage: spot 0.002016 vs EMA 0.002048 (1.56% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 2,104 TAO in the pool — reasonable depth",
+     "depth: 2,104 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 115.81×"
     ],
     "price_tao": 0.0020158,
@@ -5376,12 +5376,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 58.53×",
      "liquidity: 10 TAO in/out moves the price by 0.20% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002840 vs EMA 0.002838 (0.09% drift)",
-     "depth: 4,939 TAO in the pool — reasonable depth"
+     "depth: 4,939 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00284016,
     "market_cap_tao": 9555.8832,
@@ -5409,12 +5409,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 63.13×",
      "liquidity: 10 TAO in/out moves the price by 0.19% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001599 vs EMA 0.001597 (0.09% drift)",
-     "depth: 5,331 TAO in the pool — reasonable depth"
+     "depth: 5,331 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00159861,
     "market_cap_tao": 4436.1002,
@@ -5443,11 +5443,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 5.93×",
-     "entry_cost: one UID costs 1.0000 TAO (~93 alpha) — reasonable",
-     "liquidity: 10 TAO in/out moves the price by 0.68% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 1.0000 TAO (~93 alpha), reasonable",
+     "liquidity: 10 TAO in/out moves the price by 0.68% (shallow pool, hard to exit)",
      "slippage: spot 0.010773 vs EMA 0.010995 (2.02% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,468 TAO in the pool — reasonable depth"
+     "depth: 1,468 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01077269,
     "market_cap_tao": 3108.1553,
@@ -5475,12 +5475,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0318 TAO (~15 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0318 TAO (~15 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 37.36×",
      "liquidity: 10 TAO in/out moves the price by 0.16% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002179 vs EMA 0.002180 (0.04% drift)",
-     "depth: 6,159 TAO in the pool — reasonable depth"
+     "depth: 6,159 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00217906,
     "market_cap_tao": 8410.4016,
@@ -5508,12 +5508,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~16 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0500 TAO (~16 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 46.78×",
      "liquidity: 10 TAO in/out moves the price by 0.29% (deep pool)",
      "slippage: spot 0.003094 vs EMA 0.003109 (0.46% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 3,436 TAO in the pool — reasonable depth"
+     "depth: 3,436 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00309443,
     "market_cap_tao": 7753.1453,
@@ -5541,12 +5541,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 63.07×",
      "liquidity: 10 TAO in/out moves the price by 0.15% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002059 vs EMA 0.002061 (0.06% drift)",
-     "depth: 6,698 TAO in the pool — reasonable depth"
+     "depth: 6,698 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00205946,
     "market_cap_tao": 6501.733,
@@ -5574,12 +5574,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 66.63×",
      "liquidity: 10 TAO in/out moves the price by 0.13% (deep pool)",
      "slippage: spot 0.002886 vs EMA 0.002894 (0.30% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 7,479 TAO in the pool — reasonable depth"
+     "depth: 7,479 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00288592,
     "market_cap_tao": 11255.3739,
@@ -5607,12 +5607,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.36% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001923 vs EMA 0.001926 (0.15% drift)",
      "activity: volume / market cap ratio 98.53×",
-     "depth: 2,744 TAO in the pool — reasonable depth"
+     "depth: 2,744 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00192293,
     "market_cap_tao": 6741.1387,
@@ -5640,12 +5640,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 55.97×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.014458 vs EMA 0.014440 (0.13% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.02% (deep pool)",
-     "depth: 46,904 TAO in the pool — reasonable depth"
+     "depth: 46,904 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01445816,
     "market_cap_tao": 51836.8853,
@@ -5673,12 +5673,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 69.30×",
      "liquidity: 10 TAO in/out moves the price by 0.12% (deep pool)",
      "slippage: spot 0.002194 vs EMA 0.002183 (0.48% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 8,551 TAO in the pool — reasonable depth"
+     "depth: 8,551 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00219378,
     "market_cap_tao": 6684.4302,
@@ -5706,11 +5706,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.32% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001535 vs EMA 0.001533 (0.14% drift)",
-     "depth: 3,104 TAO in the pool — reasonable depth",
+     "depth: 3,104 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 224.66×"
     ],
     "price_tao": 0.00153492,
@@ -5739,11 +5739,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.28% (deep pool)",
      "slippage: spot 0.002251 vs EMA 0.002270 (0.83% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 3,586 TAO in the pool — reasonable depth",
+     "depth: 3,586 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 169.52×"
     ],
     "price_tao": 0.00225116,
@@ -5772,12 +5772,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 74.75×",
      "liquidity: 10 TAO in/out moves the price by 0.14% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.003201 vs EMA 0.003202 (0.02% drift)",
-     "depth: 7,333 TAO in the pool — reasonable depth"
+     "depth: 7,333 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00320109,
     "market_cap_tao": 14012.3813,
@@ -5805,12 +5805,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 68.28×",
      "liquidity: 10 TAO in/out moves the price by 0.07% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.004776 vs EMA 0.004780 (0.07% drift)",
-     "depth: 14,920 TAO in the pool — reasonable depth"
+     "depth: 14,920 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00477641,
     "market_cap_tao": 14651.5917,
@@ -5838,12 +5838,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 68.23×",
      "liquidity: 10 TAO in/out moves the price by 0.05% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.004887 vs EMA 0.004892 (0.10% drift)",
-     "depth: 19,722 TAO in the pool — reasonable depth"
+     "depth: 19,722 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00488687,
     "market_cap_tao": 12809.6836,
@@ -5871,11 +5871,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.23% (deep pool)",
      "slippage: spot 0.001231 vs EMA 0.001242 (0.86% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 4,441 TAO in the pool — reasonable depth",
+     "depth: 4,441 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 200.34×"
     ],
     "price_tao": 0.0012315,
@@ -5904,11 +5904,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0006 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0006 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.20% (deep pool)",
      "slippage: spot 0.001532 vs EMA 0.001545 (0.83% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 4,923 TAO in the pool — reasonable depth",
+     "depth: 4,923 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 155.01×"
     ],
     "price_tao": 0.00153221,
@@ -5937,12 +5937,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 84.57×",
      "liquidity: 10 TAO in/out moves the price by 0.12% (deep pool)",
      "slippage: spot 0.002740 vs EMA 0.002755 (0.56% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 8,614 TAO in the pool — reasonable depth"
+     "depth: 8,614 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00273957,
     "market_cap_tao": 9878.6503,
@@ -5970,11 +5970,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.19% (deep pool)",
      "slippage: spot 0.001642 vs EMA 0.001653 (0.67% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 5,185 TAO in the pool — reasonable depth",
+     "depth: 5,185 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 153.47×"
     ],
     "price_tao": 0.00164169,
@@ -6003,11 +6003,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.20% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001999 vs EMA 0.001996 (0.16% drift)",
-     "depth: 4,904 TAO in the pool — reasonable depth",
+     "depth: 4,904 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 131.23×"
     ],
     "price_tao": 0.00199873,
@@ -6036,11 +6036,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.21% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001543 vs EMA 0.001542 (0.12% drift)",
-     "depth: 4,777 TAO in the pool — reasonable depth",
+     "depth: 4,777 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 100.73×"
     ],
     "price_tao": 0.00154342,
@@ -6069,12 +6069,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.4177 TAO (~38 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.4177 TAO (~38 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 24.85×",
      "slippage: spot 0.010909 vs EMA 0.011191 (2.51% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.03% (deep pool)",
-     "depth: 30,871 TAO in the pool — reasonable depth"
+     "depth: 30,871 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01090938,
     "market_cap_tao": 40448.1502,
@@ -6102,12 +6102,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0016 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0016 TAO (~0 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 85.53×",
      "slippage: spot 0.003977 vs EMA 0.003997 (0.50% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.07% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 15,310 TAO in the pool — reasonable depth"
+     "depth: 15,310 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00397723,
     "market_cap_tao": 11564.3175,
@@ -6135,12 +6135,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~15 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~15 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 65.53×",
      "slippage: spot 0.006718 vs EMA 0.006623 (1.43% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.07% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 15,156 TAO in the pool — reasonable depth"
+     "depth: 15,156 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00671752,
     "market_cap_tao": 28944.2153,
@@ -6168,11 +6168,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.10% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.003240 vs EMA 0.003239 (0.03% drift)",
-     "depth: 9,894 TAO in the pool — reasonable depth",
+     "depth: 9,894 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 106.99×"
     ],
     "price_tao": 0.00324018,
@@ -6201,11 +6201,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.09% (deep pool)",
      "slippage: spot 0.003186 vs EMA 0.003197 (0.33% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 11,571 TAO in the pool — reasonable depth",
+     "depth: 11,571 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 114.15×"
     ],
     "price_tao": 0.00318602,
@@ -6234,11 +6234,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0100 TAO (~5 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0100 TAO (~5 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.19% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002101 vs EMA 0.002101 (0.00% drift)",
-     "depth: 5,154 TAO in the pool — reasonable depth",
+     "depth: 5,154 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 100.80×"
     ],
     "price_tao": 0.00210126,
@@ -6267,11 +6267,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.11% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002674 vs EMA 0.002672 (0.05% drift)",
-     "depth: 9,349 TAO in the pool — reasonable depth",
+     "depth: 9,349 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 243.76×"
     ],
     "price_tao": 0.00267355,
@@ -6300,12 +6300,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2000 TAO (~71 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.2000 TAO (~71 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 14.08×",
-     "liquidity: 10 TAO in/out moves the price by 0.51% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.51% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002799 vs EMA 0.002798 (0.04% drift)",
-     "depth: 1,967 TAO in the pool — reasonable depth"
+     "depth: 1,967 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00279936,
     "market_cap_tao": 5405.87,
@@ -6333,12 +6333,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0514 TAO (~19 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0514 TAO (~19 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 56.43×",
      "liquidity: 10 TAO in/out moves the price by 0.15% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002714 vs EMA 0.002713 (0.03% drift)",
-     "depth: 6,604 TAO in the pool — reasonable depth"
+     "depth: 6,604 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00271419,
     "market_cap_tao": 9015.8394,
@@ -6366,11 +6366,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.09% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002947 vs EMA 0.002944 (0.11% drift)",
-     "depth: 11,632 TAO in the pool — reasonable depth",
+     "depth: 11,632 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 157.11×"
     ],
     "price_tao": 0.00294718,
@@ -6399,11 +6399,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.06% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.004184 vs EMA 0.004184 (0.00% drift)",
-     "depth: 17,374 TAO in the pool — reasonable depth",
+     "depth: 17,374 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 251.89×"
     ],
     "price_tao": 0.00418413,
@@ -6432,11 +6432,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0005 TAO (~0 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0005 TAO (~0 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.04% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.005995 vs EMA 0.005989 (0.11% drift)",
-     "depth: 22,983 TAO in the pool — reasonable depth",
+     "depth: 22,983 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 299.93×"
     ],
     "price_tao": 0.00599548,
@@ -6465,12 +6465,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2928 TAO (~88 alpha) — reasonable",
+     "entry_cost: one UID costs 0.2928 TAO (~88 alpha), reasonable",
      "activity: volume / market cap ratio 9.95×",
-     "liquidity: 10 TAO in/out moves the price by 0.54% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.54% (shallow pool, hard to exit)",
      "slippage: spot 0.003337 vs EMA 0.003361 (0.72% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 1,843 TAO in the pool — reasonable depth"
+     "depth: 1,843 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00333655,
     "market_cap_tao": 7939.3502,
@@ -6498,12 +6498,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1973 TAO (~11 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1973 TAO (~11 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 71.68×",
      "liquidity: 10 TAO in/out moves the price by 0.04% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.017825 vs EMA 0.017810 (0.08% drift)",
-     "depth: 22,405 TAO in the pool — reasonable depth"
+     "depth: 22,405 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0178247,
     "market_cap_tao": 100959.8128,
@@ -6531,12 +6531,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~30 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~30 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 46.42×",
      "liquidity: 10 TAO in/out moves the price by 0.15% (deep pool)",
      "slippage: spot 0.003287 vs EMA 0.003271 (0.51% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 6,554 TAO in the pool — reasonable depth"
+     "depth: 6,554 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00328739,
     "market_cap_tao": 15653.8427,
@@ -6564,12 +6564,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.5000 TAO (~49 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.5000 TAO (~49 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 20.53×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.010296 vs EMA 0.010276 (0.20% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.03% (deep pool)",
-     "depth: 33,346 TAO in the pool — reasonable depth"
+     "depth: 33,346 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01029583,
     "market_cap_tao": 33255.832,
@@ -6597,12 +6597,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~43 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~43 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 32.36×",
      "liquidity: 10 TAO in/out moves the price by 0.11% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002334 vs EMA 0.002330 (0.16% drift)",
-     "depth: 9,389 TAO in the pool — reasonable depth"
+     "depth: 9,389 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00233417,
     "market_cap_tao": 6315.4091,
@@ -6630,12 +6630,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.9900 TAO (~57 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.9900 TAO (~57 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 20.73×",
      "slippage: spot 0.017381 vs EMA 0.017546 (0.94% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.06% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 17,195 TAO in the pool — reasonable depth"
+     "depth: 17,195 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01738059,
     "market_cap_tao": 34848.1749,
@@ -6663,12 +6663,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~44 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~44 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.43% (deep pool)",
      "activity: volume / market cap ratio 68.85×",
      "slippage: spot 0.002266 vs EMA 0.002297 (1.32% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 2,291 TAO in the pool — reasonable depth"
+     "depth: 2,291 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00226639,
     "market_cap_tao": 3337.6823,
@@ -6696,12 +6696,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~38 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.0500 TAO (~38 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 57.80×",
      "liquidity: 10 TAO in/out moves the price by 0.28% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001314 vs EMA 0.001313 (0.11% drift)",
-     "depth: 3,560 TAO in the pool — reasonable depth"
+     "depth: 3,560 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.0013143,
     "market_cap_tao": 3757.3878,
@@ -6729,12 +6729,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.5000 TAO (~74 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.5000 TAO (~74 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 12.99×",
      "liquidity: 10 TAO in/out moves the price by 0.09% (deep pool)",
      "slippage: spot 0.006783 vs EMA 0.006752 (0.47% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 10,789 TAO in the pool — reasonable depth"
+     "depth: 10,789 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00678331,
     "market_cap_tao": 27051.1874,
@@ -6762,12 +6762,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 3.28% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 3.28% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 41.31×",
      "slippage: spot 0.002265 vs EMA 0.002286 (0.91% drift)",
-     "depth: 295 TAO in the pool — reasonable depth",
+     "depth: 295 TAO in the pool, reasonable depth",
      "ownership: this owner runs 1 subnets on the network",
-     "entry_cost: one UID costs 1.0000 TAO (~442 alpha) — reasonable"
+     "entry_cost: one UID costs 1.0000 TAO (~442 alpha), reasonable"
     ],
     "price_tao": 0.00226479,
     "market_cap_tao": 366.0229,
@@ -6795,12 +6795,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1428 TAO (~39 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1428 TAO (~39 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 64.14×",
      "slippage: spot 0.003625 vs EMA 0.003669 (1.20% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.12% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 8,301 TAO in the pool — reasonable depth"
+     "depth: 8,301 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00362468,
     "market_cap_tao": 16494.4873,
@@ -6828,11 +6828,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.0500 TAO (~45 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 0.53% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.0500 TAO (~45 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 0.53% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001119 vs EMA 0.001120 (0.05% drift)",
-     "depth: 1,873 TAO in the pool — reasonable depth",
+     "depth: 1,873 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 109.13×"
     ],
     "price_tao": 0.00111918,
@@ -6861,12 +6861,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1752 TAO (~42 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1752 TAO (~42 alpha), cheap for Sybils",
      "slippage: spot 0.004180 vs EMA 0.004039 (3.49% drift)",
      "activity: volume / market cap ratio 90.33×",
      "liquidity: 10 TAO in/out moves the price by 0.09% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 10,578 TAO in the pool — reasonable depth"
+     "depth: 10,578 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00417958,
     "market_cap_tao": 16411.6124,
@@ -6894,12 +6894,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 1.0000 TAO (~64 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 1.0000 TAO (~64 alpha), cheap for Sybils",
      "activity: volume / market cap ratio 26.29×",
      "slippage: spot 0.015661 vs EMA 0.015614 (0.30% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.03% (deep pool)",
-     "depth: 32,279 TAO in the pool — reasonable depth"
+     "depth: 32,279 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.01566131,
     "market_cap_tao": 67978.9281,
@@ -6927,12 +6927,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~72 alpha) — cheap for Sybils",
-     "liquidity: 10 TAO in/out moves the price by 0.68% (shallow pool — hard to exit)",
+     "entry_cost: one UID costs 0.1000 TAO (~72 alpha), cheap for Sybils",
+     "liquidity: 10 TAO in/out moves the price by 0.68% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 75.49×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001396 vs EMA 0.001396 (0.04% drift)",
-     "depth: 1,469 TAO in the pool — reasonable depth"
+     "depth: 1,469 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00139595,
     "market_cap_tao": 1442.5889,
@@ -6961,11 +6961,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 8.49×",
-     "entry_cost: one UID costs 0.9900 TAO (~109 alpha) — reasonable",
+     "entry_cost: one UID costs 0.9900 TAO (~109 alpha), reasonable",
      "slippage: spot 0.009061 vs EMA 0.008948 (1.26% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.14% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 7,233 TAO in the pool — reasonable depth"
+     "depth: 7,233 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00906113,
     "market_cap_tao": 32556.0645,
@@ -6993,12 +6993,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~49 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~49 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.17% (deep pool)",
      "activity: volume / market cap ratio 90.83×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002032 vs EMA 0.002031 (0.06% drift)",
-     "depth: 5,890 TAO in the pool — reasonable depth"
+     "depth: 5,890 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00203201,
     "market_cap_tao": 7831.7514,
@@ -7027,11 +7027,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 6.17×",
-     "entry_cost: one UID costs 0.5000 TAO (~133 alpha) — reasonable",
+     "entry_cost: one UID costs 0.5000 TAO (~133 alpha), reasonable",
      "slippage: spot 0.003753 vs EMA 0.003878 (3.21% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.18% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 5,561 TAO in the pool — reasonable depth"
+     "depth: 5,561 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00375325,
     "market_cap_tao": 13694.19,
@@ -7059,11 +7059,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1000 TAO (~58 alpha) — cheap for Sybils",
+     "entry_cost: one UID costs 0.1000 TAO (~58 alpha), cheap for Sybils",
      "liquidity: 10 TAO in/out moves the price by 0.17% (deep pool)",
      "slippage: spot 0.001718 vs EMA 0.001722 (0.26% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 5,892 TAO in the pool — reasonable depth",
+     "depth: 5,892 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 296.33×"
     ],
     "price_tao": 0.00171791,
@@ -7092,12 +7092,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2500 TAO (~88 alpha) — reasonable",
+     "entry_cost: one UID costs 0.2500 TAO (~88 alpha), reasonable",
      "activity: volume / market cap ratio 38.68×",
      "liquidity: 10 TAO in/out moves the price by 0.13% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.002851 vs EMA 0.002855 (0.13% drift)",
-     "depth: 7,742 TAO in the pool — reasonable depth"
+     "depth: 7,742 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00285128,
     "market_cap_tao": 11262.8893,
@@ -7127,10 +7127,10 @@
     "findings": [
      "activity: volume / market cap ratio 6.13×",
      "slippage: spot 0.008017 vs EMA 0.008901 (9.93% drift)",
-     "liquidity: 10 TAO in/out moves the price by 0.63% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 0.63% (shallow pool, hard to exit)",
      "ownership: this owner runs 1 subnets on the network",
-     "entry_cost: one UID costs 10.4934 TAO (~1,309 alpha) — reasonable",
-     "depth: 1,579 TAO in the pool — reasonable depth"
+     "entry_cost: one UID costs 10.4934 TAO (~1,309 alpha), reasonable",
+     "depth: 1,579 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00801711,
     "market_cap_tao": 4549.597,
@@ -7163,7 +7163,7 @@
      "slippage: spot 0.022202 vs EMA 0.022855 (2.86% drift)",
      "ownership: this owner runs 1 subnets on the network",
      "liquidity: 10 TAO in/out moves the price by 0.01% (deep pool)",
-     "depth: 66,087 TAO in the pool — reasonable depth"
+     "depth: 66,087 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.02220151,
     "market_cap_tao": 85905.0335,
@@ -7191,11 +7191,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.1500 TAO (~113 alpha) — reasonable",
+     "entry_cost: one UID costs 0.1500 TAO (~113 alpha), reasonable",
      "slippage: spot 0.001323 vs EMA 0.001350 (2.02% drift)",
      "liquidity: 10 TAO in/out moves the price by 0.23% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 4,248 TAO in the pool — reasonable depth",
+     "depth: 4,248 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 229.23×"
     ],
     "price_tao": 0.00132281,
@@ -7224,11 +7224,11 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2000 TAO (~106 alpha) — reasonable",
+     "entry_cost: one UID costs 0.2000 TAO (~106 alpha), reasonable",
      "liquidity: 10 TAO in/out moves the price by 0.15% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001886 vs EMA 0.001884 (0.07% drift)",
-     "depth: 6,734 TAO in the pool — reasonable depth",
+     "depth: 6,734 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 131.44×"
     ],
     "price_tao": 0.00188553,
@@ -7257,12 +7257,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2000 TAO (~136 alpha) — reasonable",
+     "entry_cost: one UID costs 0.2000 TAO (~136 alpha), reasonable",
      "activity: volume / market cap ratio 64.22×",
      "liquidity: 10 TAO in/out moves the price by 0.20% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001466 vs EMA 0.001465 (0.07% drift)",
-     "depth: 5,113 TAO in the pool — reasonable depth"
+     "depth: 5,113 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00146632,
     "market_cap_tao": 4628.0613,
@@ -7290,12 +7290,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 0.2000 TAO (~146 alpha) — reasonable",
+     "entry_cost: one UID costs 0.2000 TAO (~146 alpha), reasonable",
      "liquidity: 10 TAO in/out moves the price by 0.22% (deep pool)",
      "activity: volume / market cap ratio 83.31×",
      "slippage: spot 0.001367 vs EMA 0.001371 (0.25% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "depth: 4,455 TAO in the pool — reasonable depth"
+     "depth: 4,455 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00136743,
     "market_cap_tao": 4593.3637,
@@ -7323,12 +7323,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "entry_cost: one UID costs 1.0000 TAO (~148 alpha) — reasonable",
+     "entry_cost: one UID costs 1.0000 TAO (~148 alpha), reasonable",
      "activity: volume / market cap ratio 90.37×",
      "liquidity: 10 TAO in/out moves the price by 0.04% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.006774 vs EMA 0.006782 (0.12% drift)",
-     "depth: 27,020 TAO in the pool — reasonable depth"
+     "depth: 27,020 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00677382,
     "market_cap_tao": 19014.9642,
@@ -7357,11 +7357,11 @@
     },
     "findings": [
      "activity: volume / market cap ratio 36.69×",
-     "entry_cost: one UID costs 1.0000 TAO (~176 alpha) — reasonable",
+     "entry_cost: one UID costs 1.0000 TAO (~176 alpha), reasonable",
      "liquidity: 10 TAO in/out moves the price by 0.06% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.005676 vs EMA 0.005668 (0.15% drift)",
-     "depth: 16,937 TAO in the pool — reasonable depth"
+     "depth: 16,937 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00567608,
     "market_cap_tao": 21061.7942,
@@ -7389,12 +7389,12 @@
      "ownership": 0.7
     },
     "findings": [
-     "liquidity: 10 TAO in/out moves the price by 1.01% (shallow pool — hard to exit)",
+     "liquidity: 10 TAO in/out moves the price by 1.01% (shallow pool, hard to exit)",
      "activity: volume / market cap ratio 91.82×",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001143 vs EMA 0.001142 (0.07% drift)",
-     "entry_cost: one UID costs 0.9900 TAO (~866 alpha) — reasonable",
-     "depth: 983 TAO in the pool — reasonable depth"
+     "entry_cost: one UID costs 0.9900 TAO (~866 alpha), reasonable",
+     "depth: 983 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00114296,
     "market_cap_tao": 932.5577,
@@ -7426,8 +7426,8 @@
      "liquidity: 10 TAO in/out moves the price by 0.24% (deep pool)",
      "slippage: spot 0.003362 vs EMA 0.003401 (1.15% drift)",
      "ownership: this owner runs 1 subnets on the network",
-     "entry_cost: one UID costs 0.7400 TAO (~220 alpha) — reasonable",
-     "depth: 4,112 TAO in the pool — reasonable depth"
+     "entry_cost: one UID costs 0.7400 TAO (~220 alpha), reasonable",
+     "depth: 4,112 TAO in the pool, reasonable depth"
     ],
     "price_tao": 0.00336191,
     "market_cap_tao": 6461.637,
@@ -7458,8 +7458,8 @@
      "liquidity: 10 TAO in/out moves the price by 0.20% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
      "slippage: spot 0.001670 vs EMA 0.001668 (0.12% drift)",
-     "entry_cost: one UID costs 0.5000 TAO (~299 alpha) — reasonable",
-     "depth: 5,015 TAO in the pool — reasonable depth",
+     "entry_cost: one UID costs 0.5000 TAO (~299 alpha), reasonable",
+     "depth: 5,015 TAO in the pool, reasonable depth",
      "activity: volume / market cap ratio 103.91×"
     ],
     "price_tao": 0.00166972,
@@ -7490,8 +7490,8 @@
     "findings": [
      "liquidity: 10 TAO in/out moves the price by 0.12% (deep pool)",
      "ownership: this owner runs 1 subnets on the network",
-     "entry_cost: one UID costs 1.0000 TAO (~407 alpha) — reasonable",
-     "depth: 8,005 TAO in the pool — reasonable depth",
+     "entry_cost: one UID costs 1.0000 TAO (~407 alpha), reasonable",
+     "depth: 8,005 TAO in the pool, reasonable depth",
      "slippage: spot 0.002456 vs EMA 0.002456 (0.00% drift)",
      "activity: volume / market cap ratio 113.76×"
     ],

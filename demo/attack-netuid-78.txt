@@ -1,12 +1,13 @@
-subnet 78 · burn 0.01000 TAO · alpha 0.002965 TAO
+$ python -m adversary.cli attack --netuid 78 --k 8
+subnet 78 · burn 0.01000 TAO · alpha 0.002183 TAO
 mechanism score: 75.0/100 → MECHANISM WEAK
 
-  sybil     share %0.0    per day 0.000 TAO · cost 0.1600 TAO · ROI -100.0 → RESISTANT: attack unprofitable (×0.00)
-  copy      share %5.0    per day 0.410 TAO · cost 12.5000 TAO · ROI -96.7 → HIGH RISK: copying earns 1197% APY
-  cartel    share %15.0   per day 2.460 TAO · cost 37.5800 TAO · ROI -93.5 → RESISTANT: attack unprofitable (×0.07)
-  freeride  share %1.54   per day 0.126 TAO · cost 0.0100 TAO · ROI 1161.5 → WEAK: attack 12.6× profitable
+  sybil     share %0.0    per day 0.000 TAO · cost 0.0800 TAO · ROI -100.0 → RESISTANT: attack loses money (×0.00)
+  copy      share %5.0    per day 0.410 TAO · cost 12.5000 TAO · ROI 1197.2 → HIGH RISK: copying yields 1197% APY
+  cartel    share %15.0   per day 2.460 TAO · cost 37.5800 TAO · ROI 2389.3 → HIGH RISK: cartel yields 2389% APY
+  freeride  share %1.54   per day 0.126 TAO · cost 0.0100 TAO · ROI 1161.5 → WEAK: attack is 12.6× profitable
 
 recommendations:
-  • Turn on commit-reveal voting: it makes weight copying and last-look attacks expensive.
-  • Add a copy penalty (weight × 0.2): copying validators forfeit dividends.
-  • Grant immunity to new UIDs (e.g. 7200 blocks): Sybil registrations can no longer capture emission immediately, and the attack gets pricier.
+  • Enable commit-reveal voting: it makes weight copying and last-look attacks expensive.
+  • Add a copy penalty (share × 0.2): copying validators lose dividends.
+  • Give new UIDs immunity (e.g. 7200 blocks): a fresh Sybil can no longer capture emission right away, and the attack gets pricier.
