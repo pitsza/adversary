@@ -1,6 +1,20 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+
+# Video capture scratch
 demo/_video/
 demo/_*.png
 *.webm
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

@@ -10,11 +10,11 @@
 <meta name="description" content="Reads Bittensor straight from Finney, scores every subnet's incentive mechanism and prices four attacks in TAO per day.">
 <style>
 /* ============================================================
-   ADVERSARY · arayüz dili
-   Sade (Apple: deference, tek vurgu rengi, geniş boşluk, büyük
-   tipografi) + etkileşimli (segment kontrol, canlı sliders, dial).
-   Kural: yalnız transform/opacity animasyonu, spring easing,
-   prefers-reduced-motion her yerde saygı görür.
+   ADVERSARY · interface language
+   Plain (Apple: deference, one accent colour, generous whitespace, large
+   typography) plus interactive (segmented control, live sliders, dial).
+   Rule: animate transform/opacity only, spring easing, and
+   prefers-reduced-motion is honoured everywhere.
    ============================================================ */
 :root{
   --bg:#fbfbfd; --bg-soft:#f5f5f7; --surface:#ffffff; --surface-2:#f2f2f5;
@@ -58,7 +58,7 @@ a{color:var(--accent); text-decoration:none}
 svg{display:block}
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
 
-/* ---------- ortak parçalar ---------- */
+/* ---------- shared pieces ---------- */
 .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
 section[id]{scroll-margin-top:84px}
 .section{padding:96px 0}
@@ -111,7 +111,7 @@ h2.title{font-size:clamp(28px,3.4vw,40px); letter-spacing:-.028em; font-weight:6
 html[data-theme="light"] .icon-btn .moon{display:none}
 html[data-theme="dark"] .icon-btn .sun{display:none}
 
-/* ---------- üst çubuk (cam) ---------- */
+/* ---------- top bar (glass) ---------- */
 .nav{
   position:sticky; top:0; z-index:40;
   backdrop-filter:saturate(180%) blur(22px); -webkit-backdrop-filter:saturate(180%) blur(22px);
@@ -121,7 +121,7 @@ html[data-theme="dark"] .icon-btn .sun{display:none}
 }
 .nav-in{display:flex; align-items:center; gap:14px; height:62px}
 .brand{display:flex; align-items:center; gap:10px; font-weight:640; letter-spacing:-.02em; font-size:16.5px; color:var(--ink)}
-/* logo: tek çizgi "A" + squircle zemin (yeni app-icon dili) */
+/* logo: single-stroke "A" on a squircle (new app-icon language) */
 .mark{
   width:28px; height:28px; flex:0 0 auto; border-radius:9.5px;
   box-shadow:0 6px 16px -9px var(--accent), inset 0 0 0 .5px rgba(255,255,255,.16);
@@ -136,7 +136,7 @@ html[data-theme="dark"] .icon-btn .sun{display:none}
 .live b{font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .navright{margin-left:auto; display:flex; align-items:center; gap:10px}
 @media(max-width:760px){
-  /* üst çubuk taşmasın: blok/owner bilgisi gizlenir, buton kompaktlaşır */
+  /* keep the top bar from overflowing: block/owner info hides, buttons compact */
   .nav .live{display:none}
   .nav-in{gap:10px}
   .navright{gap:8px}
@@ -188,7 +188,7 @@ h1 .w{display:inline-block; animation:wordIn .95s var(--spring) both; animation-
 .hstat .n{font-size:22px; font-weight:640; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
 .hstat .l{font-size:12.5px; color:var(--muted-2); letter-spacing:.01em}
 
-/* hero'daki tek nesne: ağ risk kadranı */
+/* the one object in the hero: the network risk dial */
 .hero-card{
   position:relative; background:var(--surface); border:1px solid var(--hair-2);
   border-radius:var(--r-xl); padding:28px; box-shadow:var(--shadow-2);
@@ -336,7 +336,7 @@ h1 .w{display:inline-block; animation:wordIn .95s var(--spring) both; animation-
 .fix .tag{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
 .fix p{font-size:14px; color:var(--muted); margin-top:9px; line-height:1.5}
 
-/* ---------- detay + simülatör ---------- */
+/* ---------- detail + simulator ---------- */
 .split{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:18px; align-items:start}
 @media(max-width:980px){.split{grid-template-columns:1fr}}
 .card{
@@ -456,7 +456,7 @@ html[data-theme="dark"] input[type=range]::-webkit-slider-thumb{background:#e9e9
   background:radial-gradient(closest-side,var(--accent-soft),transparent 72%); pointer-events:none;
 }
 
-/* ---------- gömülü terminal ---------- */
+/* ---------- embedded terminal ---------- */
 .term{
   margin-top:26px; border-radius:var(--r-xl); overflow:hidden; background:#0c0d12;
   border:1px solid rgba(255,255,255,.09); box-shadow:var(--shadow-2);
@@ -517,14 +517,14 @@ footer{
 }
 footer span{display:inline-flex; align-items:center; gap:8px}
 
-/* ---------- giriş animasyonları ---------- */
+/* ---------- entrance animations ---------- */
 .rise{animation:rise .8s var(--spring) both}
 @keyframes rise{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
 .d1{animation-delay:.05s} .d2{animation-delay:.12s} .d3{animation-delay:.19s}
 .d4{animation-delay:.26s} .d5{animation-delay:.33s}
-/* görünür alana girince yumuşak yükselme.
-   ÖNEMLİ: varsayılan hâl GÖRÜNÜR (opacity:1). Animasyon yalnız .in eklenince
-   çalışır → JS yoksa, ekran görüntüsünde veya reduced-motion'da içerik kaybolmaz. */
+/* soft rise when it enters the viewport.
+   IMPORTANT: the default state is VISIBLE (opacity:1). The animation only runs
+   when .in is added -> without JS, in screenshots or with reduced-motion nothing disappears. */
 @keyframes revealIn{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
 .reveal.in{animation:revealIn .75s var(--spring) both}
 @media (prefers-reduced-motion: reduce){ .reveal.in{animation:none} }
@@ -537,7 +537,7 @@ footer span{display:inline-flex; align-items:center; gap:8px}
 </head>
 <body>
 
-<!-- ===================== üst çubuk ===================== -->
+<!-- ===================== top bar ===================== -->
 <div class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Adversary home">
@@ -692,7 +692,7 @@ footer span{display:inline-flex; align-items:center; gap:8px}
     </div>
   </section>
 
-  <!-- ===================== detay + simülatör ===================== -->
+  <!-- ===================== detail + simulator ===================== -->
   <section class="section" id="sim" style="padding-top:24px">
     <div class="board-head reveal" style="margin-bottom:22px">
       <div>
@@ -747,7 +747,7 @@ footer span{display:inline-flex; align-items:center; gap:8px}
     </div>
   </section>
 
-  <!-- ===================== bento: nasıl çalışır ===================== -->
+  <!-- ===================== bento: how it works ===================== -->
   <section class="section" id="how" style="padding-top:24px">
     <h2 class="title reveal">How it works</h2>
     <p class="sub reveal">Three deterministic layers, no API keys, no black box. The same engine
@@ -793,7 +793,7 @@ python -m adversary.cli serve   # this dashboard</pre>
     </div>
   </section>
 
-  <!-- ===================== gömülü terminal ===================== -->
+  <!-- ===================== embedded terminal ===================== -->
   <section class="section" id="try" style="padding-top:24px">
     <div class="board-head reveal">
       <div>
@@ -838,13 +838,13 @@ python -m adversary.cli serve   # this dashboard</pre>
 </main>
 
 <script>
-/* ============================ data (build tarafından gömülür) ============================ */
+/* ============================ data (embedded by the build) ============================ */
 const DATA = __SNAPSHOT_JSON__;
 
-/* ============================ yardımcılar ============================ */
+/* ============================ helpers ============================ */
 const $ = s => document.querySelector(s);
 
-/* güvenli depolama: sandbox'lı iframe / gizli mod / kota dolu → hata fırlatmaz */
+/* safe storage: sandboxed iframe / private mode / full quota -> never throws */
 const depo = {
   al(k, vars = null){ try{ return localStorage.getItem(k) ?? vars; }catch(e){ return vars; } },
   yaz(k, v){ try{ localStorage.setItem(k, v); }catch(e){} },
@@ -856,11 +856,11 @@ const cap = n => n==null||isNaN(n) ? "—" : (n>=1 ? fmt(n,0) : n>=0.001 ? fmt(n
 const cls = r => r>=60?"bad":r>=40?"warn":"ok";
 const slug = r => r>=60?"high risk":r>=40?"attention":"solid";
 
-/* her veri metni HTML'e girmeden önce kaçırılır (XSS savunması) */
+/* every data string is escaped before it reaches the HTML (XSS defence) */
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g,
   c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* sayı sayacı: 0'dan hedefe spring benzeri yumuşama */
+/* number counter: eases from 0 to the target, spring-like */
 function countUp(el, target, {dec=0, suffix="", dur=1100, prefix=""}={}){
   if(target==null || isNaN(target)){ el.textContent = "—"; return; }
   if(REDUCE){ el.textContent = prefix + fmt(target,dec) + suffix; return; }
@@ -874,7 +874,7 @@ function countUp(el, target, {dec=0, suffix="", dur=1100, prefix=""}={}){
   requestAnimationFrame(step);
 }
 
-/* yumuşak kaydırma (butonlar) */
+/* soft scrolling (buttons) */
 document.querySelectorAll("[data-scroll]").forEach(b=>{
   b.onclick = () => {
     const el = document.querySelector(b.dataset.scroll);
@@ -896,62 +896,39 @@ themeBtn.onclick = () => {
 let rows = (DATA.subnets||[]).slice();
 let filter = "all", query = "", sortKey = "risk", sortDir = -1, selected = rows[0]||null;
 
-/* ============================ bulgular: Türkçe → İngilizce ============================ */
-const COMP = {likidite:"Liquidity impact", giris_maliyeti:"Entry cost", derinlik:"Pool depth",
-              fiyat_sapmasi:"Price displacement", aktivite:"Activity", sahiplik:"Ownership"};
-const TR = [
-  [/([\d.,]+) TAO ile giriş\/çıkış fiyatı %([\d.,]+) kaydırıyor \(sığ havuz — çıkış zor\)/,
-   "a $1 τ swap moves price $2% (shallow, hard to exit)"],
-  [/([\d.,]+) TAO ile giriş\/çıkış fiyatı %([\d.,]+) kaydırıyor \(derin havuz\)/,
-   "a $1 τ swap moves price $2% (deep pool)"],
-  [/([\d.,]+) UID kaydı ([\d.,eE+-]+) TAO \(≈([\d.,eE+-]+) alpha\) — Sybil için ucuz/,
-   "one UID costs $1 τ (≈$2 alpha), cheap to Sybil-farm"],
-  [/([\d.,]+) UID kaydı ([\d.,eE+-]+) TAO \(≈([\d.,eE+-]+) alpha\) — makul/,
-   "one UID costs $1 τ (≈$2 alpha), reasonable"],
-  [/havuzda ([\d.,]+) TAO rezerv — makul derinlik/,"pool reserve $1 τ, healthy depth"],
-  [/havuzda ([\d.,]+) TAO rezerv — sığ \(fiyat kolay oynar\)/,"pool reserve $1 τ, shallow (price moves easily)"],
-  [/hacim\/piyasa değeri oranı ([\d.,]+)×/,"volume / market cap $1×"],
-  [/spot ([\d.,]+) vs EMA ([\d.,]+) \(%([\d.,]+) sapma\)/,"spot $1 vs EMA $2 ($3% off)"],
-  [/EMA fiyatı yok/,"no EMA price yet"],
-  [/piyasa değeri hesaplanamadı/,"market cap not computable"],
-  [/bu sahip ağda (\d+) subnet yönetiyor/,"this owner runs $1 subnet(s) on the network"],
-  [/sahip bilgisi yok/,"owner unknown"],
-  [/burn\/fiyat verisi eksik/,"burn / price data missing"],
-];
-function trBody(body){
-  for(const [re,rep] of TR){ if(re.test(body)) return body.replace(re, rep); }
-  return body;
-}
+/* ============================ findings ============================ */
+const COMP = {liquidity:"Liquidity impact", entry_cost:"Entry cost", depth:"Pool depth",
+              slippage:"Price displacement", activity:"Activity", ownership:"Ownership"};
 
 /* ============================ hero + KPI ============================ */
 const net = DATA.network||{};
 $("#blk").textContent = fmt(DATA.block);
-$("#nettag").textContent = `${fmt(net.subnet_sayisi)} subnets · ${fmt(net.benzersiz_sahip)} owners`;
+$("#nettag").textContent = `${fmt(net.subnet_count)} subnets · ${fmt(net.unique_owners)} owners`;
 $("#ts").textContent = DATA.ts
   ? "snapshot " + new Date(DATA.ts*1000).toISOString().replace("T"," ").slice(0,16) + " UTC" : "";
 
-countUp($("#k1"), net.subnet_sayisi, {});
-$("#k2").textContent = fmt(net.toplam_piyasa_degeri_tao) + " τ";
-$("#k2s").textContent = "median " + fmt(net.medyan_piyasa_degeri_tao) + " τ per subnet";
-countUp($("#k3"), net.dikkat_sayisi, {});
-countUp($("#k4"), net.riskli_sayisi, {});
+countUp($("#k1"), net.subnet_count, {});
+$("#k2").textContent = fmt(net.total_market_cap_tao) + " τ";
+$("#k2s").textContent = "median " + fmt(net.median_market_cap_tao) + " τ per subnet";
+countUp($("#k3"), net.attention_count, {});
+countUp($("#k4"), net.high_risk_count, {});
 
 
-/* kadran: ağın ne kadarı riskli/dikkat */
+/* dial: how much of the network is at risk / needs attention */
 (function dial(){
-  const total = net.subnet_sayisi || 1;
-  const exposed = ((net.riskli_sayisi||0) + (net.dikkat_sayisi||0)) / total * 100;
+  const total = net.subnet_count || 1;
+  const exposed = ((net.high_risk_count||0) + (net.attention_count||0)) / total * 100;
   const C = 2*Math.PI*56;
   const arc = $("#dialArc");
   arc.style.strokeDashoffset = C;
   requestAnimationFrame(()=>{ arc.style.strokeDashoffset = C * (1 - exposed/100); });
   countUp($("#dialNum"), exposed, {dec:1, suffix:"%"});
-  $("#dialK").innerHTML = `<b style="color:var(--ink-2);font-weight:600">${fmt(net.riskli_sayisi)}</b> subnets are high risk and
-    <b style="color:var(--ink-2);font-weight:600">${fmt(net.dikkat_sayisi)}</b> need attention.
-    ${fmt(net.ucuz_kayit_sayisi)} of ${fmt(net.subnet_sayisi)} price a UID below 0.001 τ.`;
+  $("#dialK").innerHTML = `<b style="color:var(--ink-2);font-weight:600">${fmt(net.high_risk_count)}</b> subnets are high risk and
+    <b style="color:var(--ink-2);font-weight:600">${fmt(net.attention_count)}</b> need attention.
+    ${fmt(net.cheap_registration_count)} of ${fmt(net.subnet_count)} price a UID below 0.001 τ.`;
 })();
 
-/* kadran altındaki mini dağılım şeridi (risk sırasına göre) */
+/* mini distribution strip under the dial (ordered by risk) */
 (function strip(){
   const box = $("#strip");
   const list = [...rows].sort((a,b)=>b.risk-a.risk).slice(0, 46);
@@ -963,14 +940,14 @@ countUp($("#k4"), net.riskli_sayisi, {});
   }).join("");
 })();
 
-if($("#ls1")) $("#ls1").textContent = fmt(net.subnet_sayisi);
+if($("#ls1")) $("#ls1").textContent = fmt(net.subnet_count);
 
 /* ============================ "what to fix first" ============================ */
 function fixes(){
-  const cheap = net.ucuz_kayit_sayisi ?? "—", total = net.subnet_sayisi ?? "—";
-  $("#fx1").textContent = `${cheap} of ${total} subnets price a UID below 0.001 τ while the network median burn is ${net.medyan_burn_tao ?? "—"} τ. Each of them can be Sybil-farmed for less than the cost of a transfer.`;
-  $("#fx2").textContent = `Median AMM pool reserve is ${fmt(net.medyan_rezerv_tao,0)} τ — a 10 τ swap moves the price noticeably on the shallowest subnets.`;
-  $("#fx3").textContent = `${net.benzersiz_sahip ?? "—"} unique owners across ${total} subnets; the largest single owner runs ${net.tek_sahip_subnet_sayisi ?? "—"}.`;
+  const cheap = net.cheap_registration_count ?? "—", total = net.subnet_count ?? "—";
+  $("#fx1").textContent = `${cheap} of ${total} subnets price a UID below 0.001 τ while the network median burn is ${net.median_burn_tao ?? "—"} τ. Each of them can be Sybil-farmed for less than the cost of a transfer.`;
+  $("#fx2").textContent = `Median AMM pool reserve is ${fmt(net.median_reserve_tao,0)} τ — a 10 τ swap moves the price noticeably on the shallowest subnets.`;
+  $("#fx3").textContent = `${net.unique_owners ?? "—"} unique owners across ${total} subnets; the largest single owner runs ${net.tek_sahip_subnet_count ?? "—"}.`;
 }
 
 /* ============================ board ============================ */
@@ -1019,7 +996,7 @@ function render(){
   });
 }
 
-/* segment kontrol (kayan gösterge) */
+/* segmented control (sliding indicator) */
 const seg = $("#seg"), segSlider = $("#segSlider");
 function moveSlider(btn){
   if(!btn) return;
@@ -1038,7 +1015,7 @@ addEventListener("resize", ()=>moveSlider(seg.querySelector('[aria-selected="tru
 
 $("#q").oninput = e => { query = e.target.value.trim(); render(); };
 
-/* sıralama başlıkları */
+/* sort headers */
 document.querySelectorAll(".row-head button[data-s]").forEach(th=>{
   th.onclick = () => {
     const k = th.dataset.s;
@@ -1078,7 +1055,7 @@ function detail(){
   }).join("");
   const finds = (s.findings||[]).slice(0,3).map(f=>{
     const [k,...rest] = f.split(":");
-    return `<div><b>${esc(COMP[k.trim()]||k.trim())}</b>: ${esc(trBody(rest.join(":").trim()))}</div>`;
+    return `<div><b>${esc(COMP[k.trim()]||k.trim())}</b>: ${esc(rest.join(":").trim())}</div>`;
   }).join("");
   box.innerHTML = `
     <div class="dhead">${gauge(s.risk)}
@@ -1099,7 +1076,7 @@ function detail(){
   });
 }
 
-/* ============================ Yuma-lite saldırı modeli (JS aynası) ============================ */
+/* ============================ Yuma-lite attack model (JS mirror) ============================ */
 const MINER=0.41, VAL=0.41;
 function weights(q, gamma){
   const raw=q.map(x=>Math.pow(Math.max(0,x),Math.max(0.1,gamma)));
@@ -1216,14 +1193,14 @@ $("#refresh").onclick = async () => {
       $("#blk").textContent = fmt(j.block);
       counts(); render(); detail(); sim(true);
     }
-  }catch(e){ /* çevrimdışı önizleme: gömülü anlık görüntü kalır */ }
+  }catch(e){ /* offline preview: keep the embedded snapshot */ }
   b.textContent = eski; b.disabled = false;
 };
 
 
-/* ============================ gömülü terminal (yerel demo) ============================
-   Güvenlik: kabuk yok, eval yok, ağ yok. Komut beyaz listesi + textContent çıktısı.
-   Her komut, sayfaya gömülü anlık görüntü ve aynı Yuma-lite modeliyle yanıtlanır.
+/* ============================ embedded terminal (local demo) ============================
+   Security: no shell, no eval, no network. Command allow-list + textContent output.
+   Every command is answered from the embedded snapshot and the same Yuma-lite model.
    ==================================================================================== */
 const term = (() => {
   const out = $("#termOut"), inp = $("#termIn");
@@ -1243,7 +1220,7 @@ const term = (() => {
   function banner(){
     put("ADVERSARY · local session", "acc");
     put("mechanism red-team for Bittensor subnets", "dim");
-    put(`snapshot: block ${fmt(DATA.block)} · ${fmt(net.subnet_sayisi)} subnets · ${fmt(net.benzersiz_sahip)} owners`, "dim");
+    put(`snapshot: block ${fmt(DATA.block)} · ${fmt(net.subnet_count)} subnets · ${fmt(net.unique_owners)} owners`, "dim");
     put("");
     put("This session runs in your browser on the embedded snapshot.", "dim");
     put("No shell, no network, no keys. Type 'help' for commands.", "dim");
@@ -1284,15 +1261,15 @@ const term = (() => {
     scan(){
       put(`scanning snapshot (block ${fmt(DATA.block)}) ...`, "dim");
       put("");
-      put(`subnets scored      ${fmt(net.subnet_sayisi)}`, "");
-      put(`unique owners       ${fmt(net.benzersiz_sahip)}`, "");
-      put(`network market cap  ${fmt(net.toplam_piyasa_degeri_tao)} τ`, "");
-      put(`median per subnet   ${fmt(net.medyan_piyasa_degeri_tao)} τ`, "");
+      put(`subnets scored      ${fmt(net.subnet_count)}`, "");
+      put(`unique owners       ${fmt(net.unique_owners)}`, "");
+      put(`network market cap  ${fmt(net.total_market_cap_tao)} τ`, "");
+      put(`median per subnet   ${fmt(net.median_market_cap_tao)} τ`, "");
       put("");
-      put(`high risk           ${fmt(net.riskli_sayisi)}`, "bad");
-      put(`attention           ${fmt(net.dikkat_sayisi)}`, "warn");
-      put(`solid               ${fmt(net.saglam_sayisi)}`, "ok");
-      put(`cheap UID (<0.001τ) ${fmt(net.ucuz_kayit_sayisi)} of ${fmt(net.subnet_sayisi)}`, "bad");
+      put(`high risk           ${fmt(net.high_risk_count)}`, "bad");
+      put(`attention           ${fmt(net.attention_count)}`, "warn");
+      put(`solid               ${fmt(net.solid_count)}`, "ok");
+      put(`cheap UID (<0.001τ) ${fmt(net.cheap_registration_count)} of ${fmt(net.subnet_count)}`, "bad");
       put("");
       put("top 5 by risk", "acc"); rule();
       [...rows].sort((a,b)=>b.risk-a.risk).slice(0,5).forEach(r=>{
@@ -1336,7 +1313,7 @@ const term = (() => {
       put("findings", "acc");
       (s.findings||[]).forEach(f=>{
         const [k, ...rest] = f.split(":");
-        put(`  ${(COMP[k.trim()]||k.trim())}: ${trBody(rest.join(":").trim())}`, "dim");
+        put(`  ${(COMP[k.trim()]||k.trim())}: ${rest.join(":").trim()}`, "dim");
       });
       return true;
     },
@@ -1377,11 +1354,11 @@ const term = (() => {
     },
     fixes(){
       put("what to fix first", "acc"); rule();
-      put(`registration  ${net.ucuz_kayit_sayisi ?? "?"} of ${net.subnet_sayisi ?? "?"} subnets price a UID below 0.001 τ.`);
+      put(`registration  ${net.cheap_registration_count ?? "?"} of ${net.subnet_count ?? "?"} subnets price a UID below 0.001 τ.`);
       put("              A Sybil farm costs less than a transfer here.");
-      put(`depth         median pool reserve ${fmt(net.medyan_rezerv_tao,0)} τ.`);
+      put(`depth         median pool reserve ${fmt(net.median_reserve_tao,0)} τ.`);
       put("              A 10 τ swap already moves the shallowest pools.");
-      put(`concentration ${net.benzersiz_sahip ?? "?"} owners for ${net.subnet_sayisi ?? "?"} subnets, largest runs ${net.tekil_sahip_subnet_sayisi ?? "?"} (property name differs).`);
+      put(`concentration ${net.unique_owners ?? "?"} owners for ${net.subnet_count ?? "?"} subnets, largest runs ${net.tekil_sahip_subnet_count ?? "?"} (property name differs).`);
       return true;
     },
     theme(args){
@@ -1413,7 +1390,7 @@ const term = (() => {
     return recs;
   }
 
-  /* --- komut ayrıştırma (beyaz liste: eval yok) --- */
+  /* --- command parsing (allow-list: no eval) --- */
   function parse(raw){
     const parts = raw.trim().split(/\s+/).filter(Boolean);
     const name = (parts.shift() || "").toLowerCase();
@@ -1468,7 +1445,7 @@ const term = (() => {
   return { run };
 })();
 
-/* ============================ hero kartı: imlece tepki veren ışık ============================ */
+/* ============================ hero card: light that follows the cursor ============================ */
 (function heroGlow(){
   const card = document.querySelector(".hero-card");
   if(!card || REDUCE || !matchMedia("(pointer: fine)").matches) return;
@@ -1488,7 +1465,7 @@ const term = (() => {
   card.addEventListener("pointerleave", () => { glow.style.transform = "translate(0,0)"; });
 })();
 
-/* görünür alana girince bir kez yükselterek aç (içerik zaten görünür) */
+/* rise once when it enters the viewport (content is already visible) */
 (function reveals(){
   const els = [...document.querySelectorAll(".reveal")];
   if(REDUCE || !("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("in")); return; }
@@ -1500,18 +1477,18 @@ const term = (() => {
   els.forEach(e=>io.observe(e));
 })();
 
-/* ============================ açılış ============================
-   Her adım ayrı korunur: biri patlarsa sayfanın geri kalanı çalışmaya devam eder
-   (sandbox'lı önizleme / eski tarayıcı gibi ortamlarda da içerik görünür kalsın).
+/* ============================ boot ============================
+   Every step is guarded on its own: if one throws, the rest of the page keeps working
+   (so content stays visible in sandboxed previews / old browsers too).
    ================================================================= */
 [["sabitler", () => fixes()],
- ["sayaçlar", () => counts()],
+ ["counters", () => counts()],
  ["liste", () => render()],
  ["detay", () => detail()],
- ["simülatör", () => sim(true)],
+ ["simulator", () => sim(true)],
 ].forEach(([ad, fn]) => {
   try{ fn(); }
-  catch(e){ console.warn("başlatma adımı atlandı (" + ad + ")", e); }
+  catch(e){ console.warn("boot step skipped (" + ad + ")", e); }
 });
 </script>
 </body>

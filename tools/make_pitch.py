@@ -1,4 +1,4 @@
-"""Pitch deck üretici — docs/pitch.pptx (16:9, koyu tema, İngilizce).
+"""Pitch deck builder — docs/pitch.pptx (16:9, dark theme, English)."""
 
     python3 tools/make_pitch.py
 """
@@ -125,7 +125,7 @@ def build() -> str:
         text(s, x + 0.3, yy + 0.2, 5.2, 0.4, h, size=18, bold=True, color=AMBER)
         text(s, x + 0.3, yy + 0.72, 5.2, 0.75, d, size=12.5, color=DIM)
 
-    # 3 — çözüm ----------------------------------------------------------
+    # 3 — solution --------------------------------------------------------
     s = slide(prs, "the solution — one loop")
     text(s, 0.9, 1.1, 11.5, 0.8, "scan  →  price the attack  →  print the parameter delta  →  re-run",
          size=24, color=GREEN, bold=True)
@@ -140,7 +140,7 @@ def build() -> str:
         text(s, x + 0.3, 2.4, 3.1, 0.4, t, size=19, bold=True, color=GREEN)
         text(s, x + 0.3, 3.0, 3.1, 3.0, d, size=12, color=TXT)
 
-    # 4 — canlı kanıt -----------------------------------------------------
+    # 4 — live evidence ---------------------------------------------------
     s = slide(prs, "live proof — real chain, real numbers")
     text(s, 0.9, 1.05, 11.5, 0.6, "Block 9,818,692 · 146 subnets · 9.30M TAO market cap · "
                                   "125 solid / 11 attention / 10 high-risk", size=15, color=TXT)
@@ -161,7 +161,7 @@ def build() -> str:
     text(s, 9.0, 5.55, 3.2, 0.8, "Reproducible: one command, one block height.",
          size=11, color=DIM)
 
-    # 5 — mekanizma tasarımı ---------------------------------------------
+    # 5 — mechanism design ------------------------------------------------
     s = slide(prs, "incentive mechanism design — 30% of the score")
     text(s, 0.9, 1.05, 11.5, 0.7, "The harness models the mechanism, not a chart of it.",
          size=26, bold=True)
@@ -199,7 +199,7 @@ def build() -> str:
                      ("9", "RPC calls for a full scan"),
                      ("MIT", "open source, stdlib only")], width=2.9)
 
-    # 7 — ölçeklenebilirlik ----------------------------------------------
+    # 7 — scalability -----------------------------------------------------
     s = slide(prs, "scalability & economic sustainability")
     left = ("TECHNICAL\n\n"
             "• 9 RPC calls per full network scan\n"
@@ -238,7 +238,7 @@ def build() -> str:
          "Distribution wedge: subnets are launched weekly; every new subnet is a fresh, "
          "unscored mechanism.", size=12, color=AMBER)
 
-    # 9 — kapanış ---------------------------------------------------------
+    # 9 — closing ---------------------------------------------------------
     s = slide(prs)
     text(s, 0.9, 1.5, 11.5, 1.0, "Put mechanism risk in CI.", size=44, bold=True)
     text(s, 0.9, 2.75, 11.5, 2.0,
@@ -256,4 +256,4 @@ def build() -> str:
 
 
 if __name__ == "__main__":
-    print("yazıldı:", build())
+    print("wrote:", build())

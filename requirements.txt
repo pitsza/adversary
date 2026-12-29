@@ -1,2 +1,8 @@
+# Runtime — the tool itself only needs these two.
 requests>=2.31
 xxhash>=3.4
+
+# Optional, only for rebuilding docs/demo.mp4 (see tools/render_demo.sh):
+#   playwright>=1.40
+#   imageio-ffmpeg>=0.5
+#   python-pptx>=0.6        (tools/make_pitch.py)

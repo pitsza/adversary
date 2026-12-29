@@ -1,11 +1,13 @@
-"""Demo videosu üretici — gerçek CLI çıktısı + panel görüntüsünden 1080p kayıt.
+"""Long-form demo video builder — 1080p capture of real CLI output + dashboard.
 
-    python3 tools/make_demo.py            # demo/demo.html üret + video kaydet
-    python3 tools/make_demo.py --html     # yalnız HTML üret (tarayıcıda aç)
+    python3 tools/make_demo.py            # build demo/demo.html and record the video
+    python3 tools/make_demo.py --html     # only build the HTML (open it in a browser)
 
-Video, Playwright'ın video kaydıyla alınır (headless Chromium), sonra ffmpeg ile
-mp4'e çevrilir. Ekrandaki metinler **gerçek** `adversary` çıktısıdır
-(demo/scan_en.txt, demo/attack_en.txt, demo/attack78_en.txt).
+The video is recorded with Playwright (headless Chromium) and then converted to
+mp4 with ffmpeg. Every line on screen is **real** `adversary` output — nothing is
+typed by hand. The 68-second cut used in the README is built by
+tools/render_demo.sh instead.
+"""
 """
 from __future__ import annotations
 
@@ -193,9 +195,9 @@ function type(el, lines, speed=16, gap=70, done) {{
     if (i >= lines.length) {{ done && done(); return; }}
     const line = lines[i];
     if (j < line.length) {{
-      cur += line[j++];
+      // line by line: previous lines plus the current one
       el.textContent = (el.textContent.slice(0, el.textContent.length - (i === 0 ? 0 : 0))) ;
-      // satır satır: önceki satırlar + o anki satır
+      // line by line: previous lines plus the current one
       el.innerHTML = lines.slice(0, i).join('\\n') + (i ? '\\n' : '') + colorize(cur);
       setTimeout(tick, speed);
     }} else {{
@@ -237,9 +239,9 @@ window.__DONE_AT = 122000;
 def main() -> int:
     os.makedirs(DEMO, exist_ok=True)
     html = build_html()
-    out_html = os.path.join(DEMO, "demo.html")
+    print("wrote:", out_html)
     open(out_html, "w", encoding="utf8").write(html)
-    print("yazıldı:", out_html)
+    print("wrote:", out_html)
     if "--html" in sys.argv:
         return 0
 
@@ -251,9 +253,9 @@ def main() -> int:
                              record_video_dir=os.path.join(DEMO, "_video"),
                              record_video_size={"width": 1920, "height": 1080})
         page = ctx.new_page()
-        page.goto("file://" + out_html)
+        # wait in real time so each scene is captured
         page.wait_for_timeout(600)
-        # her sahneyi kayıt için gerçek zamanlı bekle
+        # wait in real time so each scene is captured
         page.wait_for_timeout(124000)
         path = page.video.path()
         ctx.close()

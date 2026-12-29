@@ -14,23 +14,24 @@ attack, ROI and APY.
 
 ```
 $ python -m adversary.cli scan
-Bittensor ağı · blok 9817791 · 146 subnet
-toplam piyasa değeri 9,283,334 TAO · sağlam 106 / dikkat 40 / riskli 0
+Bittensor network · block 9818690 · 146 subnets
+total market cap 9,295,063 TAO · solid 125 / attention 11 / high-risk 10
 
-netuid   risk etiket        mcap TAO   burn TAO  10TAO etki  en zayıf halka
-   143   56.6 🟠 dikkat          0.0    0.00066       0.00%  giris_maliyeti=100
-    78   55.9 🟠 dikkat        551.9    0.01000       0.00%  giris_maliyeti=98
+netuid   risk label              mcap TAO   burn TAO 10TAO impact  weakest link
+   143   69.6 🔴 high risk             0.0    0.00075       7.90%  liquidity=100
+   109   68.7 🔴 high risk             0.0    0.00050       6.89%  liquidity=100
+    78   67.7 🔴 high risk           571.0    0.01000      10.47%  liquidity=100
 ```
 
 ```
 $ python -m adversary.cli attack --netuid 1 --k 8
 subnet 1 · burn 0.00050 TAO · alpha 0.004887 TAO
-mekanizma skoru: 30.7/100 → dikkat
+mechanism score: 30.7/100 → attention
 
-  sybil     pay %0.0    günlük 0.000 TAO · maliyet 0.0040 TAO · ROI -99.1 → DAYANIKLI
-  copy      pay %5.0    günlük 0.410 TAO · maliyet 986.18 TAO · ROI -100.0 → dayanıklı (15 APY)
-  cartel    pay %15.0   günlük 2.460 TAO · maliyet 2958.54 TAO · ROI -99.9 → DAYANIKLI
-  freeride  pay %1.54   günlük 0.126 TAO · maliyet 0.0005 TAO · ROI 25130 → ZAYIF (252× kârlı)
+  sybil     share %0.0    per day 0.000 TAO · cost 0.0040 TAO · ROI -99.1 → RESISTANT: attack loses money (×0.01)
+  copy      share %5.0    per day 0.410 TAO · cost 986.1158 TAO · ROI -100.0 → resistant (copying yields 15% APY)
+  cartel    share %15.0   per day 2.460 TAO · cost 2958.3515 TAO · ROI -99.9 → RESISTANT: attack loses money (×0.00)
+  freeride  share %1.54   per day 0.126 TAO · cost 0.0005 TAO · ROI 25130.8 → WEAK: attack is 252.3× profitable
 ```
 
 The last line is the point: on subnet 1 a **zero-work UID costs 0.0005 TAO/day-equivalent
@@ -41,30 +42,34 @@ No dashboard tells you that today.
 
 ---
 
-## Demo (62 s, no setup)
+## Demo (68 s, no setup)
 
-* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — 62 seconds, no voice-over: the problem
-  (30 Sybil UIDs collapse honest emission to **17%**), the dashboard, one real
-  `attack --netuid 1` run — free-riding turns **0.0005 TAO** into **0.126 TAO/day (252×)** —
-  and the parameter deltas that fix it.
-  Longer terminal-style walkthrough: [`docs/demo_full.mp4`](docs/demo_full.mp4) (2:04).
-  Rebuild it with `tools/render_demo.sh` (Playwright frames → ffmpeg, deterministic).
-* **Pitch deck:** [`docs/pitch.pptx`](docs/pitch.pptx) · written pitch for the HackQuest
-  form: [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
+* **Video:** [`docs/demo.mp4`](docs/demo.mp4) — 68 seconds, 1080p, music bed, no
+  voice-over: the problem (30 Sybil UIDs collapse honest emission to **17%**), the
+  dashboard, one real `attack --netuid 1` run — free-riding turns **0.0005 TAO** into
+  **0.126 TAO/day (252×)** — and the four parameter deltas that fix it.
+* **Long cut:** [`docs/demo_full.mp4`](docs/demo_full.mp4) (2:04) — the earlier
+  terminal-style walkthrough.
+* **Pitch deck:** [`docs/pitch.pptx`](docs/pitch.pptx) · written pitch for the
+  HackQuest form: [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 * **Offline dashboard:** `web/index.html` opens straight from disk (snapshot embedded).
-  Minimal by design — one accent colour, generous whitespace, no chrome competing with the data.
-  Light/dark theme (persisted), keyboard-selectable risk board, animated mechanism score, and
-  no motion for visitors who ask for reduced motion.
+  Minimal by design — one accent colour, generous whitespace, no chrome competing with
+  the data. Light/dark theme (persisted), keyboard-selectable risk board, animated
+  mechanism score, and no motion for visitors who ask for reduced motion.
 
-### Output language
+### Rebuilding the video
 
-The codebase is written in Turkish (team language); the CLI speaks English with
-`--lang en` (or `ADVERSARY_LANG=en`) — that is what the demo and the screenshots use.
+Everything in `docs/demo.mp4` is generated from code in this repo — the frames, and
+the music (synthesised, so there is no third-party licence anywhere):
 
 ```bash
-python -m adversary.cli scan --lang en
-python -m adversary.cli attack --netuid 78 --k 16 --lang en
+pip install playwright imageio-ffmpeg && python3 -m playwright install chromium
+bash tools/render_demo.sh          # frames -> mp4 with audio, ~3 minutes
 ```
+
+`tools/demo_video/timeline.html` is the 1920×1080 render surface: every animation is a
+pure function of `window.seek(t)`, so any frame can be re-rendered in isolation and the
+output is byte-stable. `tools/demo_video/make_music.py` writes the 68-second soundtrack.
 
 ---
 
@@ -79,7 +84,7 @@ python -m adversary.cli scan --json data/live.json   # scan all subnets
 python -m adversary.cli attack --netuid 1            # attack report (exit 1 if weak)
 python -m adversary.cli serve                        # dashboard on :8080
 python tools/build_web.py                            # rebuild offline dashboard
-python tests/test_all.py                             # 14 checks, no network
+python tests/test_all.py                             # 29 checks, no network
 ```
 
 The dashboard is a **single self-contained HTML file** (`web/index.html`, snapshot
@@ -121,12 +126,12 @@ kept only as a cross-check field. Read the JSON, not the marketing.
 
 | component | weight | what it catches |
 |---|---|---|
-| `likidite` | 26% | price impact of a 10 τ swap, from the AMM reserve — can you get out? |
-| `giris_maliyeti` | 22% | UID burn vs alpha price — how cheap is a Sybil UID? |
-| `derinlik` | 16% | pool reserve in TAO — manipulable spot price |
-| `aktivite` | 14% | volume / market cap (log-scaled) |
-| `fiyat_sapmasi` | 12% | spot vs EMA displacement (stale/manipulated pricing) |
-| `sahiplik` | 10% | same coldkey owning many subnets (centralisation) |
+| `liquidity` | 26% | price impact of a 10 τ swap, from the AMM reserve — can you get out? |
+| `entry_cost` | 22% | UID burn vs alpha price — how cheap is a Sybil UID? |
+| `depth` | 16% | pool reserve in TAO — manipulable spot price |
+| `activity` | 14% | volume / market cap (log-scaled) |
+| `slippage` | 12% | spot vs EMA displacement (stale/manipulated pricing) |
+| `ownership` | 10% | same coldkey owning many subnets (centralisation) |
 
 Every component explains itself in one sentence in the UI and in the JSON report.
 
@@ -149,16 +154,20 @@ commit-reveal, add copy penalty, immunity for new UIDs, sharpen γ).
 ## Repo layout
 
 ```
-adversary/chain.py     direct RPC reader (twox128 / Identity hasher / SCALE decoders)
-adversary/metrics.py   explainable risk score
-adversary/attacks.py   Yuma-lite attack simulator + recommendations
-adversary/cli.py       scan / attack / serve (CI-friendly exit codes)
-adversary/server.py    stdlib HTTP server, zero dependencies
-web/base.html          dashboard source (data injected at build)
-web/index.html         built dashboard, snapshot embedded → opens offline
-tools/build_web.py     inject data/live.json into the dashboard
-data/live.json         latest chain scan (real, block-stamped)
-tests/test_all.py      unit tests: hashing, metrics, attack model, CLI plumbing
+adversary/chain.py            direct RPC reader (twox128 / Identity hasher / SCALE decoders)
+adversary/metrics.py          explainable risk score
+adversary/attacks.py          Yuma-lite attack simulator + recommendations
+adversary/cli.py              scan / attack / serve (CI-friendly exit codes)
+adversary/server.py           stdlib HTTP server, zero dependencies
+web/base.html                 dashboard source (data injected at build)
+web/index.html                built dashboard, snapshot embedded → opens offline
+data/live.json                latest chain scan (real, block-stamped)
+demo/*.txt                    captured CLI transcripts (real output, block-stamped)
+docs/                         video, screenshots, deck, written pitch
+tools/build_web.py            inject data/live.json into the dashboard
+tools/render_demo.sh          build docs/demo.mp4 (frames + music + mux)
+tools/demo_video/             video render surface, frame grabber, music synth
+tests/test_all.py             unit tests: hashing, metrics, attack model, CLI, dashboard
 ```
 
 ## Honest limits
@@ -177,5 +186,9 @@ tests/test_all.py      unit tests: hashing, metrics, attack model, CLI plumbing
 
 1. read actual validator weight matrices (`Bonds`/`Weights` via archive node) → observed copy-score,
 2. historical snapshots (daily cron into `data/`) → risk deltas and "mechanism drift" alerts,
-3 Aaron-style CI templates (GitHub Action) so a subnet launch can gate on `attackability < 30`,
+3. CI templates (GitHub Action) so a subnet launch can gate on `attackability < 30`,
 4. staker mode: portfolio-level exposure to mechanism risk, alerts via Telegram.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

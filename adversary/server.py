@@ -1,8 +1,8 @@
-"""Sıfır bağımlılıklı web sunucusu (stdlib) — paneli ve JSON API'yi servis eder.
+"""Zero-dependency web server (stdlib) — serves the dashboard and the JSON API.
 
-    GET /                 → web/index.html (canlı veri gömülü)
-    GET /api/snapshot     → zincirden taze tarama (60 sn önbellek)
-    GET /api/attack?netuid=1&k=8&m=8&stake=0.15 → saldırı simülasyonu
+    GET /                        -> web/index.html (live data embedded)
+    GET /api/snapshot            -> fresh chain scan (60 s cache)
+    GET /api/attack?netuid=1&k=8&m=8&stake=0.15 -> attack simulation
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _CACHE: dict[str, tuple[float, dict]] = {}
 _LOCK = threading.Lock()
 
-# --- güvenlik sabitleri -------------------------------------------------
+# --- security constants -------------------------------------------------
 SEC_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -33,7 +33,7 @@ SEC_HEADERS = {
         "frame-ancestors 'none'"
     ),
 }
-# kaba ama etkili hız sınırı: IP başına 10 saniyede 40 istek
+# crude but effective rate limit: 40 requests per 10 s per IP
 _RATE: dict[str, list[float]] = {}
 RATE_N, RATE_WIN = 40, 10.0
 
@@ -47,14 +47,14 @@ def _rate_ok(ip: str) -> bool:
             return False
         q.append(now)
         _RATE[ip] = q
-        if len(_RATE) > 2048:                    # bellek şişmesin
+        if len(_RATE) > 2048:                    # keep memory bounded
             for k in [k for k, v in _RATE.items() if not v][:512]:
                 _RATE.pop(k, None)
         return True
 
 
 def _int(q: dict, name: str, default: int, lo: int, hi: int) -> int:
-    """Sorgu parametresini güvenli aralığa sıkıştır (çöp değer → varsayılan)."""
+    """Clamp a query parameter to a safe range (junk value -> default)."""
     try:
         v = int(float(str(q.get(name, [default])[0])[:24]))
     except (TypeError, ValueError):
@@ -100,7 +100,7 @@ def _attack(netuid: int, k: int, m: int, stake: float) -> dict:
     res["recommendations"] = attacks.recommendations(p, res)
     with _LOCK:
         _CACHE[key] = (time.time(), res)
-        if len(_CACHE) > 256:                     # bellek sınırı
+        if len(_CACHE) > 256:                     # memory bound
             for k2 in list(_CACHE)[:128]:
                 _CACHE.pop(k2, None)
     return res
@@ -142,15 +142,15 @@ class Handler(BaseHTTPRequestHandler):
                               _int(q, "m", 8, 1, 64), _float(q, "stake", 0.15, 0.0, 0.95))
                 return self._send(200, json.dumps(res).encode())
             return self._send(404, b'{"error":"not found"}')
-        except Exception as e:                       # panel asla çökmesin
-            # iç ayrıntı sızdırmayız: sadece kısa tür bilgisi
+        except Exception as e:                       # the dashboard must never break
+            # never leak internals: only a short type hint
             return self._send(500, json.dumps({"error": type(e).__name__}).encode())
 
-    def log_message(self, *a):                       # sessiz
+    def log_message(self, *a):                       # silent
         pass
 
 
 def serve(host: str = "127.0.0.1", port: int = 8080):
-    """Varsayılan olarak SADECE yerel makineye açılır (0.0.0.0 için --host ver)."""
-    print(f"Adversary paneli → http://localhost:{port}  (yerel)")
+    """Binds to the local machine only by default (pass --host for 0.0.0.0)."""
+    print(f"ADVERSARY dashboard → http://localhost:{port}  (local only)")
     ThreadingHTTPServer((host, port), Handler).serve_forever()

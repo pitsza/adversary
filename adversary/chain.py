@@ -1,12 +1,12 @@
-"""Finney (Bittensor) zincirine DOĞRUDAN bağlanan okuyucu — API anahtarı yok.
+"""Reader that talks to the Finney (Bittensor) chain DIRECTLY — no API key.
 
-Neden önemli: çoğu Bittensor aracı üçüncü taraf indexer'lara (API key'li) bağlı.
-Burada substrate JSON-RPC üzerinden storage okunuyor:
+Why it matters: most Bittensor tooling depends on third-party indexers with API
+keys. Here storage is read over substrate JSON-RPC instead:
 
     storage_key = twox128("SubtensorModule") + twox128(<item>) + <Identity(key)>
 
-Bittensor'ın per-subnet mapleri **Identity** hasher kullanıyor (blake2/twox değil),
-bu yüzden anahtar doğrudan ekleniyor. Tüm değerler SCALE ile çözülür.
+Bittensor's per-subnet maps use the **Identity** hasher (not blake2/twox), so the
+key is appended directly. Every value is decoded with SCALE.
 """
 from __future__ import annotations
 
@@ -43,14 +43,14 @@ class Chain:
             r = self.s.post(self.url, json={"jsonrpc": "2.0", "id": 1,
                                             "method": method, "params": params or []},
                             timeout=self.timeout)
-            if r.status_code == 429:            # düğüm sınırı: bekleyip tekrar dene
+            if r.status_code == 429:            # node rate limit: back off and retry
                 time.sleep(delay)
                 delay *= 2
                 continue
             r.raise_for_status()
             break
         else:
-            raise RuntimeError(f"{method}: düğüm meşgul (429) — tekrar deneyin")
+            raise RuntimeError(f"{method}: node busy (429) — try again")
         j = r.json()
         if "error" in j:
             raise RuntimeError(f"{method}: {j['error']}")
@@ -84,7 +84,7 @@ class Chain:
 
     def storage_many(self, item: str, netuids: list[int],
                      chunk: int = 250) -> dict[int, bytes]:
-        """state_queryStorageAt ile TEK istekte çok anahtar (429 yememek için)."""
+        """Many keys in ONE request via state_queryStorageAt (to avoid 429s)."""
         out: dict[int, bytes] = {}
         for i in range(0, len(netuids), chunk):
             part = netuids[i:i + chunk]
@@ -125,7 +125,7 @@ _B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
 def ss58(pub: bytes, prefix: int = 42) -> str:
-    """32 byte public key → ss58 adres (Bittensor varsayılan prefix 42)."""
+    """32-byte public key -> ss58 address (Bittensor default prefix 42)."""
     body = bytes([prefix]) + pub
     chk = hashlib.blake2b(b"SS58PRE" + body, digest_size=64).digest()[:2]
     n = int.from_bytes(body + chk, "big")
@@ -144,21 +144,21 @@ def total_networks(ch: Chain | None = None) -> int:
 
 
 def alpha_prices(ch: Chain | None = None) -> dict[int, float]:
-    """swap_currentAlphaPriceAll → {netuid: TAO cinsinden alpha fiyatı}."""
+    """swap_currentAlphaPriceAll -> {netuid: alpha price in TAO}."""
     ch = ch or Chain()
     rows = ch.rpc("swap_currentAlphaPriceAll", []) or []
     return {int(r["netuid"]): float(r["price"]) / RAO for r in rows if r.get("price")}
 
 
 def slippage(ch: Chain, netuid: int, tao: float, spot: float | None = None) -> dict:
-    """`tao` TAO ile alpha alırken oluşan fiyat etkisi (zincirin kendi simülasyonu).
+    """Price impact of buying alpha with `tao` TAO (the chain's own simulation).
 
-    Finney `swap_simSwapTaoForAlpha` **SCALE tuple** döndürür (JSON'da byte listesi):
+    Finney returns `swap_simSwapTaoForAlpha` as a **SCALE tuple** (a byte list in JSON):
         [0:8]   = giren TAO (rao)
-        [8:16]  = alınan alpha (rao)          ← 1e9 = 1 alpha
-        [16:24] = gerçekleşen fiyat (rao/alpha)
+        [8:16]  = alpha received (rao)        <- 1e9 = 1 alpha
+        [16:24] = realised price (rao/alpha)
         [40:48] = fee (rao)
-    Ağ tarafında fiyat haritası yeniden çekilmesin diye `spot` dışarıdan verilebilir.
+    `spot` can be passed in so the price map is not fetched twice.
     """
     try:
         out = ch.rpc("swap_simSwapTaoForAlpha", [netuid, int(tao * RAO)])
@@ -189,11 +189,11 @@ def slippage(ch: Chain, netuid: int, tao: float, spot: float | None = None) -> d
 
 
 def impact_from_reserve(reserve_tao: float, tao: float = 10.0) -> float | None:
-    """Sabit çarpım havuzunda `tao` kadarlık işlemin fiyat etkisi (%).
+    """Price impact (%) of a `tao` sized trade in a constant-product pool.
 
-    x·y = k ile satışta etki ≈ tao / (rezerv + tao). Zincirin `swap_simSwapTaoForAlpha`
-    metodu derinlik eğrisi vermiyor (10× tutar → 10× alpha, sabit fiyat) — ölçüldü;
-    bu yüzden derinlik sinyali rezervden hesaplanıyor, RPC değeri referans olarak tutuluyor.
+    With x·y = k the impact of a sell is ≈ tao / (reserve + tao). The chain's
+    `swap_simSwapTaoForAlpha` gives no depth curve (10x size -> 10x alpha, flat
+    price) — verified — so the depth signal is derived from the reserve and the
     """
     if not reserve_tao or reserve_tao <= 0:
         return None
@@ -203,7 +203,7 @@ def impact_from_reserve(reserve_tao: float, tao: float = 10.0) -> float | None:
 def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
                     with_slippage: bool = True, slip_top: int | None = None,
                     pace: float = 0.05) -> dict:
-    """Tüm subnetlerin tek geçişte ekonomik fotoğrafı (JSON)."""
+    """One-pass economic picture of every subnet (JSON)."""
     ch = ch or Chain()
     n = total_networks(ch)
     prices = alpha_prices(ch)
@@ -221,7 +221,7 @@ def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
         volume = int.from_bytes(bulk["SubnetVolume"].get(netuid, b"")[:16], "little") or None
         _mech = bulk["SubnetMechanism"].get(netuid, b"")
         _own = bulk["SubnetOwner"].get(netuid, b"")
-        # AMM semantiği: alpha_in = havuz rezervi (alpha), alpha_out = dolaşımdaki arz
+        # AMM semantics: alpha_in = pool reserve (alpha), alpha_out = circulating supply
         supply = (alpha_out or 0) / RAO
         reserve_tao = price * ((alpha_in or 0) / RAO)
         rows.append({
@@ -240,7 +240,7 @@ def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
             "owner": ss58(_own[:32]) if len(_own) >= 32 else None,
             "slip10": None,
         })
-    # SubnetMovingPrice farklı ölçekte (≈4.3×) saklanıyor → ağ medyanıyla normalize et
+    # SubnetMovingPrice is stored on a different scale (~4.3x) -> normalise by the network median
     _ratios = sorted(r["price_tao"] / r["moving_price_tao"]
                      for r in rows if r.get("moving_price_tao"))
     if _ratios:
@@ -249,11 +249,11 @@ def subnet_snapshot(ch: Chain | None = None, max_netuids: int = 200,
             mp = r.get("moving_price_tao") or 0
             r["moving_price_norm"] = round(mp * _med, 8) if mp else None
     rows.sort(key=lambda r: r["market_cap_tao"], reverse=True)
-    # derinlik etkisi: her subnet için rezervden (sabit çarpım) — RPC'siz, hızlı
+    # depth impact: from the reserve for every subnet (constant product) — no RPC, fast
     for r in rows:
         r["slip10"] = impact_from_reserve(r["reserve_tao"], 10.0)
         r["slip_source"] = "amm"
-    # zincirin kendi simülasyonu sadece çapraz kontrol için (en büyük N subnet)
+    # the chain's own simulation is only used as a cross-check (largest N subnets)
     if with_slippage and slip_top:
         for i, r in enumerate(rows[:slip_top]):
             if not r["netuid"]:
